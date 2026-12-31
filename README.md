@@ -185,3 +185,7 @@ make check
 ```
 
 It runs the tools' own tests, runs every program in all three languages and compares the output, and checks that every README and the site's home page match the pages and that the map names every pattern. It uses `java`, `python3` and `node` from the path. `make check DOCKER=1` runs Python and Node.js in their official images, and `JAVA`, `PYTHON` or `NODE` names another command for a language.
+
+## Licence
+
+[MIT](LICENSE)
