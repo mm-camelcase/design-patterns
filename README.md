@@ -12,6 +12,7 @@
 </p>
 
 <p align="center">
+  <a href="https://camelcase.club/design-patterns/">Step through them live</a> ·
   <a href="#the-patterns">The patterns</a> ·
   <a href="#how-the-languages-compare">How the languages compare</a> ·
   <a href="#how-a-page-works">How a page works</a> ·
@@ -20,9 +21,9 @@
 </p>
 
 <p align="center">
-  <a href="patterns/observer/"><img src="patterns/observer/steps/4.png" width="32%" alt="Observer: a train arrives at Park, and the board, the control room and the timetable are each told."></a>
-  <a href="patterns/mediator/"><img src="patterns/mediator/steps/4.png" width="32%" alt="Mediator: one train clears the junction and the control room tells the waiting train to go."></a>
-  <a href="patterns/composite/"><img src="patterns/composite/steps/4.png" width="32%" alt="Composite: one question to a train runs down to its units and cars, and the seats add up."></a>
+  <a href="https://camelcase.club/design-patterns/patterns/observer/page/#beat=3"><img src="patterns/observer/steps/4.png" width="32%" alt="Observer: a train arrives at Park, and the board, the control room and the timetable are each told."></a>
+  <a href="https://camelcase.club/design-patterns/patterns/mediator/page/#beat=3"><img src="patterns/mediator/steps/4.png" width="32%" alt="Mediator: one train clears the junction and the control room tells the waiting train to go."></a>
+  <a href="https://camelcase.club/design-patterns/patterns/composite/page/#beat=3"><img src="patterns/composite/steps/4.png" width="32%" alt="Composite: one question to a train runs down to its units and cars, and the seats add up."></a>
 </p>
 
 **Status:** reference build. Seventeen patterns, each written in three languages and run on OpenJDK 27, Python 3.15 and Node.js 26.
@@ -33,7 +34,7 @@
 
 - **One problem, three languages.** Each pattern has one program in Java, Python and JavaScript, and all three print the same lines. See [`patterns/strategy/code/`](patterns/strategy/code/) and its [`expected.txt`](patterns/strategy/expected.txt).
 - **Where the languages part.** Builder needs a class of its own in Java. In Python, one call with named parts does the job. Each page says why, in [How the languages differ](patterns/builder/README.md#how-the-languages-differ).
-- **A picture that follows the code.** Every page steps through six pictures, the problem first. The page for [Observer](patterns/observer/README.md) shows a train arriving and everyone on the station's list being told.
+- **A picture that follows the code.** Every page steps through six pictures, the problem first. The [live page for Observer](https://camelcase.club/design-patterns/patterns/observer/page/) shows a train arriving and everyone on the station's list being told. The same steps are in its [README](patterns/observer/README.md) as stills.
 - **When to leave a pattern out.** Every page has a short list under [Skip it when](patterns/singleton/README.md#skip-it-when).
 - **Nothing shown that did not run.** [`tools/check.py`](tools/check.py) runs all 51 programs and compares what they print with what the pages say.
 
@@ -53,7 +54,7 @@ python3 patterns/observer/code/arrivals.py
 node patterns/observer/code/arrivals.mjs
 ```
 
-To step through a page, clone the repo, open a pattern's `page/index.html` in a browser and press Next. Start with [`patterns/observer/page/index.html`](patterns/observer/page/index.html).
+Every pattern has a live page at [camelcase.club/design-patterns](https://camelcase.club/design-patterns/). From a clone, open [`index.html`](index.html) in a browser, or any pattern's `page/index.html`.
 
 ## The patterns
 
@@ -63,78 +64,78 @@ To step through a page, clone the repo, open a pattern's `page/index.html` in a 
 <th colspan="2" align="left">Creational</th>
 </tr>
 <tr>
-<td width="190"><a href="patterns/builder/"><img src="patterns/builder/steps/5.png" width="170" alt="Journey 2. from: Park, to: Harbour, via: Mill, step-free: yes, after: 09:30. The check passed. The journey is made, and fixed: Park to Harbour via Mill, step-free, after 09:30."></a></td>
-<td><a href="patterns/builder/"><strong>Builder</strong></a><br>Name the parts, check them once, then make the thing.<br><sub>In the metro: Name a journey's parts, check them once, then make it.</sub></td>
+<td width="190"><a href="https://camelcase.club/design-patterns/patterns/builder/page/#beat=4"><img src="patterns/builder/steps/5.png" width="170" alt="Journey 2. from: Park, to: Harbour, via: Mill, step-free: yes, after: 09:30. The check passed. The journey is made, and fixed: Park to Harbour via Mill, step-free, after 09:30."></a></td>
+<td><a href="patterns/builder/"><strong>Builder</strong></a> · <a href="https://camelcase.club/design-patterns/patterns/builder/page/">step through it</a><br>Name the parts, check them once, then make the thing.<br><sub>In the metro: Name a journey's parts, check them once, then make it.</sub></td>
 </tr>
 <tr>
-<td width="190"><a href="patterns/prototype/"><img src="patterns/prototype/steps/5.png" width="170" alt="Weekday: its own rows, 06:00 Red, 06:10 Blue, 06:20 Red. First train 06:00. Saturday: its own rows, 06:00 Red, 06:10 Blue, 06:20 Red."></a></td>
-<td><a href="patterns/prototype/"><strong>Prototype</strong></a><br>Make a new object by copying one you have.<br><sub>In the metro: Copy the weekday timetable to make Saturday's. The original must not move.</sub></td>
+<td width="190"><a href="https://camelcase.club/design-patterns/patterns/prototype/page/#beat=4"><img src="patterns/prototype/steps/5.png" width="170" alt="Weekday: its own rows, 06:00 Red, 06:10 Blue, 06:20 Red. First train 06:00. Saturday: its own rows, 06:00 Red, 06:10 Blue, 06:20 Red."></a></td>
+<td><a href="patterns/prototype/"><strong>Prototype</strong></a> · <a href="https://camelcase.club/design-patterns/patterns/prototype/page/">step through it</a><br>Make a new object by copying one you have.<br><sub>In the metro: Copy the weekday timetable to make Saturday's. The original must not move.</sub></td>
 </tr>
 <tr>
-<td width="190"><a href="patterns/singleton/"><img src="patterns/singleton/steps/5.png" width="170" alt="One network clock: 08:05. Park board: holds the clock, last read 08:05. Harbour board: holds the clock, last read 08:05."></a></td>
-<td><a href="patterns/singleton/"><strong>Singleton</strong></a><br>Make sure there is only one, and hand everyone that one.<br><sub>In the metro: One clock for the whole network.</sub></td>
+<td width="190"><a href="https://camelcase.club/design-patterns/patterns/singleton/page/#beat=4"><img src="patterns/singleton/steps/5.png" width="170" alt="One network clock: 08:05. Park board: holds the clock, last read 08:05. Harbour board: holds the clock, last read 08:05."></a></td>
+<td><a href="patterns/singleton/"><strong>Singleton</strong></a> · <a href="https://camelcase.club/design-patterns/patterns/singleton/page/">step through it</a><br>Make sure there is only one, and hand everyone that one.<br><sub>In the metro: One clock for the whole network.</sub></td>
 </tr>
 <tr>
 <th colspan="2" align="left">Structural</th>
 </tr>
 <tr>
-<td width="190"><a href="patterns/adapter/"><img src="patterns/adapter/steps/5.png" width="170" alt="The board asks for line and minutes. The train feed answers with line and minutes and is joined to it. The bus feed answers with route and seconds. The adapter joins it to the board. The bus feed said route 42, seconds 240. The adapter answered line Bus 42, minutes 4. The board has shown Red, 3 min; Bus 42, 4 min."></a></td>
-<td><a href="patterns/adapter/"><strong>Adapter</strong></a><br>Make one thing answer to the names another thing expects.<br><sub>In the metro: Show the bus company's feed on the departure board, without changing either.</sub></td>
+<td width="190"><a href="https://camelcase.club/design-patterns/patterns/adapter/page/#beat=4"><img src="patterns/adapter/steps/5.png" width="170" alt="The board asks for line and minutes. The train feed answers with line and minutes and is joined to it. The bus feed answers with route and seconds. The adapter joins it to the board. The bus feed said route 42, seconds 240. The adapter answered line Bus 42, minutes 4. The board has shown Red, 3 min; Bus 42, 4 min."></a></td>
+<td><a href="patterns/adapter/"><strong>Adapter</strong></a> · <a href="https://camelcase.club/design-patterns/patterns/adapter/page/">step through it</a><br>Make one thing answer to the names another thing expects.<br><sub>In the metro: Show the bus company's feed on the departure board, without changing either.</sub></td>
 </tr>
 <tr>
-<td width="190"><a href="patterns/composite/"><img src="patterns/composite/steps/4.png" width="170" alt="unit A: car A1, 40 seats; car A2, 56 seats; car A3, 40 seats. unit B: car B1, 40 seats; car B2, 56 seats. &quot;seats?&quot; goes to train. train answers 232. unit A answers 136. unit B answers 96. It printed: train: 232 seats"></a></td>
-<td><a href="patterns/composite/"><strong>Composite</strong></a><br>Treat one thing and a group of things the same way.<br><sub>In the metro: A train is units, a unit is cars. Ask any of them for its seats the same way.</sub></td>
+<td width="190"><a href="https://camelcase.club/design-patterns/patterns/composite/page/#beat=3"><img src="patterns/composite/steps/4.png" width="170" alt="unit A: car A1, 40 seats; car A2, 56 seats; car A3, 40 seats. unit B: car B1, 40 seats; car B2, 56 seats. &quot;seats?&quot; goes to train. train answers 232. unit A answers 136. unit B answers 96. It printed: train: 232 seats"></a></td>
+<td><a href="patterns/composite/"><strong>Composite</strong></a> · <a href="https://camelcase.club/design-patterns/patterns/composite/page/">step through it</a><br>Treat one thing and a group of things the same way.<br><sub>In the metro: A train is units, a unit is cars. Ask any of them for its seats the same way.</sub></td>
 </tr>
 <tr>
-<td width="190"><a href="patterns/decorator/"><img src="patterns/decorator/steps/6.png" width="170" alt="Gate, fare 4.00. The fare, from the middle out: single, gives 3.00; peak +1.00, gives 4.00; railcard half, gives 2.00; airport +2.00, gives 4.00"></a></td>
-<td><a href="patterns/decorator/"><strong>Decorator</strong></a><br>Add to what an object does by wrapping it.<br><sub>In the metro: Wrap a fare: peak, airport, railcard. The order changes the price.</sub></td>
+<td width="190"><a href="https://camelcase.club/design-patterns/patterns/decorator/page/#beat=5"><img src="patterns/decorator/steps/6.png" width="170" alt="Gate, fare 4.00. The fare, from the middle out: single, gives 3.00; peak +1.00, gives 4.00; railcard half, gives 2.00; airport +2.00, gives 4.00"></a></td>
+<td><a href="patterns/decorator/"><strong>Decorator</strong></a> · <a href="https://camelcase.club/design-patterns/patterns/decorator/page/">step through it</a><br>Add to what an object does by wrapping it.<br><sub>In the metro: Wrap a fare: peak, airport, railcard. The order changes the price.</sub></td>
 </tr>
 <tr>
-<td width="190"><a href="patterns/facade/"><img src="patterns/facade/steps/5.png" width="170" alt="The app asked the door: Park to Harbour after 09:00. Behind the door: Routes via Central, Red, 14 minutes. Timetable 09:04. Fares 3.00. The app got back: Park to Harbour: leave 09:04, arrive 09:18, 3.00"></a></td>
-<td><a href="patterns/facade/"><strong>Facade</strong></a><br>Put one simple door in front of several parts.<br><sub>In the metro: One call plans a trip. The route finder, the timetable and the fares stay behind it.</sub></td>
+<td width="190"><a href="https://camelcase.club/design-patterns/patterns/facade/page/#beat=4"><img src="patterns/facade/steps/5.png" width="170" alt="The app asked the door: Park to Harbour after 09:00. Behind the door: Routes via Central, Red, 14 minutes. Timetable 09:04. Fares 3.00. The app got back: Park to Harbour: leave 09:04, arrive 09:18, 3.00"></a></td>
+<td><a href="patterns/facade/"><strong>Facade</strong></a> · <a href="https://camelcase.club/design-patterns/patterns/facade/page/">step through it</a><br>Put one simple door in front of several parts.<br><sub>In the metro: One call plans a trip. The route finder, the timetable and the fares stay behind it.</sub></td>
 </tr>
 <tr>
-<td width="190"><a href="patterns/flyweight/"><img src="patterns/flyweight/steps/4.png" width="170" alt="20,000 rows, 46 objects, where there were 40,000. Row 0, 05:00: points at Red in the pool. Row 6, 05:06: points at Red in the pool. shared: 20000 rows, 46 station and line objects"></a></td>
-<td><a href="patterns/flyweight/"><strong>Flyweight</strong></a><br>Share what is the same, so thousands of objects stay small.<br><sub>In the metro: 20,000 timetable rows share 46 stations and lines.</sub></td>
+<td width="190"><a href="https://camelcase.club/design-patterns/patterns/flyweight/page/#beat=3"><img src="patterns/flyweight/steps/4.png" width="170" alt="20,000 rows, 46 objects, where there were 40,000. Row 0, 05:00: points at Red in the pool. Row 6, 05:06: points at Red in the pool. shared: 20000 rows, 46 station and line objects"></a></td>
+<td><a href="patterns/flyweight/"><strong>Flyweight</strong></a> · <a href="https://camelcase.club/design-patterns/patterns/flyweight/page/">step through it</a><br>Share what is the same, so thousands of objects stay small.<br><sub>In the metro: 20,000 timetable rows share 46 stations and lines.</sub></td>
 </tr>
 <tr>
-<td width="190"><a href="patterns/proxy/"><img src="patterns/proxy/steps/4.png" width="170" alt="The board, the stand-in and the live feed, in a line. The feed was not reached. The stand-in has kept: Park, Red 3 min. The feed has been asked 1 time. Park: Red in 3 min"></a></td>
-<td><a href="patterns/proxy/"><strong>Proxy</strong></a><br>Put a stand-in in front of the real thing, with the same face.<br><sub>In the metro: A stand-in for the slow live feed that remembers each answer.</sub></td>
+<td width="190"><a href="https://camelcase.club/design-patterns/patterns/proxy/page/#beat=3"><img src="patterns/proxy/steps/4.png" width="170" alt="The board, the stand-in and the live feed, in a line. The feed was not reached. The stand-in has kept: Park, Red 3 min. The feed has been asked 1 time. Park: Red in 3 min"></a></td>
+<td><a href="patterns/proxy/"><strong>Proxy</strong></a> · <a href="https://camelcase.club/design-patterns/patterns/proxy/page/">step through it</a><br>Put a stand-in in front of the real thing, with the same face.<br><sub>In the metro: A stand-in for the slow live feed that remembers each answer.</sub></td>
 </tr>
 <tr>
 <th colspan="2" align="left">Behavioural</th>
 </tr>
 <tr>
-<td width="190"><a href="patterns/chain-of-responsibility/"><img src="patterns/chain-of-responsibility/steps/3.png" width="170" alt="The question is child, off-peak. The rules in line: Child, Off-peak, Standard. Child answers 1.50. Never asked: Off-peak, Standard."></a></td>
-<td><a href="patterns/chain-of-responsibility/"><strong>Chain of Responsibility</strong></a><br>Pass a question along a line until one of them answers.<br><sub>In the metro: Fare rules stand in a line. The first that applies answers.</sub></td>
+<td width="190"><a href="https://camelcase.club/design-patterns/patterns/chain-of-responsibility/page/#beat=2"><img src="patterns/chain-of-responsibility/steps/3.png" width="170" alt="The question is child, off-peak. The rules in line: Child, Off-peak, Standard. Child answers 1.50. Never asked: Off-peak, Standard."></a></td>
+<td><a href="patterns/chain-of-responsibility/"><strong>Chain of Responsibility</strong></a> · <a href="https://camelcase.club/design-patterns/patterns/chain-of-responsibility/page/">step through it</a><br>Pass a question along a line until one of them answers.<br><sub>In the metro: Fare rules stand in a line. The first that applies answers.</sub></td>
 </tr>
 <tr>
-<td width="190"><a href="patterns/command/"><img src="patterns/command/steps/5.png" width="170" alt="Red line: Park, Central, Mill, Harbour. R1 at Park is held. Stops are Park, Central, Mill, Harbour. On the log, newest first: hold R1 at Park. undo: stops are Park, Central, Mill, Harbour"></a></td>
-<td><a href="patterns/command/"><strong>Command</strong></a><br>Turn an action into an object you can keep, queue and undo.<br><sub>In the metro: Control room orders that can be logged and undone.</sub></td>
+<td width="190"><a href="https://camelcase.club/design-patterns/patterns/command/page/#beat=4"><img src="patterns/command/steps/5.png" width="170" alt="Red line: Park, Central, Mill, Harbour. R1 at Park is held. Stops are Park, Central, Mill, Harbour. On the log, newest first: hold R1 at Park. undo: stops are Park, Central, Mill, Harbour"></a></td>
+<td><a href="patterns/command/"><strong>Command</strong></a> · <a href="https://camelcase.club/design-patterns/patterns/command/page/">step through it</a><br>Turn an action into an object you can keep, queue and undo.<br><sub>In the metro: Control room orders that can be logged and undone.</sub></td>
 </tr>
 <tr>
-<td width="190"><a href="patterns/iterator/"><img src="patterns/iterator/steps/6.png" width="170" alt="The line: Park, express stop; Grove; Central, express stop; Mill; Harbour, express stop. The forwards walker has given Park, Grove. The backwards walker has given Harbour, Mill. Printed: two walkers: Grove and Mill"></a></td>
-<td><a href="patterns/iterator/"><strong>Iterator</strong></a><br>Give out the items one at a time, however they are kept.<br><sub>In the metro: Walk a line's stations forwards, express or backwards.</sub></td>
+<td width="190"><a href="https://camelcase.club/design-patterns/patterns/iterator/page/#beat=5"><img src="patterns/iterator/steps/6.png" width="170" alt="The line: Park, express stop; Grove; Central, express stop; Mill; Harbour, express stop. The forwards walker has given Park, Grove. The backwards walker has given Harbour, Mill. Printed: two walkers: Grove and Mill"></a></td>
+<td><a href="patterns/iterator/"><strong>Iterator</strong></a> · <a href="https://camelcase.club/design-patterns/patterns/iterator/page/">step through it</a><br>Give out the items one at a time, however they are kept.<br><sub>In the metro: Walk a line's stations forwards, express or backwards.</sub></td>
 </tr>
 <tr>
-<td width="190"><a href="patterns/mediator/"><img src="patterns/mediator/steps/4.png" width="170" alt="R1 is past the junction. B1 is in the junction. The control room: junction B1, waiting nobody. B1 is told: go"></a></td>
-<td><a href="patterns/mediator/"><strong>Mediator</strong></a><br>Let objects talk to one go‑between, not to each other.<br><sub>In the metro: Two trains want one junction. They ask the control room, not each other.</sub></td>
+<td width="190"><a href="https://camelcase.club/design-patterns/patterns/mediator/page/#beat=3"><img src="patterns/mediator/steps/4.png" width="170" alt="R1 is past the junction. B1 is in the junction. The control room: junction B1, waiting nobody. B1 is told: go"></a></td>
+<td><a href="patterns/mediator/"><strong>Mediator</strong></a> · <a href="https://camelcase.club/design-patterns/patterns/mediator/page/">step through it</a><br>Let objects talk to one go‑between, not to each other.<br><sub>In the metro: Two trains want one junction. They ask the control room, not each other.</sub></td>
 </tr>
 <tr>
-<td width="190"><a href="patterns/memento/"><img src="patterns/memento/steps/5.png" width="170" alt="Service plan: 12 trains an hour, stops Park, Central, Mill, Harbour. The snapshot is open inside the plan. The control room holds nothing. Last printed: plan: 6 trains an hour, stops Park, Central, Harbour"></a></td>
-<td><a href="patterns/memento/"><strong>Memento</strong></a><br>Keep a sealed copy of an object's state, to put back later.<br><sub>In the metro: Save the service plan before a disruption and put it back after.</sub></td>
+<td width="190"><a href="https://camelcase.club/design-patterns/patterns/memento/page/#beat=4"><img src="patterns/memento/steps/5.png" width="170" alt="Service plan: 12 trains an hour, stops Park, Central, Mill, Harbour. The snapshot is open inside the plan. The control room holds nothing. Last printed: plan: 6 trains an hour, stops Park, Central, Harbour"></a></td>
+<td><a href="patterns/memento/"><strong>Memento</strong></a> · <a href="https://camelcase.club/design-patterns/patterns/memento/page/">step through it</a><br>Keep a sealed copy of an object's state, to put back later.<br><sub>In the metro: Save the service plan before a disruption and put it back after.</sub></td>
 </tr>
 <tr>
-<td width="190"><a href="patterns/observer/"><img src="patterns/observer/steps/4.png" width="170" alt="Park. Red 09:14. 1 board, 2 control, 3 timetable"></a></td>
-<td><a href="patterns/observer/"><strong>Observer</strong></a><br>One object announces. It does not know who is listening.<br><sub>In the metro: A train arrives. The board, the control room and the timetable all hear.</sub></td>
+<td width="190"><a href="https://camelcase.club/design-patterns/patterns/observer/page/#beat=3"><img src="patterns/observer/steps/4.png" width="170" alt="Park. Red 09:14. 1 board, 2 control, 3 timetable"></a></td>
+<td><a href="patterns/observer/"><strong>Observer</strong></a> · <a href="https://camelcase.club/design-patterns/patterns/observer/page/">step through it</a><br>One object announces. It does not know who is listening.<br><sub>In the metro: A train arrives. The board, the control room and the timetable all hear.</sub></td>
 </tr>
 <tr>
-<td width="190"><a href="patterns/state/"><img src="patterns/state/steps/3.png" width="170" alt="What happened: tap. The state open says: already open. The gate still holds the state open. Printed: tap: already open"></a></td>
-<td><a href="patterns/state/"><strong>State</strong></a><br>Let an object change what it does when its state changes.<br><sub>In the metro: A gate is closed, open or out of order. The same tap does different things.</sub></td>
+<td width="190"><a href="https://camelcase.club/design-patterns/patterns/state/page/#beat=2"><img src="patterns/state/steps/3.png" width="170" alt="What happened: tap. The state open says: already open. The gate still holds the state open. Printed: tap: already open"></a></td>
+<td><a href="patterns/state/"><strong>State</strong></a> · <a href="https://camelcase.club/design-patterns/patterns/state/page/">step through it</a><br>Let an object change what it does when its state changes.<br><sub>In the metro: A gate is closed, open or out of order. The same tap does different things.</sub></td>
 </tr>
 <tr>
-<td width="190"><a href="patterns/strategy/"><img src="patterns/strategy/steps/4.png" width="170" alt="Park to Harbour. via Central: 14 min, 1 change. direct: 19 min, 0 changes. via Mill: 24 min, 1 change, step-free. The planner holds the rule fewest changes. fewest changes: direct, 19 min"></a></td>
-<td><a href="patterns/strategy/"><strong>Strategy</strong></a><br>The job stays. The rule that does it can be swapped.<br><sub>In the metro: Route choice: fastest, fewest changes or step-free.</sub></td>
+<td width="190"><a href="https://camelcase.club/design-patterns/patterns/strategy/page/#beat=3"><img src="patterns/strategy/steps/4.png" width="170" alt="Park to Harbour. via Central: 14 min, 1 change. direct: 19 min, 0 changes. via Mill: 24 min, 1 change, step-free. The planner holds the rule fewest changes. fewest changes: direct, 19 min"></a></td>
+<td><a href="patterns/strategy/"><strong>Strategy</strong></a> · <a href="https://camelcase.club/design-patterns/patterns/strategy/page/">step through it</a><br>The job stays. The rule that does it can be swapped.<br><sub>In the metro: Route choice: fastest, fewest changes or step-free.</sub></td>
 </tr>
 </table>
 <!-- patterns:end -->
@@ -185,4 +186,4 @@ Seventeen of the twenty-three Gang of Four patterns, in three languages: Builder
 make check
 ```
 
-It runs the tools' own tests, runs every program in all three languages and compares the output, and checks that every README matches its page. It uses `java`, `python3` and `node` from the path. `make check DOCKER=1` runs Python and Node.js in their official images, and `JAVA`, `PYTHON` or `NODE` names another command for a language.
+It runs the tools' own tests, runs every program in all three languages and compares the output, and checks that every README and the site's home page match the pages. It uses `java`, `python3` and `node` from the path. `make check DOCKER=1` runs Python and Node.js in their official images, and `JAVA`, `PYTHON` or `NODE` names another command for a language.

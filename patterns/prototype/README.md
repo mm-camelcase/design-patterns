@@ -2,17 +2,17 @@
 
 **Make a new object by copying one you have.**
 
-[Design patterns](../../README.md) · Creational pattern
+[Design patterns](../../README.md) · Creational pattern · **[Step through it live](https://camelcase.club/design-patterns/patterns/prototype/page/)**
 
 ## The problem
 
-<p align="center"><img src="steps/1.png" width="390" alt="Weekday: 06:00 Red, 06:10 Blue, 06:20 Red. Saturday is wanted the same, with its first train at 07:30."></p>
+<p align="center"><a href="https://camelcase.club/design-patterns/patterns/prototype/page/#beat=0"><img src="steps/1.png" width="390" alt="Weekday: 06:00 Red, 06:10 Blue, 06:20 Red. Saturday is wanted the same, with its first train at 07:30."></a></p>
 
 Saturday's timetable is the weekday one with a later first train. Typing it out again invites mistakes. Better to start from the one we already have.
 
 ## The pattern at work
 
-<p align="center"><img src="steps/5.png" width="390" alt="Weekday: its own rows, 06:00 Red, 06:10 Blue, 06:20 Red. First train 06:00. Saturday: its own rows, 06:00 Red, 06:10 Blue, 06:20 Red."></p>
+<p align="center"><a href="https://camelcase.club/design-patterns/patterns/prototype/page/#beat=4"><img src="steps/5.png" width="390" alt="Weekday: its own rows, 06:00 Red, 06:10 Blue, 06:20 Red. First train 06:00. Saturday: its own rows, 06:00 Red, 06:10 Blue, 06:20 Red."></a></p>
 
 **Copy the rows as well.** Start again. This time the copy gets rows of its own.
 
@@ -21,27 +21,27 @@ Saturday's timetable is the weekday one with a later first train. Typing it out 
 
 **1. The problem.** Saturday's timetable is the weekday one with a later first train. Typing it out again invites mistakes. Better to start from the one we already have.
 
-<p align="center"><img src="steps/1.png" width="390" alt="Weekday: 06:00 Red, 06:10 Blue, 06:20 Red. Saturday is wanted the same, with its first train at 07:30."></p>
+<p align="center"><a href="https://camelcase.club/design-patterns/patterns/prototype/page/#beat=0"><img src="steps/1.png" width="390" alt="Weekday: 06:00 Red, 06:10 Blue, 06:20 Red. Saturday is wanted the same, with its first train at 07:30."></a></p>
 
 **2. The idea.** Ask the timetable for a copy of itself, then change the copy. Look at where the copy's rows come from.
 
-<p align="center"><img src="steps/2.png" width="390" alt="Weekday: its own rows, 06:00 Red, 06:10 Blue, 06:20 Red. First train 06:00. Saturday: the same rows, 06:00 Red, 06:10 Blue, 06:20 Red."></p>
+<p align="center"><a href="https://camelcase.club/design-patterns/patterns/prototype/page/#beat=1"><img src="steps/2.png" width="390" alt="Weekday: its own rows, 06:00 Red, 06:10 Blue, 06:20 Red. First train 06:00. Saturday: the same rows, 06:00 Red, 06:10 Blue, 06:20 Red."></a></p>
 
 **3. Change the copy.** Saturday's first train moves to 07:30. What does the weekday timetable say now?
 
-<p align="center"><img src="steps/3.png" width="390" alt="Weekday: its own rows, 07:30 Red, 06:10 Blue, 06:20 Red. First train 06:00. Saturday: the same rows, 07:30 Red, 06:10 Blue, 06:20 Red. First train 07:30."></p>
+<p align="center"><a href="https://camelcase.club/design-patterns/patterns/prototype/page/#beat=2"><img src="steps/3.png" width="390" alt="Weekday: its own rows, 07:30 Red, 06:10 Blue, 06:20 Red. First train 06:00. Saturday: the same rows, 07:30 Red, 06:10 Blue, 06:20 Red. First train 07:30."></a></p>
 
 **4. The weekday moved too.** The copy got a new list but the same rows. Both timetables point at one first train.
 
-<p align="center"><img src="steps/4.png" width="390" alt="Weekday: its own rows, 07:30 Red, 06:10 Blue, 06:20 Red. First train 07:30, was 06:00. Saturday: the same rows, 07:30 Red, 06:10 Blue, 06:20 Red. First train 07:30."></p>
+<p align="center"><a href="https://camelcase.club/design-patterns/patterns/prototype/page/#beat=3"><img src="steps/4.png" width="390" alt="Weekday: its own rows, 07:30 Red, 06:10 Blue, 06:20 Red. First train 07:30, was 06:00. Saturday: the same rows, 07:30 Red, 06:10 Blue, 06:20 Red. First train 07:30."></a></p>
 
 **5. Copy the rows as well.** Start again. This time the copy gets rows of its own.
 
-<p align="center"><img src="steps/5.png" width="390" alt="Weekday: its own rows, 06:00 Red, 06:10 Blue, 06:20 Red. First train 06:00. Saturday: its own rows, 06:00 Red, 06:10 Blue, 06:20 Red."></p>
+<p align="center"><a href="https://camelcase.club/design-patterns/patterns/prototype/page/#beat=4"><img src="steps/5.png" width="390" alt="Weekday: its own rows, 06:00 Red, 06:10 Blue, 06:20 Red. First train 06:00. Saturday: its own rows, 06:00 Red, 06:10 Blue, 06:20 Red."></a></p>
 
 **6. Change the copy again.** Saturday moves to 07:30. The weekday still says 06:00.
 
-<p align="center"><img src="steps/6.png" width="390" alt="Weekday: its own rows, 06:00 Red, 06:10 Blue, 06:20 Red. First train 06:00. Saturday: its own rows, 07:30 Red, 06:10 Blue, 06:20 Red. First train 07:30."></p>
+<p align="center"><a href="https://camelcase.club/design-patterns/patterns/prototype/page/#beat=5"><img src="steps/6.png" width="390" alt="Weekday: its own rows, 06:00 Red, 06:10 Blue, 06:20 Red. First train 06:00. Saturday: its own rows, 07:30 Red, 06:10 Blue, 06:20 Red. First train 07:30."></a></p>
 
 </details>
 
@@ -234,6 +234,6 @@ Saturday first train: 07:30
 Weekday first train: 06:00
 ```
 
-The page you step through is [`page/index.html`](page/index.html). Open it in a browser and press Next.
+[Step through this pattern live](https://camelcase.club/design-patterns/patterns/prototype/page/), or open [`page/index.html`](page/index.html) from a clone.
 
 The same change gave two different results. The only difference was how deep the copy went. The program was run on OpenJDK 27.0.1, Python 3.15.3 and Node.js 26.15.1, and printed the same lines in all three.

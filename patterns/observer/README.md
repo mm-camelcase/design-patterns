@@ -2,17 +2,17 @@
 
 **One object announces. It does not know who is listening.**
 
-[Design patterns](../../README.md) · Behavioural pattern
+[Design patterns](../../README.md) · Behavioural pattern · **[Step through it live](https://camelcase.club/design-patterns/patterns/observer/page/)**
 
 ## The problem
 
-<p align="center"><img src="steps/1.png" width="390" alt="Park."></p>
+<p align="center"><a href="https://camelcase.club/design-patterns/patterns/observer/page/#beat=0"><img src="steps/1.png" width="390" alt="Park."></a></p>
 
 A train pulls into Park. The departure board, the control room and the timetable all need to know. Next month the gates will too. The station should not have to know who they all are.
 
 ## The pattern at work
 
-<p align="center"><img src="steps/4.png" width="390" alt="Park. Red 09:14. 1 board, 2 control, 3 timetable"></p>
+<p align="center"><a href="https://camelcase.club/design-patterns/patterns/observer/page/#beat=3"><img src="steps/4.png" width="390" alt="Park. Red 09:14. 1 board, 2 control, 3 timetable"></a></p>
 
 **Everyone on the list is told.** The station tells everyone on its list, in order. It does not know what each one does with the news.
 
@@ -21,27 +21,27 @@ A train pulls into Park. The departure board, the control room and the timetable
 
 **1. The problem.** A train pulls into Park. The departure board, the control room and the timetable all need to know. Next month the gates will too. The station should not have to know who they all are.
 
-<p align="center"><img src="steps/1.png" width="390" alt="Park."></p>
+<p align="center"><a href="https://camelcase.club/design-patterns/patterns/observer/page/#beat=0"><img src="steps/1.png" width="390" alt="Park."></a></p>
 
 **2. The idea.** The station keeps a list. Whoever wants to know joins it.
 
-<p align="center"><img src="steps/2.png" width="390" alt="Park. 1 board, 2 control, 3 timetable"></p>
+<p align="center"><a href="https://camelcase.club/design-patterns/patterns/observer/page/#beat=1"><img src="steps/2.png" width="390" alt="Park. 1 board, 2 control, 3 timetable"></a></p>
 
 **3. A train arrives.** A Red line train pulls in. The station announces it.
 
-<p align="center"><img src="steps/3.png" width="390" alt="Park. Red 09:14. 1 board, 2 control, 3 timetable"></p>
+<p align="center"><a href="https://camelcase.club/design-patterns/patterns/observer/page/#beat=2"><img src="steps/3.png" width="390" alt="Park. Red 09:14. 1 board, 2 control, 3 timetable"></a></p>
 
 **4. Everyone on the list is told.** The station tells everyone on its list, in order. It does not know what each one does with the news.
 
-<p align="center"><img src="steps/4.png" width="390" alt="Park. Red 09:14. 1 board, 2 control, 3 timetable"></p>
+<p align="center"><a href="https://camelcase.club/design-patterns/patterns/observer/page/#beat=3"><img src="steps/4.png" width="390" alt="Park. Red 09:14. 1 board, 2 control, 3 timetable"></a></p>
 
 **5. The board leaves.** The board is switched off for repair, so it leaves the list. Who will hear about the next train?
 
-<p align="center"><img src="steps/5.png" width="390" alt="Park. Red 09:14. 1 control, 2 timetable"></p>
+<p align="center"><a href="https://camelcase.club/design-patterns/patterns/observer/page/#beat=4"><img src="steps/5.png" width="390" alt="Park. Red 09:14. 1 control, 2 timetable"></a></p>
 
 **6. The next train.** Only the two still on the list. Nothing in the station changed.
 
-<p align="center"><img src="steps/6.png" width="390" alt="Park. Blue 09:20. 1 control, 2 timetable"></p>
+<p align="center"><a href="https://camelcase.club/design-patterns/patterns/observer/page/#beat=5"><img src="steps/6.png" width="390" alt="Park. Blue 09:20. 1 control, 2 timetable"></a></p>
 
 </details>
 
@@ -291,6 +291,6 @@ Park: Blue train in at 09:20
   timetable: 09:20 Blue ticked
 ```
 
-The page you step through is [`page/index.html`](page/index.html). Open it in a browser and press Next.
+[Step through this pattern live](https://camelcase.club/design-patterns/patterns/observer/page/), or open [`page/index.html`](page/index.html) from a clone.
 
 When the gates were added, nothing inside the station changed. Without the list, the station had to change in all three languages. Every step was recorded from the real program, run on OpenJDK 27.0.1, Python 3.15.3, Node.js 26.15.1.

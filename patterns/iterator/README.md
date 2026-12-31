@@ -2,17 +2,17 @@
 
 **Give out the items one at a time, however they are kept.**
 
-[Design patterns](../../README.md) · Behavioural pattern
+[Design patterns](../../README.md) · Behavioural pattern · **[Step through it live](https://camelcase.club/design-patterns/patterns/iterator/page/)**
 
 ## The problem
 
-<p align="center"><img src="steps/1.png" width="390" alt="Five stations in numbered boxes: 0 Park, 1 Grove, 2 Central, 3 Mill, 4 Harbour. Two callers each keep a counter and reach in by number: 1 and 3. Both break if the way the stations are kept changes."></p>
+<p align="center"><a href="https://camelcase.club/design-patterns/patterns/iterator/page/#beat=0"><img src="steps/1.png" width="390" alt="Five stations in numbered boxes: 0 Park, 1 Grove, 2 Central, 3 Mill, 4 Harbour. Two callers each keep a counter and reach in by number: 1 and 3. Both break if the way the stations are kept changes."></a></p>
 
 A line keeps its stations somehow: a list today, something else next year. Code that reaches in by position breaks when that changes, and every caller writes the same loop.
 
 ## The pattern at work
 
-<p align="center"><img src="steps/6.png" width="390" alt="The line: Park, express stop; Grove; Central, express stop; Mill; Harbour, express stop. The forwards walker has given Park, Grove. The backwards walker has given Harbour, Mill. Printed: two walkers: Grove and Mill"></p>
+<p align="center"><a href="https://camelcase.club/design-patterns/patterns/iterator/page/#beat=5"><img src="steps/6.png" width="390" alt="The line: Park, express stop; Grove; Central, express stop; Mill; Harbour, express stop. The forwards walker has given Park, Grove. The backwards walker has given Harbour, Mill. Printed: two walkers: Grove and Mill"></a></p>
 
 **Each moves only when asked.** Ask each once more: Grove and Mill. Neither walker has looked any further along the line than that.
 
@@ -21,27 +21,27 @@ A line keeps its stations somehow: a list today, something else next year. Code 
 
 **1. The problem.** A line keeps its stations somehow: a list today, something else next year. Code that reaches in by position breaks when that changes, and every caller writes the same loop.
 
-<p align="center"><img src="steps/1.png" width="390" alt="Five stations in numbered boxes: 0 Park, 1 Grove, 2 Central, 3 Mill, 4 Harbour. Two callers each keep a counter and reach in by number: 1 and 3. Both break if the way the stations are kept changes."></p>
+<p align="center"><a href="https://camelcase.club/design-patterns/patterns/iterator/page/#beat=0"><img src="steps/1.png" width="390" alt="Five stations in numbered boxes: 0 Park, 1 Grove, 2 Central, 3 Mill, 4 Harbour. Two callers each keep a counter and reach in by number: 1 and 3. Both break if the way the stations are kept changes."></a></p>
 
 **2. Ask for one at a time.** The line hands over a walker. Each time it is asked, the walker gives the next station. How the stations are kept stays the line's business.
 
-<p align="center"><img src="steps/2.png" width="390" alt="The line: Park, express stop; Grove; Central, express stop; Mill; Harbour, express stop. The forwards walker has given Park. Printed: forwards: Park"></p>
+<p align="center"><a href="https://camelcase.club/design-patterns/patterns/iterator/page/#beat=1"><img src="steps/2.png" width="390" alt="The line: Park, express stop; Grove; Central, express stop; Mill; Harbour, express stop. The forwards walker has given Park. Printed: forwards: Park"></a></p>
 
 **3. Until there are no more.** The loop keeps asking. After Harbour the walker says it has finished, and the loop ends.
 
-<p align="center"><img src="steps/3.png" width="390" alt="The line: Park, express stop; Grove; Central, express stop; Mill; Harbour, express stop. The forwards walker has given Park, Grove, Central, Mill, Harbour and has finished. Printed: forwards: Harbour"></p>
+<p align="center"><a href="https://camelcase.club/design-patterns/patterns/iterator/page/#beat=2"><img src="steps/3.png" width="390" alt="The line: Park, express stop; Grove; Central, express stop; Mill; Harbour, express stop. The forwards walker has given Park, Grove, Central, Mill, Harbour and has finished. Printed: forwards: Harbour"></a></p>
 
 **4. A different walk, the same loop.** The express walker passes over Grove and Mill. The loop that uses it has not changed by a letter.
 
-<p align="center"><img src="steps/4.png" width="390" alt="The line: Park, express stop; Grove; Central, express stop; Mill; Harbour, express stop. The express walker has given Park, Central, Harbour and has finished. It passed Grove and Mill. Printed: express: Harbour"></p>
+<p align="center"><a href="https://camelcase.club/design-patterns/patterns/iterator/page/#beat=3"><img src="steps/4.png" width="390" alt="The line: Park, express stop; Grove; Central, express stop; Mill; Harbour, express stop. The express walker has given Park, Central, Harbour and has finished. It passed Grove and Mill. Printed: express: Harbour"></a></p>
 
 **5. Two walkers, one line.** One walker starts from Park, another from Harbour. Each keeps its own place. The line keeps none.
 
-<p align="center"><img src="steps/5.png" width="390" alt="The line: Park, express stop; Grove; Central, express stop; Mill; Harbour, express stop. The forwards walker has given Park. The backwards walker has given Harbour. Printed: two walkers: Park and Harbour"></p>
+<p align="center"><a href="https://camelcase.club/design-patterns/patterns/iterator/page/#beat=4"><img src="steps/5.png" width="390" alt="The line: Park, express stop; Grove; Central, express stop; Mill; Harbour, express stop. The forwards walker has given Park. The backwards walker has given Harbour. Printed: two walkers: Park and Harbour"></a></p>
 
 **6. Each moves only when asked.** Ask each once more: Grove and Mill. Neither walker has looked any further along the line than that.
 
-<p align="center"><img src="steps/6.png" width="390" alt="The line: Park, express stop; Grove; Central, express stop; Mill; Harbour, express stop. The forwards walker has given Park, Grove. The backwards walker has given Harbour, Mill. Printed: two walkers: Grove and Mill"></p>
+<p align="center"><a href="https://camelcase.club/design-patterns/patterns/iterator/page/#beat=5"><img src="steps/6.png" width="390" alt="The line: Park, express stop; Grove; Central, express stop; Mill; Harbour, express stop. The forwards walker has given Park, Grove. The backwards walker has given Harbour, Mill. Printed: two walkers: Grove and Mill"></a></p>
 
 </details>
 
@@ -270,6 +270,6 @@ two walkers: Park and Harbour
 two walkers: Grove and Mill
 ```
 
-The page you step through is [`page/index.html`](page/index.html). Open it in a browser and press Next.
+[Step through this pattern live](https://camelcase.club/design-patterns/patterns/iterator/page/), or open [`page/index.html`](page/index.html) from a clone.
 
 Two different walks ran through the same loop, and a third was asked by hand. Nothing outside the line knew how it keeps its stations. The program was run on OpenJDK 27.0.1, Python 3.15.3 and Node.js 26.15.1, and printed the same lines in all three.

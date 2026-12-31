@@ -2,17 +2,17 @@
 
 **Name the parts, check them once, then make the thing.**
 
-[Design patterns](../../README.md) · Creational pattern
+[Design patterns](../../README.md) · Creational pattern · **[Step through it live](https://camelcase.club/design-patterns/patterns/builder/page/)**
 
 ## The problem
 
-<p align="center"><img src="steps/1.png" width="390" alt="park, harbour, none, false, none. park, harbour, mill, true, 09:30. Which is which?"></p>
+<p align="center"><a href="https://camelcase.club/design-patterns/patterns/builder/page/#beat=0"><img src="steps/1.png" width="390" alt="park, harbour, none, false, none. park, harbour, mill, true, 09:30. Which is which?"></a></p>
 
 A journey has two parts it must have and three it may. Given as one long list of values, nobody can tell which "true" means what, or what was left out.
 
 ## The pattern at work
 
-<p align="center"><img src="steps/5.png" width="390" alt="Journey 2. from: Park, to: Harbour, via: Mill, step-free: yes, after: 09:30. The check passed. The journey is made, and fixed: Park to Harbour via Mill, step-free, after 09:30."></p>
+<p align="center"><a href="https://camelcase.club/design-patterns/patterns/builder/page/#beat=4"><img src="steps/5.png" width="390" alt="Journey 2. from: Park, to: Harbour, via: Mill, step-free: yes, after: 09:30. The check passed. The journey is made, and fixed: Park to Harbour via Mill, step-free, after 09:30."></a></p>
 
 **The same last step.** The same check, the same kind of finished journey, this time with a route through Mill.
 
@@ -21,27 +21,27 @@ A journey has two parts it must have and three it may. Given as one long list of
 
 **1. The problem.** A journey has two parts it must have and three it may. Given as one long list of values, nobody can tell which "true" means what, or what was left out.
 
-<p align="center"><img src="steps/1.png" width="390" alt="park, harbour, none, false, none. park, harbour, mill, true, 09:30. Which is which?"></p>
+<p align="center"><a href="https://camelcase.club/design-patterns/patterns/builder/page/#beat=0"><img src="steps/1.png" width="390" alt="park, harbour, none, false, none. park, harbour, mill, true, 09:30. Which is which?"></a></p>
 
 **2. Name each part.** Give the parts one at a time, each by name. Nothing is made yet: the parts are only being collected.
 
-<p align="center"><img src="steps/2.png" width="390" alt="Journey 1. from: Park, to: Harbour, via: none, step-free: no, after: any time. The journey is not made yet."></p>
+<p align="center"><a href="https://camelcase.club/design-patterns/patterns/builder/page/#beat=1"><img src="steps/2.png" width="390" alt="Journey 1. from: Park, to: Harbour, via: none, step-free: no, after: any time. The journey is not made yet."></a></p>
 
 **3. Then ask for the journey.** The last step checks the parts and hands back a finished journey. From here on it cannot be changed.
 
-<p align="center"><img src="steps/3.png" width="390" alt="Journey 1. from: Park, to: Harbour, via: none, step-free: no, after: any time. The check passed. The journey is made, and fixed: Park to Harbour."></p>
+<p align="center"><a href="https://camelcase.club/design-patterns/patterns/builder/page/#beat=2"><img src="steps/3.png" width="390" alt="Journey 1. from: Park, to: Harbour, via: none, step-free: no, after: any time. The check passed. The journey is made, and fixed: Park to Harbour."></a></p>
 
 **4. Add only what you need.** The second journey names three more parts. Any part it leaves out keeps its usual value.
 
-<p align="center"><img src="steps/4.png" width="390" alt="Journey 2. from: Park, to: Harbour, via: Mill, step-free: yes, after: 09:30. The journey is not made yet."></p>
+<p align="center"><a href="https://camelcase.club/design-patterns/patterns/builder/page/#beat=3"><img src="steps/4.png" width="390" alt="Journey 2. from: Park, to: Harbour, via: Mill, step-free: yes, after: 09:30. The journey is not made yet."></a></p>
 
 **5. The same last step.** The same check, the same kind of finished journey, this time with a route through Mill.
 
-<p align="center"><img src="steps/5.png" width="390" alt="Journey 2. from: Park, to: Harbour, via: Mill, step-free: yes, after: 09:30. The check passed. The journey is made, and fixed: Park to Harbour via Mill, step-free, after 09:30."></p>
+<p align="center"><a href="https://camelcase.club/design-patterns/patterns/builder/page/#beat=4"><img src="steps/5.png" width="390" alt="Journey 2. from: Park, to: Harbour, via: Mill, step-free: yes, after: 09:30. The check passed. The journey is made, and fixed: Park to Harbour via Mill, step-free, after 09:30."></a></p>
 
 **6. A journey that makes no sense.** From and to are both Park. The check refuses, so a broken journey never reaches the rest of the program.
 
-<p align="center"><img src="steps/6.png" width="390" alt="Journey 3. from: Park, to: Park, via: none, step-free: no, after: any time. The check refused it: from and to are both Park. No journey was made."></p>
+<p align="center"><a href="https://camelcase.club/design-patterns/patterns/builder/page/#beat=5"><img src="steps/6.png" width="390" alt="Journey 3. from: Park, to: Park, via: none, step-free: no, after: any time. The check refused it: from and to are both Park. No journey was made."></a></p>
 
 </details>
 
@@ -241,6 +241,6 @@ Park to Harbour via Mill, step-free, after 09:30
 refused: from and to are both Park
 ```
 
-The page you step through is [`page/index.html`](page/index.html). Open it in a browser and press Next.
+[Step through this pattern live](https://camelcase.club/design-patterns/patterns/builder/page/), or open [`page/index.html`](page/index.html) from a clone.
 
 Three journeys were asked for by naming their parts. Two were made. The one that made no sense was refused, and nothing was handed back. The program was run on OpenJDK 27.0.1, Python 3.15.3 and Node.js 26.15.1, and printed the same lines in all three.

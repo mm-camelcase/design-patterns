@@ -2,17 +2,17 @@
 
 **Treat one thing and a group of things the same way.**
 
-[Design patterns](../../README.md) · Structural pattern
+[Design patterns](../../README.md) · Structural pattern · **[Step through it live](https://camelcase.club/design-patterns/patterns/composite/page/)**
 
 ## The problem
 
-<p align="center"><img src="steps/1.png" width="390" alt="unit A: car A1, 40 seats; car A2, 56 seats; car A3, 40 seats. unit B: car B1, 40 seats; car B2, 56 seats. Which am I holding?"></p>
+<p align="center"><a href="https://camelcase.club/design-patterns/patterns/composite/page/#beat=0"><img src="steps/1.png" width="390" alt="unit A: car A1, 40 seats; car A2, 56 seats; car A3, 40 seats. unit B: car B1, 40 seats; car B2, 56 seats. Which am I holding?"></a></p>
 
 A train is units, and a unit is cars. Counting seats means first finding out what you are holding, a car, a unit or a train, and each needs different code.
 
 ## The pattern at work
 
-<p align="center"><img src="steps/4.png" width="390" alt="unit A: car A1, 40 seats; car A2, 56 seats; car A3, 40 seats. unit B: car B1, 40 seats; car B2, 56 seats. &quot;seats?&quot; goes to train. train answers 232. unit A answers 136. unit B answers 96. It printed: train: 232 seats"></p>
+<p align="center"><a href="https://camelcase.club/design-patterns/patterns/composite/page/#beat=3"><img src="steps/4.png" width="390" alt="unit A: car A1, 40 seats; car A2, 56 seats; car A3, 40 seats. unit B: car B1, 40 seats; car B2, 56 seats. &quot;seats?&quot; goes to train. train answers 232. unit A answers 136. unit B answers 96. It printed: train: 232 seats"></a></p>
 
 **Ask the whole train.** The train asks its units, and each unit asks its cars. The code that asked wrote one line, the same line as for a single car.
 
@@ -21,27 +21,27 @@ A train is units, and a unit is cars. Counting seats means first finding out wha
 
 **1. The problem.** A train is units, and a unit is cars. Counting seats means first finding out what you are holding, a car, a unit or a train, and each needs different code.
 
-<p align="center"><img src="steps/1.png" width="390" alt="unit A: car A1, 40 seats; car A2, 56 seats; car A3, 40 seats. unit B: car B1, 40 seats; car B2, 56 seats. Which am I holding?"></p>
+<p align="center"><a href="https://camelcase.club/design-patterns/patterns/composite/page/#beat=0"><img src="steps/1.png" width="390" alt="unit A: car A1, 40 seats; car A2, 56 seats; car A3, 40 seats. unit B: car B1, 40 seats; car B2, 56 seats. Which am I holding?"></a></p>
 
 **2. Ask one car.** A car knows its own seats. It answers 40.
 
-<p align="center"><img src="steps/2.png" width="390" alt="unit A: car A1, 40 seats; car A2, 56 seats; car A3, 40 seats. unit B: car B1, 40 seats; car B2, 56 seats. &quot;seats?&quot; goes to car A1.  It printed: car A1: 40 seats"></p>
+<p align="center"><a href="https://camelcase.club/design-patterns/patterns/composite/page/#beat=1"><img src="steps/2.png" width="390" alt="unit A: car A1, 40 seats; car A2, 56 seats; car A3, 40 seats. unit B: car B1, 40 seats; car B2, 56 seats. &quot;seats?&quot; goes to car A1.  It printed: car A1: 40 seats"></a></p>
 
 **3. Ask a unit the same way.** A unit takes the same question. It asks each of its cars and adds up the answers: 136.
 
-<p align="center"><img src="steps/3.png" width="390" alt="unit A: car A1, 40 seats; car A2, 56 seats; car A3, 40 seats. unit B: car B1, 40 seats; car B2, 56 seats. &quot;seats?&quot; goes to unit A. unit A answers 136. It printed: unit A: 136 seats"></p>
+<p align="center"><a href="https://camelcase.club/design-patterns/patterns/composite/page/#beat=2"><img src="steps/3.png" width="390" alt="unit A: car A1, 40 seats; car A2, 56 seats; car A3, 40 seats. unit B: car B1, 40 seats; car B2, 56 seats. &quot;seats?&quot; goes to unit A. unit A answers 136. It printed: unit A: 136 seats"></a></p>
 
 **4. Ask the whole train.** The train asks its units, and each unit asks its cars. The code that asked wrote one line, the same line as for a single car.
 
-<p align="center"><img src="steps/4.png" width="390" alt="unit A: car A1, 40 seats; car A2, 56 seats; car A3, 40 seats. unit B: car B1, 40 seats; car B2, 56 seats. &quot;seats?&quot; goes to train. train answers 232. unit A answers 136. unit B answers 96. It printed: train: 232 seats"></p>
+<p align="center"><a href="https://camelcase.club/design-patterns/patterns/composite/page/#beat=3"><img src="steps/4.png" width="390" alt="unit A: car A1, 40 seats; car A2, 56 seats; car A3, 40 seats. unit B: car B1, 40 seats; car B2, 56 seats. &quot;seats?&quot; goes to train. train answers 232. unit A answers 136. unit B answers 96. It printed: train: 232 seats"></a></p>
 
 **5. Add a car.** Car B3 joins unit B. Only unit B is told.
 
-<p align="center"><img src="steps/5.png" width="390" alt="unit A: car A1, 40 seats; car A2, 56 seats; car A3, 40 seats. unit B: car B1, 40 seats; car B2, 56 seats; car B3, 40 seats. &quot;add B3&quot; goes to unit B."></p>
+<p align="center"><a href="https://camelcase.club/design-patterns/patterns/composite/page/#beat=4"><img src="steps/5.png" width="390" alt="unit A: car A1, 40 seats; car A2, 56 seats; car A3, 40 seats. unit B: car B1, 40 seats; car B2, 56 seats; car B3, 40 seats. &quot;add B3&quot; goes to unit B."></a></p>
 
 **6. Nothing else changed.** Ask the train again. The new car is counted, and no code that counts seats was touched.
 
-<p align="center"><img src="steps/6.png" width="390" alt="unit A: car A1, 40 seats; car A2, 56 seats; car A3, 40 seats. unit B: car B1, 40 seats; car B2, 56 seats; car B3, 40 seats. &quot;seats?&quot; goes to train. train answers 272. unit A answers 136. unit B answers 136. It printed: train: 272 seats"></p>
+<p align="center"><a href="https://camelcase.club/design-patterns/patterns/composite/page/#beat=5"><img src="steps/6.png" width="390" alt="unit A: car A1, 40 seats; car A2, 56 seats; car A3, 40 seats. unit B: car B1, 40 seats; car B2, 56 seats; car B3, 40 seats. &quot;seats?&quot; goes to train. train answers 272. unit A answers 136. unit B answers 136. It printed: train: 272 seats"></a></p>
 
 </details>
 
@@ -231,6 +231,6 @@ train: 232 seats
 train: 272 seats
 ```
 
-The page you step through is [`page/index.html`](page/index.html). Open it in a browser and press Next.
+[Step through this pattern live](https://camelcase.club/design-patterns/patterns/composite/page/), or open [`page/index.html`](page/index.html) from a clone.
 
 One question was put to a car, a unit and a train. No caller checked which it was asking. The program was run on OpenJDK 27.0.1, Python 3.15.3 and Node.js 26.15.1, and printed the same lines in all three.

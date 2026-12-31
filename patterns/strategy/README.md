@@ -2,17 +2,17 @@
 
 **The job stays. The rule that does it can be swapped.**
 
-[Design patterns](../../README.md) · Behavioural pattern
+[Design patterns](../../README.md) · Behavioural pattern · **[Step through it live](https://camelcase.club/design-patterns/patterns/strategy/page/)**
 
 ## The problem
 
-<p align="center"><img src="steps/1.png" width="390" alt="Park to Harbour. via Central: 14 min, 1 change. direct: 19 min, 0 changes. via Mill: 24 min, 1 change, step-free. The planner holds no rule."></p>
+<p align="center"><a href="https://camelcase.club/design-patterns/patterns/strategy/page/#beat=0"><img src="steps/1.png" width="390" alt="Park to Harbour. via Central: 14 min, 1 change. direct: 19 min, 0 changes. via Mill: 24 min, 1 change, step-free. The planner holds no rule."></a></p>
 
 Three ways from Park to Harbour. Which is best depends on what you care about: speed, changes or stairs. The planner should not need an "if" for every answer.
 
 ## The pattern at work
 
-<p align="center"><img src="steps/4.png" width="390" alt="Park to Harbour. via Central: 14 min, 1 change. direct: 19 min, 0 changes. via Mill: 24 min, 1 change, step-free. The planner holds the rule fewest changes. fewest changes: direct, 19 min"></p>
+<p align="center"><a href="https://camelcase.club/design-patterns/patterns/strategy/page/#beat=3"><img src="steps/4.png" width="390" alt="Park to Harbour. via Central: 14 min, 1 change. direct: 19 min, 0 changes. via Mill: 24 min, 1 change, step-free. The planner holds the rule fewest changes. fewest changes: direct, 19 min"></a></p>
 
 **Swap the rule.** Same planner, same three ways. A different rule picks a different way.
 
@@ -21,27 +21,27 @@ Three ways from Park to Harbour. Which is best depends on what you care about: s
 
 **1. The problem.** Three ways from Park to Harbour. Which is best depends on what you care about: speed, changes or stairs. The planner should not need an "if" for every answer.
 
-<p align="center"><img src="steps/1.png" width="390" alt="Park to Harbour. via Central: 14 min, 1 change. direct: 19 min, 0 changes. via Mill: 24 min, 1 change, step-free. The planner holds no rule."></p>
+<p align="center"><a href="https://camelcase.club/design-patterns/patterns/strategy/page/#beat=0"><img src="steps/1.png" width="390" alt="Park to Harbour. via Central: 14 min, 1 change. direct: 19 min, 0 changes. via Mill: 24 min, 1 change, step-free. The planner holds no rule."></a></p>
 
 **2. The idea.** Make each way of choosing a rule of its own. The planner holds one rule and asks it.
 
-<p align="center"><img src="steps/2.png" width="390" alt="Park to Harbour. via Central: 14 min, 1 change. direct: 19 min, 0 changes. via Mill: 24 min, 1 change, step-free. The planner holds the rule fastest."></p>
+<p align="center"><a href="https://camelcase.club/design-patterns/patterns/strategy/page/#beat=1"><img src="steps/2.png" width="390" alt="Park to Harbour. via Central: 14 min, 1 change. direct: 19 min, 0 changes. via Mill: 24 min, 1 change, step-free. The planner holds the rule fastest."></a></p>
 
 **3. The planner asks its rule.** The rule looks at the three ways and picks the quickest. The planner only reports what it was told.
 
-<p align="center"><img src="steps/3.png" width="390" alt="Park to Harbour. via Central: 14 min, 1 change. direct: 19 min, 0 changes. via Mill: 24 min, 1 change, step-free. The planner holds the rule fastest. fastest: via Central, 14 min"></p>
+<p align="center"><a href="https://camelcase.club/design-patterns/patterns/strategy/page/#beat=2"><img src="steps/3.png" width="390" alt="Park to Harbour. via Central: 14 min, 1 change. direct: 19 min, 0 changes. via Mill: 24 min, 1 change, step-free. The planner holds the rule fastest. fastest: via Central, 14 min"></a></p>
 
 **4. Swap the rule.** Same planner, same three ways. A different rule picks a different way.
 
-<p align="center"><img src="steps/4.png" width="390" alt="Park to Harbour. via Central: 14 min, 1 change. direct: 19 min, 0 changes. via Mill: 24 min, 1 change, step-free. The planner holds the rule fewest changes. fewest changes: direct, 19 min"></p>
+<p align="center"><a href="https://camelcase.club/design-patterns/patterns/strategy/page/#beat=3"><img src="steps/4.png" width="390" alt="Park to Harbour. via Central: 14 min, 1 change. direct: 19 min, 0 changes. via Mill: 24 min, 1 change, step-free. The planner holds the rule fewest changes. fewest changes: direct, 19 min"></a></p>
 
 **5. A rule that ignores the clock.** This rule cares about stairs, not minutes. The planner still does not know how the choice is made.
 
-<p align="center"><img src="steps/5.png" width="390" alt="Park to Harbour. via Central: 14 min, 1 change. direct: 19 min, 0 changes. via Mill: 24 min, 1 change, step-free. The planner holds the rule step-free. step-free: via Mill, 24 min"></p>
+<p align="center"><a href="https://camelcase.club/design-patterns/patterns/strategy/page/#beat=4"><img src="steps/5.png" width="390" alt="Park to Harbour. via Central: 14 min, 1 change. direct: 19 min, 0 changes. via Mill: 24 min, 1 change, step-free. The planner holds the rule step-free. step-free: via Mill, 24 min"></a></p>
 
 **6. A rule written on the spot.** Central is closed today. One new rule, written where it is used. Nothing in the planner changed.
 
-<p align="center"><img src="steps/6.png" width="390" alt="Park to Harbour. via Central: 14 min, 1 change. direct: 19 min, 0 changes. via Mill: 24 min, 1 change, step-free. The planner holds the rule not via Central. not via Central: direct, 19 min"></p>
+<p align="center"><a href="https://camelcase.club/design-patterns/patterns/strategy/page/#beat=5"><img src="steps/6.png" width="390" alt="Park to Harbour. via Central: 14 min, 1 change. direct: 19 min, 0 changes. via Mill: 24 min, 1 change, step-free. The planner holds the rule not via Central. not via Central: direct, 19 min"></a></p>
 
 </details>
 
@@ -278,6 +278,6 @@ step-free: via Mill, 24 min
 not via Central: direct, 19 min
 ```
 
-The page you step through is [`page/index.html`](page/index.html). Open it in a browser and press Next.
+[Step through this pattern live](https://camelcase.club/design-patterns/patterns/strategy/page/), or open [`page/index.html`](page/index.html) from a clone.
 
 The fourth rule was added without touching the planner, in all three languages. The program was run on OpenJDK 27.0.1, Python 3.15.3 and Node.js 26.15.1, and printed the same lines in all three.

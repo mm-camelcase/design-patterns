@@ -1,4 +1,6 @@
 {
+  "site": "https://camelcase.club/design-patterns/",
+  "repo": "https://github.com/mm-camelcase/design-patterns",
   "categories": ["Creational", "Structural", "Behavioural"],
   "patterns": [
     {

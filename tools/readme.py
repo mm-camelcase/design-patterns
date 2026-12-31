@@ -4,7 +4,8 @@
     python3 tools/readme.py --check  # say which are out of date, and exit 1 if any are
 
 Every word comes from the pattern's own page data (patterns/<name>/page/data.js), its code,
-its expected.txt and its line in patterns.json. Nothing is typed here.
+its expected.txt and its line in patterns.json. Nothing is typed here. Each picture links to the
+pattern's page on the live site, whose address is "site" in patterns.json.
 """
 import html
 import json
@@ -35,12 +36,19 @@ def sentence(heading):
     return heading if heading[-1] in ".?!:" else heading + "."
 
 
-def picture(step, alt, width=390, prefix=""):
-    return f'<p align="center"><img src="{prefix}steps/{step}.png" width="{width}" alt="{html.escape(alt.strip())}"></p>'
+def live(data, name, step=None):
+    """The address of a pattern's page on the live site, opened at a step if one is given."""
+    return f"{data['site']}patterns/{name}/page/" + (f"#beat={step - 1}" if step else "")
+
+
+def picture(step, alt, link):
+    """A step's still. A click opens the live page at that step."""
+    return f'<p align="center"><a href="{link}"><img src="steps/{step}.png" width="390" alt="{html.escape(alt.strip())}"></a></p>'
 
 
 def pattern_readme(entry, root=ROOT):
-    folder = root / "patterns" / entry["name"]
+    data, name = index(root), entry["name"]
+    folder = root / "patterns" / name
     run, page = page_data(folder)
     alts = json.loads((folder / "steps" / "alt.json").read_text())
     beats, key = page["beats"], entry["key"]
@@ -49,17 +57,17 @@ def pattern_readme(entry, root=ROOT):
         "",
         f"**{page['definition']}**",
         "",
-        f"[Design patterns](../../README.md) · {entry['category']} pattern",
+        f"[Design patterns](../../README.md) · {entry['category']} pattern · **[Step through it live]({live(data, name)})**",
         "",
         "## The problem",
         "",
-        picture(1, alts[0]),
+        picture(1, alts[0], live(data, name, 1)),
         "",
         beats[0]["text"],
         "",
         "## The pattern at work",
         "",
-        picture(key, alts[key - 1]),
+        picture(key, alts[key - 1], live(data, name, key)),
         "",
         f"**{sentence(beats[key - 1]['heading'])}** {beats[key - 1]['text']}",
         "",
@@ -68,7 +76,7 @@ def pattern_readme(entry, root=ROOT):
         "",
     ]
     for n, beat in enumerate(beats, start=1):
-        out += [f"**{n}. {sentence(beat['heading'])}** {beat['text']}", "", picture(n, alts[n - 1]), ""]
+        out += [f"**{n}. {sentence(beat['heading'])}** {beat['text']}", "", picture(n, alts[n - 1], live(data, name, n)), ""]
     out += ["</details>", "", "## How the languages differ", "", page["languages"]["lead"], ""]
     texts = {item["lang"]: item["text"] for item in page["languages"]["items"]}
     out += [f"- **{label}.** {texts[lang]}" for lang, label, _, _ in LANGS]
@@ -94,7 +102,7 @@ def pattern_readme(entry, root=ROOT):
         out += ["```bash", f"{command} code/{run['langs'][lang]['file']}", "```", ""]
     out += ["```text", (folder / "expected.txt").read_text().rstrip("\n"), "```", ""]
     out += [
-        "The page you step through is [`page/index.html`](page/index.html). Open it in a browser and press Next.",
+        f"[Step through this pattern live]({live(data, name)}), or open [`page/index.html`](page/index.html) from a clone.",
         "",
         f"{page['proof']} {page['recorded']}",
         "",
@@ -119,8 +127,8 @@ def patterns_block(data, root=ROOT):
             link = f"patterns/{entry['name']}/"
             out += [
                 "<tr>",
-                f'<td width="190"><a href="{link}"><img src="{link}steps/{entry["key"]}.png" width="170" alt="{html.escape(alt.strip())}"></a></td>',
-                f'<td><a href="{link}"><strong>{html.escape(page["title"])}</strong></a><br>{html.escape(page["definition"], quote=False)}<br>'
+                f'<td width="190"><a href="{live(data, entry["name"], entry["key"])}"><img src="{link}steps/{entry["key"]}.png" width="170" alt="{html.escape(alt.strip())}"></a></td>',
+                f'<td><a href="{link}"><strong>{html.escape(page["title"])}</strong></a> · <a href="{live(data, entry["name"])}">step through it</a><br>{html.escape(page["definition"], quote=False)}<br>'
                 f'<sub>In the metro: {md_to_html(entry["scene"])}</sub></td>',
                 "</tr>",
             ]

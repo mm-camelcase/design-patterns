@@ -2,17 +2,17 @@
 
 **Turn an action into an object you can keep, queue and undo.**
 
-[Design patterns](../../README.md) · Behavioural pattern
+[Design patterns](../../README.md) · Behavioural pattern · **[Step through it live](https://camelcase.club/design-patterns/patterns/command/page/)**
 
 ## The problem
 
-<p align="center"><img src="steps/1.png" width="390" alt="Red line: Park, Central, Mill, Harbour. R1 at Park is held. Stops are Park, Central, Harbour. The control room kept no note of what was done, or in what order."></p>
+<p align="center"><a href="https://camelcase.club/design-patterns/patterns/command/page/#beat=0"><img src="steps/1.png" width="390" alt="Red line: Park, Central, Mill, Harbour. R1 at Park is held. Stops are Park, Central, Harbour. The control room kept no note of what was done, or in what order."></a></p>
 
 The control room holds trains and skips stations. A controller who makes a mistake needs to take the last order back. A plain call leaves nothing behind to take back.
 
 ## The pattern at work
 
-<p align="center"><img src="steps/5.png" width="390" alt="Red line: Park, Central, Mill, Harbour. R1 at Park is held. Stops are Park, Central, Mill, Harbour. On the log, newest first: hold R1 at Park. undo: stops are Park, Central, Mill, Harbour"></p>
+<p align="center"><a href="https://camelcase.club/design-patterns/patterns/command/page/#beat=4"><img src="steps/5.png" width="390" alt="Red line: Park, Central, Mill, Harbour. R1 at Park is held. Stops are Park, Central, Mill, Harbour. On the log, newest first: hold R1 at Park. undo: stops are Park, Central, Mill, Harbour"></a></p>
 
 **Undo.** Undo takes the newest order off the log and asks it to reverse itself. The control room never needs to know what the order was.
 
@@ -21,27 +21,27 @@ The control room holds trains and skips stations. A controller who makes a mista
 
 **1. The problem.** The control room holds trains and skips stations. A controller who makes a mistake needs to take the last order back. A plain call leaves nothing behind to take back.
 
-<p align="center"><img src="steps/1.png" width="390" alt="Red line: Park, Central, Mill, Harbour. R1 at Park is held. Stops are Park, Central, Harbour. The control room kept no note of what was done, or in what order."></p>
+<p align="center"><a href="https://camelcase.club/design-patterns/patterns/command/page/#beat=0"><img src="steps/1.png" width="390" alt="Red line: Park, Central, Mill, Harbour. R1 at Park is held. Stops are Park, Central, Harbour. The control room kept no note of what was done, or in what order."></a></p>
 
 **2. An order you can hold.** "Hold R1 at Park" is made as an object. It knows how to do the job and how to reverse it. Nothing has happened to the train yet.
 
-<p align="center"><img src="steps/2.png" width="390" alt="Red line: Park, Central, Mill, Harbour. R1 at Park is running. Stops are Park, Central, Mill, Harbour. The control room has the order hold R1 at Park, not yet run. The log is empty."></p>
+<p align="center"><a href="https://camelcase.club/design-patterns/patterns/command/page/#beat=1"><img src="steps/2.png" width="390" alt="Red line: Park, Central, Mill, Harbour. R1 at Park is running. Stops are Park, Central, Mill, Harbour. The control room has the order hold R1 at Park, not yet run. The log is empty."></a></p>
 
 **3. Run it, and keep it.** The control room runs the order and puts it on the log. R1 is held at Park.
 
-<p align="center"><img src="steps/3.png" width="390" alt="Red line: Park, Central, Mill, Harbour. R1 at Park is held. Stops are Park, Central, Mill, Harbour. On the log, newest first: hold R1 at Park. hold R1 at Park: R1 is held"></p>
+<p align="center"><a href="https://camelcase.club/design-patterns/patterns/command/page/#beat=2"><img src="steps/3.png" width="390" alt="Red line: Park, Central, Mill, Harbour. R1 at Park is held. Stops are Park, Central, Mill, Harbour. On the log, newest first: hold R1 at Park. hold R1 at Park: R1 is held"></a></p>
 
 **4. A second order.** "Skip Mill" is a different job, made and run in the same way. It goes on top of the log.
 
-<p align="center"><img src="steps/4.png" width="390" alt="Red line: Park, Central, Mill, Harbour. R1 at Park is held. Stops are Park, Central, Harbour. On the log, newest first: skip Mill, hold R1 at Park. skip Mill: stops are Park, Central, Harbour"></p>
+<p align="center"><a href="https://camelcase.club/design-patterns/patterns/command/page/#beat=3"><img src="steps/4.png" width="390" alt="Red line: Park, Central, Mill, Harbour. R1 at Park is held. Stops are Park, Central, Harbour. On the log, newest first: skip Mill, hold R1 at Park. skip Mill: stops are Park, Central, Harbour"></a></p>
 
 **5. Undo.** Undo takes the newest order off the log and asks it to reverse itself. The control room never needs to know what the order was.
 
-<p align="center"><img src="steps/5.png" width="390" alt="Red line: Park, Central, Mill, Harbour. R1 at Park is held. Stops are Park, Central, Mill, Harbour. On the log, newest first: hold R1 at Park. undo: stops are Park, Central, Mill, Harbour"></p>
+<p align="center"><a href="https://camelcase.club/design-patterns/patterns/command/page/#beat=4"><img src="steps/5.png" width="390" alt="Red line: Park, Central, Mill, Harbour. R1 at Park is held. Stops are Park, Central, Mill, Harbour. On the log, newest first: hold R1 at Park. undo: stops are Park, Central, Mill, Harbour"></a></p>
 
 **6. Undo again.** The hold is reversed. The log is empty, and the line is as it began.
 
-<p align="center"><img src="steps/6.png" width="390" alt="Red line: Park, Central, Mill, Harbour. R1 at Park is running. Stops are Park, Central, Mill, Harbour. The log is empty. undo: R1 is running"></p>
+<p align="center"><a href="https://camelcase.club/design-patterns/patterns/command/page/#beat=5"><img src="steps/6.png" width="390" alt="Red line: Park, Central, Mill, Harbour. R1 at Park is running. Stops are Park, Central, Mill, Harbour. The log is empty. undo: R1 is running"></a></p>
 
 </details>
 
@@ -309,6 +309,6 @@ undo: stops are Park, Central, Mill, Harbour
 undo: R1 is running
 ```
 
-The page you step through is [`page/index.html`](page/index.html). Open it in a browser and press Next.
+[Step through this pattern live](https://camelcase.club/design-patterns/patterns/command/page/), or open [`page/index.html`](page/index.html) from a clone.
 
 Two different orders were run, then undone in reverse. The control room never looked inside either. The program was run on OpenJDK 27.0.1, Python 3.15.3 and Node.js 26.15.1, and printed the same lines in all three.

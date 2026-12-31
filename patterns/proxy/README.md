@@ -2,17 +2,17 @@
 
 **Put a stand-in in front of the real thing, with the same face.**
 
-[Design patterns](../../README.md) · Structural pattern
+[Design patterns](../../README.md) · Structural pattern · **[Step through it live](https://camelcase.club/design-patterns/patterns/proxy/page/)**
 
 ## The problem
 
-<p align="center"><img src="steps/1.png" width="390" alt="The board is joined straight to the live feed by a slow line. 3 questions wait on it: Park, Park, Park. The feed has been asked 3 times."></p>
+<p align="center"><a href="https://camelcase.club/design-patterns/patterns/proxy/page/#beat=0"><img src="steps/1.png" width="390" alt="The board is joined straight to the live feed by a slow line. 3 questions wait on it: Park, Park, Park. The feed has been asked 3 times."></a></p>
 
 The live feed is slow, and the board asks it the same question over and over. The board should not have to know that, or change how it asks.
 
 ## The pattern at work
 
-<p align="center"><img src="steps/4.png" width="390" alt="The board, the stand-in and the live feed, in a line. The feed was not reached. The stand-in has kept: Park, Red 3 min. The feed has been asked 1 time. Park: Red in 3 min"></p>
+<p align="center"><a href="https://camelcase.club/design-patterns/patterns/proxy/page/#beat=3"><img src="steps/4.png" width="390" alt="The board, the stand-in and the live feed, in a line. The feed was not reached. The stand-in has kept: Park, Red 3 min. The feed has been asked 1 time. Park: Red in 3 min"></a></p>
 
 **Same question, no trip.** The board asks for Park again. The stand-in answers from memory. The feed is never reached.
 
@@ -21,27 +21,27 @@ The live feed is slow, and the board asks it the same question over and over. Th
 
 **1. The problem.** The live feed is slow, and the board asks it the same question over and over. The board should not have to know that, or change how it asks.
 
-<p align="center"><img src="steps/1.png" width="390" alt="The board is joined straight to the live feed by a slow line. 3 questions wait on it: Park, Park, Park. The feed has been asked 3 times."></p>
+<p align="center"><a href="https://camelcase.club/design-patterns/patterns/proxy/page/#beat=0"><img src="steps/1.png" width="390" alt="The board is joined straight to the live feed by a slow line. 3 questions wait on it: Park, Park, Park. The feed has been asked 3 times."></a></p>
 
 **2. Put a stand-in in front.** The board asks the stand-in exactly as it would ask the feed. The stand-in has no answer yet, so it asks the real feed.
 
-<p align="center"><img src="steps/2.png" width="390" alt="The board, the stand-in and the live feed, in a line. The stand-in has kept: nothing yet. The feed has been asked 1 time. feed asked: Park"></p>
+<p align="center"><a href="https://camelcase.club/design-patterns/patterns/proxy/page/#beat=1"><img src="steps/2.png" width="390" alt="The board, the stand-in and the live feed, in a line. The stand-in has kept: nothing yet. The feed has been asked 1 time. feed asked: Park"></a></p>
 
 **3. It keeps the answer.** The answer goes back to the board. On the way, the stand-in keeps it for next time.
 
-<p align="center"><img src="steps/3.png" width="390" alt="The board, the stand-in and the live feed, in a line. The stand-in has kept: Park, Red 3 min. The feed has been asked 1 time. Park: Red in 3 min"></p>
+<p align="center"><a href="https://camelcase.club/design-patterns/patterns/proxy/page/#beat=2"><img src="steps/3.png" width="390" alt="The board, the stand-in and the live feed, in a line. The stand-in has kept: Park, Red 3 min. The feed has been asked 1 time. Park: Red in 3 min"></a></p>
 
 **4. Same question, no trip.** The board asks for Park again. The stand-in answers from memory. The feed is never reached.
 
-<p align="center"><img src="steps/4.png" width="390" alt="The board, the stand-in and the live feed, in a line. The feed was not reached. The stand-in has kept: Park, Red 3 min. The feed has been asked 1 time. Park: Red in 3 min"></p>
+<p align="center"><a href="https://camelcase.club/design-patterns/patterns/proxy/page/#beat=3"><img src="steps/4.png" width="390" alt="The board, the stand-in and the live feed, in a line. The feed was not reached. The stand-in has kept: Park, Red 3 min. The feed has been asked 1 time. Park: Red in 3 min"></a></p>
 
 **5. A new question goes through.** Nobody has asked about Harbour yet. The stand-in passes the question on, and keeps that answer too.
 
-<p align="center"><img src="steps/5.png" width="390" alt="The board, the stand-in and the live feed, in a line. The stand-in has kept: Park, Red 3 min; Harbour, Blue 6 min. The feed has been asked 2 times. Harbour: Blue in 6 min"></p>
+<p align="center"><a href="https://camelcase.club/design-patterns/patterns/proxy/page/#beat=4"><img src="steps/5.png" width="390" alt="The board, the stand-in and the live feed, in a line. The stand-in has kept: Park, Red 3 min; Harbour, Blue 6 min. The feed has been asked 2 times. Harbour: Blue in 6 min"></a></p>
 
 **6. The board never knew.** Three questions, two trips. The board's code is the same as if it held the feed itself.
 
-<p align="center"><img src="steps/6.png" width="390" alt="The board, the stand-in and the live feed, in a line. The stand-in has kept: Park, Red 3 min; Harbour, Blue 6 min. The feed has been asked 2 times. 3 questions, feed asked 2 times"></p>
+<p align="center"><a href="https://camelcase.club/design-patterns/patterns/proxy/page/#beat=5"><img src="steps/6.png" width="390" alt="The board, the stand-in and the live feed, in a line. The stand-in has kept: Park, Red 3 min; Harbour, Blue 6 min. The feed has been asked 2 times. 3 questions, feed asked 2 times"></a></p>
 
 </details>
 
@@ -259,6 +259,6 @@ Harbour: Blue in 6 min
 3 questions, feed asked 2 times
 ```
 
-The page you step through is [`page/index.html`](page/index.html). Open it in a browser and press Next.
+[Step through this pattern live](https://camelcase.club/design-patterns/patterns/proxy/page/), or open [`page/index.html`](page/index.html) from a clone.
 
 The board asked three questions in the same way. The feed answered two of them. The program was run on OpenJDK 27.0.1, Python 3.15.3 and Node.js 26.15.1, and printed the same lines in all three.

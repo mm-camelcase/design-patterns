@@ -2,17 +2,17 @@
 
 **Let an object change what it does when its state changes.**
 
-[Design patterns](../../README.md) · Behavioural pattern
+[Design patterns](../../README.md) · Behavioural pattern · **[Step through it live](https://camelcase.club/design-patterns/patterns/state/page/)**
 
 ## The problem
 
-<p align="center"><img src="steps/1.png" width="390" alt="tap, pass, fault: each checks whether the gate is closed, open, out of order. A new state means a change in every one."></p>
+<p align="center"><a href="https://camelcase.club/design-patterns/patterns/state/page/#beat=0"><img src="steps/1.png" width="390" alt="tap, pass, fault: each checks whether the gate is closed, open, out of order. A new state means a change in every one."></a></p>
 
 A gate acts differently when closed, open or out of order. With a check of the state inside every action, each new state means editing them all, and one missed check lets people through.
 
 ## The pattern at work
 
-<p align="center"><img src="steps/3.png" width="390" alt="What happened: tap. The state open says: already open. The gate still holds the state open. Printed: tap: already open"></p>
+<p align="center"><a href="https://camelcase.club/design-patterns/patterns/state/page/#beat=2"><img src="steps/3.png" width="390" alt="What happened: tap. The state open says: already open. The gate still holds the state open. Printed: tap: already open"></a></p>
 
 **Same tap, different state.** The gate is open now, so the same tap goes to a different state. Open answers: already open.
 
@@ -21,27 +21,27 @@ A gate acts differently when closed, open or out of order. With a check of the s
 
 **1. The problem.** A gate acts differently when closed, open or out of order. With a check of the state inside every action, each new state means editing them all, and one missed check lets people through.
 
-<p align="center"><img src="steps/1.png" width="390" alt="tap, pass, fault: each checks whether the gate is closed, open, out of order. A new state means a change in every one."></p>
+<p align="center"><a href="https://camelcase.club/design-patterns/patterns/state/page/#beat=0"><img src="steps/1.png" width="390" alt="tap, pass, fault: each checks whether the gate is closed, open, out of order. A new state means a change in every one."></a></p>
 
 **2. Each state knows its own rules.** The gate keeps its current state and hands every tap to it. Closed knows what a tap means for a closed gate: open.
 
-<p align="center"><img src="steps/2.png" width="390" alt="What happened: tap. The state closed says: the gate opens. The gate now holds the state open. Printed: tap: the gate opens"></p>
+<p align="center"><a href="https://camelcase.club/design-patterns/patterns/state/page/#beat=1"><img src="steps/2.png" width="390" alt="What happened: tap. The state closed says: the gate opens. The gate now holds the state open. Printed: tap: the gate opens"></a></p>
 
 **3. Same tap, different state.** The gate is open now, so the same tap goes to a different state. Open answers: already open.
 
-<p align="center"><img src="steps/3.png" width="390" alt="What happened: tap. The state open says: already open. The gate still holds the state open. Printed: tap: already open"></p>
+<p align="center"><a href="https://camelcase.club/design-patterns/patterns/state/page/#beat=2"><img src="steps/3.png" width="390" alt="What happened: tap. The state open says: already open. The gate still holds the state open. Printed: tap: already open"></a></p>
 
 **4. A state names the next one.** Someone walks through. Open says the gate closes, and names closed as the state to hold next.
 
-<p align="center"><img src="steps/4.png" width="390" alt="What happened: pass. The state open says: the gate closes. The gate now holds the state closed. Printed: pass: the gate closes"></p>
+<p align="center"><a href="https://camelcase.club/design-patterns/patterns/state/page/#beat=3"><img src="steps/4.png" width="390" alt="What happened: pass. The state open says: the gate closes. The gate now holds the state closed. Printed: pass: the gate closes"></a></p>
 
 **5. A state that refuses.** A fault puts the gate out of order. Now the very same tap is turned away: use another gate.
 
-<p align="center"><img src="steps/5.png" width="390" alt="What happened: tap. The state out of order says: use another gate. The gate still holds the state out of order. Printed: tap: use another gate"></p>
+<p align="center"><a href="https://camelcase.club/design-patterns/patterns/state/page/#beat=4"><img src="steps/5.png" width="390" alt="What happened: tap. The state out of order says: use another gate. The gate still holds the state out of order. Printed: tap: use another gate"></a></p>
 
 **6. Back in service.** A repair means something only when the gate is out of order. That state names closed, and the gate is back.
 
-<p align="center"><img src="steps/6.png" width="390" alt="What happened: repair. The state out of order says: the gate is closed. The gate now holds the state closed. Printed: repair: the gate is closed"></p>
+<p align="center"><a href="https://camelcase.club/design-patterns/patterns/state/page/#beat=5"><img src="steps/6.png" width="390" alt="What happened: repair. The state out of order says: the gate is closed. The gate now holds the state closed. Printed: repair: the gate is closed"></a></p>
 
 </details>
 
@@ -251,6 +251,6 @@ tap: use another gate
 repair: the gate is closed
 ```
 
-The page you step through is [`page/index.html`](page/index.html). Open it in a browser and press Next.
+[Step through this pattern live](https://camelcase.club/design-patterns/patterns/state/page/), or open [`page/index.html`](page/index.html) from a clone.
 
 The same tap did three different things. The gate's own code never asked which state it was in. The program was run on OpenJDK 27.0.1, Python 3.15.3 and Node.js 26.15.1, and printed the same lines in all three.

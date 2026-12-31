@@ -2,17 +2,17 @@
 
 **Keep a sealed copy of an object's state, to put back later.**
 
-[Design patterns](../../README.md) · Behavioural pattern
+[Design patterns](../../README.md) · Behavioural pattern · **[Step through it live](https://camelcase.club/design-patterns/patterns/memento/page/)**
 
 ## The problem
 
-<p align="center"><img src="steps/1.png" width="390" alt="Service plan: 12 trains an hour, stops Park, Central, Mill, Harbour. The control room has a note of its own: trains, and not all of the rest."></p>
+<p align="center"><a href="https://camelcase.club/design-patterns/patterns/memento/page/#beat=0"><img src="steps/1.png" width="390" alt="Service plan: 12 trains an hour, stops Park, Central, Mill, Harbour. The control room has a note of its own: trains, and not all of the rest."></a></p>
 
 A disruption means changing the service plan fast, then putting it back exactly. If the control room notes the old values itself, it must know every detail of the plan, and can miss one.
 
 ## The pattern at work
 
-<p align="center"><img src="steps/5.png" width="390" alt="Service plan: 12 trains an hour, stops Park, Central, Mill, Harbour. The snapshot is open inside the plan. The control room holds nothing. Last printed: plan: 6 trains an hour, stops Park, Central, Harbour"></p>
+<p align="center"><a href="https://camelcase.club/design-patterns/patterns/memento/page/#beat=4"><img src="steps/5.png" width="390" alt="Service plan: 12 trains an hour, stops Park, Central, Mill, Harbour. The snapshot is open inside the plan. The control room holds nothing. Last printed: plan: 6 trains an hour, stops Park, Central, Harbour"></a></p>
 
 **Hand the snapshot back.** Only the plan opens a snapshot. It reads its old state back out of it.
 
@@ -21,27 +21,27 @@ A disruption means changing the service plan fast, then putting it back exactly.
 
 **1. The problem.** A disruption means changing the service plan fast, then putting it back exactly. If the control room notes the old values itself, it must know every detail of the plan, and can miss one.
 
-<p align="center"><img src="steps/1.png" width="390" alt="Service plan: 12 trains an hour, stops Park, Central, Mill, Harbour. The control room has a note of its own: trains, and not all of the rest."></p>
+<p align="center"><a href="https://camelcase.club/design-patterns/patterns/memento/page/#beat=0"><img src="steps/1.png" width="390" alt="Service plan: 12 trains an hour, stops Park, Central, Mill, Harbour. The control room has a note of its own: trains, and not all of the rest."></a></p>
 
 **2. Ask the plan for a snapshot.** The plan packs its own state into a snapshot and hands it over. The control room keeps it, and never looks inside.
 
-<p align="center"><img src="steps/2.png" width="390" alt="Service plan: 12 trains an hour, stops Park, Central, Mill, Harbour. The control room holds a sealed snapshot. Last printed: plan: 12 trains an hour, stops Park, Central, Mill, Harbour"></p>
+<p align="center"><a href="https://camelcase.club/design-patterns/patterns/memento/page/#beat=1"><img src="steps/2.png" width="390" alt="Service plan: 12 trains an hour, stops Park, Central, Mill, Harbour. The control room holds a sealed snapshot. Last printed: plan: 12 trains an hour, stops Park, Central, Mill, Harbour"></a></p>
 
 **3. Change the plan.** Disruption: six trains an hour, and Mill is skipped. The plan changes twice.
 
-<p align="center"><img src="steps/3.png" width="390" alt="Service plan: 6 trains an hour, stops Park, Central, Harbour. The control room holds a sealed snapshot. Last printed: plan: 12 trains an hour, stops Park, Central, Mill, Harbour"></p>
+<p align="center"><a href="https://camelcase.club/design-patterns/patterns/memento/page/#beat=2"><img src="steps/3.png" width="390" alt="Service plan: 6 trains an hour, stops Park, Central, Harbour. The control room holds a sealed snapshot. Last printed: plan: 12 trains an hour, stops Park, Central, Mill, Harbour"></a></p>
 
 **4. The snapshot did not move.** The live plan is now the disruption plan. The snapshot still holds the old one, with its own copy of the stops.
 
-<p align="center"><img src="steps/4.png" width="390" alt="Service plan: 6 trains an hour, stops Park, Central, Harbour. The control room holds a sealed snapshot. Last printed: plan: 6 trains an hour, stops Park, Central, Harbour"></p>
+<p align="center"><a href="https://camelcase.club/design-patterns/patterns/memento/page/#beat=3"><img src="steps/4.png" width="390" alt="Service plan: 6 trains an hour, stops Park, Central, Harbour. The control room holds a sealed snapshot. Last printed: plan: 6 trains an hour, stops Park, Central, Harbour"></a></p>
 
 **5. Hand the snapshot back.** Only the plan opens a snapshot. It reads its old state back out of it.
 
-<p align="center"><img src="steps/5.png" width="390" alt="Service plan: 12 trains an hour, stops Park, Central, Mill, Harbour. The snapshot is open inside the plan. The control room holds nothing. Last printed: plan: 6 trains an hour, stops Park, Central, Harbour"></p>
+<p align="center"><a href="https://camelcase.club/design-patterns/patterns/memento/page/#beat=4"><img src="steps/5.png" width="390" alt="Service plan: 12 trains an hour, stops Park, Central, Mill, Harbour. The snapshot is open inside the plan. The control room holds nothing. Last printed: plan: 6 trains an hour, stops Park, Central, Harbour"></a></p>
 
 **6. Exactly as it was.** Twelve trains an hour and Mill is back, in one step. The control room never knew what it was holding.
 
-<p align="center"><img src="steps/6.png" width="390" alt="Service plan: 12 trains an hour, stops Park, Central, Mill, Harbour. The snapshot is open inside the plan. The control room holds nothing. Last printed: plan: 12 trains an hour, stops Park, Central, Mill, Harbour"></p>
+<p align="center"><a href="https://camelcase.club/design-patterns/patterns/memento/page/#beat=5"><img src="steps/6.png" width="390" alt="Service plan: 12 trains an hour, stops Park, Central, Mill, Harbour. The snapshot is open inside the plan. The control room holds nothing. Last printed: plan: 12 trains an hour, stops Park, Central, Mill, Harbour"></a></p>
 
 </details>
 
@@ -269,6 +269,6 @@ plan: 6 trains an hour, stops Park, Central, Harbour
 plan: 12 trains an hour, stops Park, Central, Mill, Harbour
 ```
 
-The page you step through is [`page/index.html`](page/index.html). Open it in a browser and press Next.
+[Step through this pattern live](https://camelcase.club/design-patterns/patterns/memento/page/), or open [`page/index.html`](page/index.html) from a clone.
 
 The plan changed twice and went back in one step. The control room held the snapshot throughout and never read it. The program was run on OpenJDK 27.0.1, Python 3.15.3 and Node.js 26.15.1, and printed the same lines in all three.

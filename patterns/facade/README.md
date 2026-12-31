@@ -2,17 +2,17 @@
 
 **Put one simple door in front of several parts.**
 
-[Design patterns](../../README.md) · Structural pattern
+[Design patterns](../../README.md) · Structural pattern · **[Step through it live](https://camelcase.club/design-patterns/patterns/facade/page/)**
 
 ## The problem
 
-<p align="center"><img src="steps/1.png" width="390" alt="App and Kiosk each ask Routes, Timetable, Fares, one after another. Every caller repeats this."></p>
+<p align="center"><a href="https://camelcase.club/design-patterns/patterns/facade/page/#beat=0"><img src="steps/1.png" width="390" alt="App and Kiosk each ask Routes, Timetable, Fares, one after another. Every caller repeats this."></a></p>
 
 Planning a trip takes three services. The route finder must go first, because the other two need its answer. Every screen that plans a trip has to repeat all of it.
 
 ## The pattern at work
 
-<p align="center"><img src="steps/5.png" width="390" alt="The app asked the door: Park to Harbour after 09:00. Behind the door: Routes via Central, Red, 14 minutes. Timetable 09:04. Fares 3.00. The app got back: Park to Harbour: leave 09:04, arrive 09:18, 3.00"></p>
+<p align="center"><a href="https://camelcase.club/design-patterns/patterns/facade/page/#beat=4"><img src="steps/5.png" width="390" alt="The app asked the door: Park to Harbour after 09:00. Behind the door: Routes via Central, Red, 14 minutes. Timetable 09:04. Fares 3.00. The app got back: Park to Harbour: leave 09:04, arrive 09:18, 3.00"></a></p>
 
 **Then the fare, and one answer.** The fare is worked out, and the three results go back to the app as one answer.
 
@@ -21,27 +21,27 @@ Planning a trip takes three services. The route finder must go first, because th
 
 **1. The problem.** Planning a trip takes three services. The route finder must go first, because the other two need its answer. Every screen that plans a trip has to repeat all of it.
 
-<p align="center"><img src="steps/1.png" width="390" alt="App and Kiosk each ask Routes, Timetable, Fares, one after another. Every caller repeats this."></p>
+<p align="center"><a href="https://camelcase.club/design-patterns/patterns/facade/page/#beat=0"><img src="steps/1.png" width="390" alt="App and Kiosk each ask Routes, Timetable, Fares, one after another. Every caller repeats this."></a></p>
 
 **2. One front door.** The app asks one question at one door: plan Park to Harbour after 09:00. It does not know what stands behind the door.
 
-<p align="center"><img src="steps/2.png" width="390" alt="The app asked the door: Park to Harbour after 09:00. Behind the door: Routes not asked yet. Timetable not asked yet. Fares not asked yet. No answer yet."></p>
+<p align="center"><a href="https://camelcase.club/design-patterns/patterns/facade/page/#beat=1"><img src="steps/2.png" width="390" alt="The app asked the door: Park to Harbour after 09:00. Behind the door: Routes not asked yet. Timetable not asked yet. Fares not asked yet. No answer yet."></a></p>
 
 **3. Behind the door: the route.** The door asks the route finder first: via Central, starting on the Red line, 14 minutes.
 
-<p align="center"><img src="steps/3.png" width="390" alt="The app asked the door: Park to Harbour after 09:00. Behind the door: Routes via Central, Red, 14 minutes. Timetable not asked yet. Fares not asked yet. No answer yet."></p>
+<p align="center"><a href="https://camelcase.club/design-patterns/patterns/facade/page/#beat=2"><img src="steps/3.png" width="390" alt="The app asked the door: Park to Harbour after 09:00. Behind the door: Routes via Central, Red, 14 minutes. Timetable not asked yet. Fares not asked yet. No answer yet."></a></p>
 
 **4. Then the time.** The timetable needs what the route finder said. The next Red train from Park leaves at 09:04.
 
-<p align="center"><img src="steps/4.png" width="390" alt="The app asked the door: Park to Harbour after 09:00. Behind the door: Routes via Central, Red, 14 minutes. Timetable 09:04. Fares not asked yet. No answer yet."></p>
+<p align="center"><a href="https://camelcase.club/design-patterns/patterns/facade/page/#beat=3"><img src="steps/4.png" width="390" alt="The app asked the door: Park to Harbour after 09:00. Behind the door: Routes via Central, Red, 14 minutes. Timetable 09:04. Fares not asked yet. No answer yet."></a></p>
 
 **5. Then the fare, and one answer.** The fare is worked out, and the three results go back to the app as one answer.
 
-<p align="center"><img src="steps/5.png" width="390" alt="The app asked the door: Park to Harbour after 09:00. Behind the door: Routes via Central, Red, 14 minutes. Timetable 09:04. Fares 3.00. The app got back: Park to Harbour: leave 09:04, arrive 09:18, 3.00"></p>
+<p align="center"><a href="https://camelcase.club/design-patterns/patterns/facade/page/#beat=4"><img src="steps/5.png" width="390" alt="The app asked the door: Park to Harbour after 09:00. Behind the door: Routes via Central, Red, 14 minutes. Timetable 09:04. Fares 3.00. The app got back: Park to Harbour: leave 09:04, arrive 09:18, 3.00"></a></p>
 
 **6. Ask again.** A second trip costs the app one more line. If a service behind the door changes, only the door needs to know.
 
-<p align="center"><img src="steps/6.png" width="390" alt="The app asked the door: Mill to Harbour after 09:05. Behind the door: Routes direct, Blue, 12 minutes. Timetable 09:10. Fares 2.00. The app got back: Mill to Harbour: leave 09:10, arrive 09:22, 2.00"></p>
+<p align="center"><a href="https://camelcase.club/design-patterns/patterns/facade/page/#beat=5"><img src="steps/6.png" width="390" alt="The app asked the door: Mill to Harbour after 09:05. Behind the door: Routes direct, Blue, 12 minutes. Timetable 09:10. Fares 2.00. The app got back: Mill to Harbour: leave 09:10, arrive 09:22, 2.00"></a></p>
 
 </details>
 
@@ -266,6 +266,6 @@ Park to Harbour: leave 09:04, arrive 09:18, 3.00
 Mill to Harbour: leave 09:10, arrive 09:22, 2.00
 ```
 
-The page you step through is [`page/index.html`](page/index.html). Open it in a browser and press Next.
+[Step through this pattern live](https://camelcase.club/design-patterns/patterns/facade/page/), or open [`page/index.html`](page/index.html) from a clone.
 
 The app made one call for each trip. Three services ran in order behind it, and the app never named one of them. The program was run on OpenJDK 27.0.1, Python 3.15.3 and Node.js 26.15.1, and printed the same lines in all three.

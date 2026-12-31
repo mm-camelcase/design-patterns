@@ -2,17 +2,17 @@
 
 **Make sure there is only one, and hand everyone that one.**
 
-[Design patterns](../../README.md) · Creational pattern
+[Design patterns](../../README.md) · Creational pattern · **[Step through it live](https://camelcase.club/design-patterns/patterns/singleton/page/)**
 
 ## The problem
 
-<p align="center"><img src="steps/1.png" width="390" alt="Park board: its own clock says 08:02. Harbour board: its own clock says 08:05. The boards disagree."></p>
+<p align="center"><a href="https://camelcase.club/design-patterns/patterns/singleton/page/#beat=0"><img src="steps/1.png" width="390" alt="Park board: its own clock says 08:02. Harbour board: its own clock says 08:05. The boards disagree."></a></p>
 
 Every board shows the time. If each board keeps a clock of its own, the clocks drift apart, and a train is on time at Park and late at Harbour.
 
 ## The pattern at work
 
-<p align="center"><img src="steps/5.png" width="390" alt="One network clock: 08:05. Park board: holds the clock, last read 08:05. Harbour board: holds the clock, last read 08:05."></p>
+<p align="center"><a href="https://camelcase.club/design-patterns/patterns/singleton/page/#beat=4"><img src="steps/5.png" width="390" alt="One network clock: 08:05. Park board: holds the clock, last read 08:05. Harbour board: holds the clock, last read 08:05."></a></p>
 
 **Seen everywhere.** Both boards read again. Neither was told anything. They are reading the same clock.
 
@@ -21,27 +21,27 @@ Every board shows the time. If each board keeps a clock of its own, the clocks d
 
 **1. The problem.** Every board shows the time. If each board keeps a clock of its own, the clocks drift apart, and a train is on time at Park and late at Harbour.
 
-<p align="center"><img src="steps/1.png" width="390" alt="Park board: its own clock says 08:02. Harbour board: its own clock says 08:05. The boards disagree."></p>
+<p align="center"><a href="https://camelcase.club/design-patterns/patterns/singleton/page/#beat=0"><img src="steps/1.png" width="390" alt="Park board: its own clock says 08:02. Harbour board: its own clock says 08:05. The boards disagree."></a></p>
 
 **2. One clock, one way to reach it.** There is one clock for the whole network, and one place to ask for it. Park's board asks, and reads 08:00.
 
-<p align="center"><img src="steps/2.png" width="390" alt="One network clock: 08:00. Park board: holds the clock, last read 08:00. Harbour board: has not asked yet."></p>
+<p align="center"><a href="https://camelcase.club/design-patterns/patterns/singleton/page/#beat=1"><img src="steps/2.png" width="390" alt="One network clock: 08:00. Park board: holds the clock, last read 08:00. Harbour board: has not asked yet."></a></p>
 
 **3. Ask again, get the same one.** Harbour's board asks too. No second clock is made: it is handed the one Park's board already has.
 
-<p align="center"><img src="steps/3.png" width="390" alt="One network clock: 08:00. Park board: holds the clock, last read 08:00. Harbour board: holds the clock, last read 08:00."></p>
+<p align="center"><a href="https://camelcase.club/design-patterns/patterns/singleton/page/#beat=2"><img src="steps/3.png" width="390" alt="One network clock: 08:00. Park board: holds the clock, last read 08:00. Harbour board: holds the clock, last read 08:00."></a></p>
 
 **4. One change.** The control room moves the clock on five minutes. It is changing the only clock there is.
 
-<p align="center"><img src="steps/4.png" width="390" alt="One network clock: 08:05. Park board: holds the clock, last read 08:00. Harbour board: holds the clock, last read 08:00. The control room moved it on 5 minutes."></p>
+<p align="center"><a href="https://camelcase.club/design-patterns/patterns/singleton/page/#beat=3"><img src="steps/4.png" width="390" alt="One network clock: 08:05. Park board: holds the clock, last read 08:00. Harbour board: holds the clock, last read 08:00. The control room moved it on 5 minutes."></a></p>
 
 **5. Seen everywhere.** Both boards read again. Neither was told anything. They are reading the same clock.
 
-<p align="center"><img src="steps/5.png" width="390" alt="One network clock: 08:05. Park board: holds the clock, last read 08:05. Harbour board: holds the clock, last read 08:05."></p>
+<p align="center"><a href="https://camelcase.club/design-patterns/patterns/singleton/page/#beat=4"><img src="steps/5.png" width="390" alt="One network clock: 08:05. Park board: holds the clock, last read 08:05. Harbour board: holds the clock, last read 08:05."></a></p>
 
 **6. One object, for good and ill.** What the two boards hold is one object. That is the point, and the risk: any code, anywhere, can reach it and change it.
 
-<p align="center"><img src="steps/6.png" width="390" alt="One network clock: 08:05. Park board: holds the clock, last read 08:05. Harbour board: holds the clock, last read 08:05. Both boards hold one object."></p>
+<p align="center"><a href="https://camelcase.club/design-patterns/patterns/singleton/page/#beat=5"><img src="steps/6.png" width="390" alt="One network clock: 08:05. Park board: holds the clock, last read 08:05. Harbour board: holds the clock, last read 08:05. Both boards hold one object."></a></p>
 
 </details>
 
@@ -251,6 +251,6 @@ Harbour board: 08:05
 same clock: true
 ```
 
-The page you step through is [`page/index.html`](page/index.html). Open it in a browser and press Next.
+[Step through this pattern live](https://camelcase.club/design-patterns/patterns/singleton/page/), or open [`page/index.html`](page/index.html) from a clone.
 
 Two boards asked at different times and were handed the same clock. One change showed on both. The program was run on OpenJDK 27.0.1, Python 3.15.3 and Node.js 26.15.1, and printed the same lines in all three.

@@ -11,6 +11,7 @@ from unittest import mock
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 import check  # noqa: E402
+import home  # noqa: E402
 import readme  # noqa: E402
 
 
@@ -28,6 +29,8 @@ class Copy(unittest.TestCase):
         (self.root / "README.md").write_text("<!-- patterns:start -->\n<!-- patterns:end -->\n<!-- compare:start -->\n<!-- compare:end -->\n")
         for path, text in readme.wanted(self.root).items():
             path.write_text(text)
+        (self.root / ".nojekyll").write_text("")
+        (self.root / "index.html").write_text(home.home(self.root))
 
     def tearDown(self):
         self.tmp.cleanup()
@@ -79,6 +82,38 @@ class CheckFindsFaults(Copy):
         self.assertEqual(args[-3:], ["node:26", "node", "/c/journey.mjs"])
         self.assertIn("none", args)
         self.assertIn(f"{folder}:/c:ro", args)
+
+
+class LiveSite(Copy):
+    def test_the_home_page_has_one_card_for_each_pattern(self):
+        page = (self.root / "index.html").read_text()
+        self.assertEqual(page.count('class="card"'), 2)
+        self.assertEqual(page.count('href="patterns/observer/page/index.html"'), 1)
+
+    def test_a_home_page_edited_by_hand_is_reported(self):
+        path = self.root / "index.html"
+        path.write_text(path.read_text().replace("Design patterns", "Patterns", 1))
+        self.assertIn("index.html: out of date", " ".join(self.problems()))
+
+    def test_a_page_with_no_way_back_is_reported(self):
+        page = self.root / "patterns/strategy/page/index.html"
+        page.write_text(page.read_text().replace(check.HOME_LINK, 'href="#"'))
+        self.assertIn("needs one link back to the home page", " ".join(self.problems()))
+
+    def test_a_code_link_to_another_pattern_is_reported(self):
+        page = self.root / "patterns/strategy/page/index.html"
+        page.write_text(page.read_text().replace('/tree/main/patterns/strategy"', '/tree/main/patterns/observer"'))
+        self.assertIn("code link does not point to its own folder", " ".join(self.problems()))
+
+    def test_a_missing_nojekyll_is_reported(self):
+        (self.root / ".nojekyll").unlink()
+        self.assertIn(".nojekyll is missing", " ".join(self.problems()))
+
+    def test_each_still_links_to_the_live_page_at_its_step(self):
+        text = (self.root / "patterns/observer/README.md").read_text()
+        site = readme.index(self.root)["site"]
+        for step in range(1, 7):
+            self.assertIn(f'<a href="{site}patterns/observer/page/#beat={step - 1}"><img src="steps/{step}.png"', text)
 
 
 class ReadmeWords(Copy):

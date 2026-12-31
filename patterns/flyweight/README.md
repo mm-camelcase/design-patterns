@@ -2,17 +2,17 @@
 
 **Share what is the same, so thousands of objects stay small.**
 
-[Design patterns](../../README.md) · Structural pattern
+[Design patterns](../../README.md) · Structural pattern · **[Step through it live](https://camelcase.club/design-patterns/patterns/flyweight/page/)**
 
 ## The problem
 
-<p align="center"><img src="steps/1.png" width="390" alt="20,000 rows. 40,000 objects, 46 different facts."></p>
+<p align="center"><a href="https://camelcase.club/design-patterns/patterns/flyweight/page/#beat=0"><img src="steps/1.png" width="390" alt="20,000 rows. 40,000 objects, 46 different facts."></a></p>
 
 A day's timetable has 20,000 rows. Each names a station and a line. If every row keeps its own copy of both, that is 40,000 objects repeating the same 46 facts.
 
 ## The pattern at work
 
-<p align="center"><img src="steps/4.png" width="390" alt="20,000 rows, 46 objects, where there were 40,000. Row 0, 05:00: points at Red in the pool. Row 6, 05:06: points at Red in the pool. shared: 20000 rows, 46 station and line objects"></p>
+<p align="center"><a href="https://camelcase.club/design-patterns/patterns/flyweight/page/#beat=3"><img src="steps/4.png" width="390" alt="20,000 rows, 46 objects, where there were 40,000. Row 0, 05:00: points at Red in the pool. Row 6, 05:06: points at Red in the pool. shared: 20000 rows, 46 station and line objects"></a></p>
 
 **Build all the rows again.** The same 20,000 rows, now pointing at 46 shared objects.
 
@@ -21,27 +21,27 @@ A day's timetable has 20,000 rows. Each names a station and a line. If every row
 
 **1. The problem.** A day's timetable has 20,000 rows. Each names a station and a line. If every row keeps its own copy of both, that is 40,000 objects repeating the same 46 facts.
 
-<p align="center"><img src="steps/1.png" width="390" alt="20,000 rows. 40,000 objects, 46 different facts."></p>
+<p align="center"><a href="https://camelcase.club/design-patterns/patterns/flyweight/page/#beat=0"><img src="steps/1.png" width="390" alt="20,000 rows. 40,000 objects, 46 different facts."></a></p>
 
 **2. Count the plain way.** Build the rows the obvious way, and count. Every row made a station and a line of its own.
 
-<p align="center"><img src="steps/2.png" width="390" alt="20,000 rows, 40,000 objects. Row 0, 05:00: its own S01 and its own Red. Row 6, 05:06: its own S07 and its own Red. plain: 20000 rows, 40000 station and line objects"></p>
+<p align="center"><a href="https://camelcase.club/design-patterns/patterns/flyweight/page/#beat=1"><img src="steps/2.png" width="390" alt="20,000 rows, 40,000 objects. Row 0, 05:00: its own S01 and its own Red. Row 6, 05:06: its own S07 and its own Red. plain: 20000 rows, 40000 station and line objects"></a></p>
 
 **3. Keep one of each.** Now rows ask a pool. Row 0 asks for Red, and the pool makes it. Row 6 asks for Red, and is handed the same one.
 
-<p align="center"><img src="steps/3.png" width="390" alt="20,000 rows, 40,000 objects. Row 0, 05:00: points at Red in the pool. Row 6, 05:06: points at Red in the pool. plain: 20000 rows, 40000 station and line objects"></p>
+<p align="center"><a href="https://camelcase.club/design-patterns/patterns/flyweight/page/#beat=2"><img src="steps/3.png" width="390" alt="20,000 rows, 40,000 objects. Row 0, 05:00: points at Red in the pool. Row 6, 05:06: points at Red in the pool. plain: 20000 rows, 40000 station and line objects"></a></p>
 
 **4. Build all the rows again.** The same 20,000 rows, now pointing at 46 shared objects.
 
-<p align="center"><img src="steps/4.png" width="390" alt="20,000 rows, 46 objects, where there were 40,000. Row 0, 05:00: points at Red in the pool. Row 6, 05:06: points at Red in the pool. shared: 20000 rows, 46 station and line objects"></p>
+<p align="center"><a href="https://camelcase.club/design-patterns/patterns/flyweight/page/#beat=3"><img src="steps/4.png" width="390" alt="20,000 rows, 46 objects, where there were 40,000. Row 0, 05:00: points at Red in the pool. Row 6, 05:06: points at Red in the pool. shared: 20000 rows, 46 station and line objects"></a></p>
 
 **5. A row still reads the same.** Row 6 still says 05:06, S07, Red. It keeps its time for itself and points at the rest.
 
-<p align="center"><img src="steps/5.png" width="390" alt="20,000 rows, 46 objects, where there were 40,000. Row 0, 05:00: points at Red in the pool. Row 6, 05:06: points at Red in the pool. row 6: 05:06 S07 Red"></p>
+<p align="center"><a href="https://camelcase.club/design-patterns/patterns/flyweight/page/#beat=4"><img src="steps/5.png" width="390" alt="20,000 rows, 46 objects, where there were 40,000. Row 0, 05:00: points at Red in the pool. Row 6, 05:06: points at Red in the pool. row 6: 05:06 S07 Red"></a></p>
 
 **6. Two rows, one Red.** Rows 0 and 6 hold the very same Red. That is safe only because a line never changes once it is made.
 
-<p align="center"><img src="steps/6.png" width="390" alt="20,000 rows, 46 objects, where there were 40,000. Row 0, 05:00: points at Red in the pool. Row 6, 05:06: points at Red in the pool. rows 0 and 6 share one Red: true"></p>
+<p align="center"><a href="https://camelcase.club/design-patterns/patterns/flyweight/page/#beat=5"><img src="steps/6.png" width="390" alt="20,000 rows, 46 objects, where there were 40,000. Row 0, 05:00: points at Red in the pool. Row 6, 05:06: points at Red in the pool. rows 0 and 6 share one Red: true"></a></p>
 
 </details>
 
@@ -272,6 +272,6 @@ row 6: 05:06 S07 Red
 rows 0 and 6 share one Red: true
 ```
 
-The page you step through is [`page/index.html`](page/index.html). Open it in a browser and press Next.
+[Step through this pattern live](https://camelcase.club/design-patterns/patterns/flyweight/page/), or open [`page/index.html`](page/index.html) from a clone.
 
 The same 20,000 rows were built twice. The second time they made 46 stations and lines, not 40,000. The program was run on OpenJDK 27.0.1, Python 3.15.3 and Node.js 26.15.1, and printed the same lines in all three.

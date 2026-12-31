@@ -2,17 +2,17 @@
 
 **Add to what an object does by wrapping it.**
 
-[Design patterns](../../README.md) · Structural pattern
+[Design patterns](../../README.md) · Structural pattern · **[Step through it live](https://camelcase.club/design-patterns/patterns/decorator/page/)**
 
 ## The problem
 
-<p align="center"><img src="steps/1.png" width="390" alt="Gate. The fare, from the middle out: single"></p>
+<p align="center"><a href="https://camelcase.club/design-patterns/patterns/decorator/page/#beat=0"><img src="steps/1.png" width="390" alt="Gate. The fare, from the middle out: single"></a></p>
 
 A single fare is 3.00. Busy times cost more, the airport costs more again, and a railcard halves it. One kind of fare for every mix would mean eight, and each new extra doubles that.
 
 ## The pattern at work
 
-<p align="center"><img src="steps/6.png" width="390" alt="Gate, fare 4.00. The fare, from the middle out: single, gives 3.00; peak +1.00, gives 4.00; railcard half, gives 2.00; airport +2.00, gives 4.00"></p>
+<p align="center"><a href="https://camelcase.club/design-patterns/patterns/decorator/page/#beat=5"><img src="steps/6.png" width="390" alt="Gate, fare 4.00. The fare, from the middle out: single, gives 3.00; peak +1.00, gives 4.00; railcard half, gives 2.00; airport +2.00, gives 4.00"></a></p>
 
 **Order matters.** The same four parts, with the railcard one place further in. A different price, and no part changed.
 
@@ -21,27 +21,27 @@ A single fare is 3.00. Busy times cost more, the airport costs more again, and a
 
 **1. The problem.** A single fare is 3.00. Busy times cost more, the airport costs more again, and a railcard halves it. One kind of fare for every mix would mean eight, and each new extra doubles that.
 
-<p align="center"><img src="steps/1.png" width="390" alt="Gate. The fare, from the middle out: single"></p>
+<p align="center"><a href="https://camelcase.club/design-patterns/patterns/decorator/page/#beat=0"><img src="steps/1.png" width="390" alt="Gate. The fare, from the middle out: single"></a></p>
 
 **2. The idea.** Each extra is a wrapper. It holds a fare, and from outside it looks like a fare.
 
-<p align="center"><img src="steps/2.png" width="390" alt="Gate, fare 3.00. The fare, from the middle out: single; peak +1.00"></p>
+<p align="center"><a href="https://camelcase.club/design-patterns/patterns/decorator/page/#beat=1"><img src="steps/2.png" width="390" alt="Gate, fare 3.00. The fare, from the middle out: single; peak +1.00"></a></p>
 
 **3. Ask the wrapped fare.** The question goes in to the middle. The answer comes back out, and the wrapper adds its part.
 
-<p align="center"><img src="steps/3.png" width="390" alt="Gate, fare 4.00. The fare, from the middle out: single, gives 3.00; peak +1.00, gives 4.00"></p>
+<p align="center"><a href="https://camelcase.club/design-patterns/patterns/decorator/page/#beat=2"><img src="steps/3.png" width="390" alt="Gate, fare 4.00. The fare, from the middle out: single, gives 3.00; peak +1.00, gives 4.00"></a></p>
 
 **4. Wrap it again.** A wrapper can hold another wrapper. Neither knows what is inside it.
 
-<p align="center"><img src="steps/4.png" width="390" alt="Gate, fare 6.00. The fare, from the middle out: single, gives 3.00; peak +1.00, gives 4.00; airport +2.00, gives 6.00"></p>
+<p align="center"><a href="https://camelcase.club/design-patterns/patterns/decorator/page/#beat=3"><img src="steps/4.png" width="390" alt="Gate, fare 6.00. The fare, from the middle out: single, gives 3.00; peak +1.00, gives 4.00; airport +2.00, gives 6.00"></a></p>
 
 **5. A third wrapper.** The railcard halves whatever comes out of the fare it holds.
 
-<p align="center"><img src="steps/5.png" width="390" alt="Gate, fare 3.00. The fare, from the middle out: single, gives 3.00; peak +1.00, gives 4.00; airport +2.00, gives 6.00; railcard half, gives 3.00"></p>
+<p align="center"><a href="https://camelcase.club/design-patterns/patterns/decorator/page/#beat=4"><img src="steps/5.png" width="390" alt="Gate, fare 3.00. The fare, from the middle out: single, gives 3.00; peak +1.00, gives 4.00; airport +2.00, gives 6.00; railcard half, gives 3.00"></a></p>
 
 **6. Order matters.** The same four parts, with the railcard one place further in. A different price, and no part changed.
 
-<p align="center"><img src="steps/6.png" width="390" alt="Gate, fare 4.00. The fare, from the middle out: single, gives 3.00; peak +1.00, gives 4.00; railcard half, gives 2.00; airport +2.00, gives 4.00"></p>
+<p align="center"><a href="https://camelcase.club/design-patterns/patterns/decorator/page/#beat=5"><img src="steps/6.png" width="390" alt="Gate, fare 4.00. The fare, from the middle out: single, gives 3.00; peak +1.00, gives 4.00; railcard half, gives 2.00; airport +2.00, gives 4.00"></a></p>
 
 </details>
 
@@ -245,6 +245,6 @@ peak, airport, railcard: 3.00
 peak, railcard, airport: 4.00
 ```
 
-The page you step through is [`page/index.html`](page/index.html). Open it in a browser and press Next.
+[Step through this pattern live](https://camelcase.club/design-patterns/patterns/decorator/page/), or open [`page/index.html`](page/index.html) from a clone.
 
 Four small parts made five different fares here. No mix needed a part of its own. The program was run on OpenJDK 27.0.1, Python 3.15.3 and Node.js 26.15.1, and printed the same lines in all three.

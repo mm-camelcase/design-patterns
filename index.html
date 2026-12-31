@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0a0f11">
+<title>Design patterns in Java, Python and JavaScript</title>
+<meta name="description" content="The Gang of Four patterns in Java, Python and JavaScript, set in a metro. Pick one and step through it.">
+<link rel="canonical" href="https://camelcase.club/design-patterns/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://camelcase.club/design-patterns/">
+<meta property="og:title" content="Design patterns in Java, Python and JavaScript">
+<meta property="og:description" content="The Gang of Four patterns in Java, Python and JavaScript, set in a metro. Pick one and step through it.">
+<meta property="og:image" content="https://camelcase.club/design-patterns/patterns/observer/steps/4.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#0a0f11; --panel:#0c1315; --rule:#26312f; --idle:#5d6866; --quiet:#84908d; --note:#a3aeab; --text:#c6d0cd; --white:#eff5f2;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 var(--sans)}
+h1,h2,h3,p,ul{margin:0;padding:0}
+h1,h3{color:var(--white)}
+a{color:inherit;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid var(--white);outline-offset:3px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 16px 28px}
+header{padding:22px 0 4px}
+h1{font-size:27px;line-height:32px;font-weight:650;letter-spacing:-.01em}
+header p{font-size:17px;line-height:25px;max-width:56ch;padding-top:6px}
+h2{font:400 12px/1 var(--mono);letter-spacing:.6px;text-transform:uppercase;color:var(--quiet);padding:26px 0 10px;border-bottom:1px solid var(--rule)}
+ul{list-style:none}
+
+/* Phone: one row for each pattern, the picture small beside its name */
+.card{display:grid;grid-template-columns:128px minmax(0,1fr);gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--rule);text-decoration:none}
+.card img{display:block;width:100%;height:auto;border:1px solid var(--rule);border-radius:2px}
+.card h3{font-size:19px;line-height:26px;font-weight:650}
+.card p{font-size:16px;line-height:22px}
+footer{padding-top:22px;color:var(--note);max-width:66ch}
+footer a{color:var(--white);text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-color:var(--quiet)}
+
+/* Wider: a card for each pattern, the picture on top */
+@media (min-width:700px){
+  .wrap{padding:0 32px 48px}
+  header{padding:36px 0 8px} h1{font-size:34px;line-height:42px} header p{font-size:18px;line-height:26px}
+  ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;padding-top:20px}
+  .card{display:block;height:100%;padding:0;border:1px solid var(--rule);border-radius:3px;background:var(--panel)}
+  .card img{border:0;border-bottom:1px solid var(--rule);border-radius:2px 2px 0 0}
+  .card div{padding:12px 16px 16px}
+  .card:hover{border-color:var(--idle)}
+  .card:hover h3{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+  footer{padding-top:32px}
+}
+@media (min-width:1040px){ul{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><h1>Design patterns</h1><p>The Gang of Four patterns in Java, Python and JavaScript, set in a metro. Pick one and step through it.</p></header>
+  <main>
+    <section>
+    <h2>Creational</h2>
+    <ul>
+      <li><a class="card" href="patterns/builder/page/index.html"><img src="patterns/builder/steps/5.png" width="780" height="648" alt=""><div><h3>Builder</h3><p>Name the parts, check them once, then make the thing.</p></div></a></li>
+      <li><a class="card" href="patterns/prototype/page/index.html"><img src="patterns/prototype/steps/5.png" width="780" height="648" alt=""><div><h3>Prototype</h3><p>Make a new object by copying one you have.</p></div></a></li>
+      <li><a class="card" href="patterns/singleton/page/index.html"><img src="patterns/singleton/steps/5.png" width="780" height="648" alt=""><div><h3>Singleton</h3><p>Make sure there is only one, and hand everyone that one.</p></div></a></li>
+    </ul>
+    </section>
+    <section>
+    <h2>Structural</h2>
+    <ul>
+      <li><a class="card" href="patterns/adapter/page/index.html"><img src="patterns/adapter/steps/5.png" width="780" height="648" alt="" loading="lazy"><div><h3>Adapter</h3><p>Make one thing answer to the names another thing expects.</p></div></a></li>
+      <li><a class="card" href="patterns/composite/page/index.html"><img src="patterns/composite/steps/4.png" width="780" height="648" alt="" loading="lazy"><div><h3>Composite</h3><p>Treat one thing and a group of things the same way.</p></div></a></li>
+      <li><a class="card" href="patterns/decorator/page/index.html"><img src="patterns/decorator/steps/6.png" width="780" height="648" alt="" loading="lazy"><div><h3>Decorator</h3><p>Add to what an object does by wrapping it.</p></div></a></li>
+      <li><a class="card" href="patterns/facade/page/index.html"><img src="patterns/facade/steps/5.png" width="780" height="648" alt="" loading="lazy"><div><h3>Facade</h3><p>Put one simple door in front of several parts.</p></div></a></li>
+      <li><a class="card" href="patterns/flyweight/page/index.html"><img src="patterns/flyweight/steps/4.png" width="780" height="648" alt="" loading="lazy"><div><h3>Flyweight</h3><p>Share what is the same, so thousands of objects stay small.</p></div></a></li>
+      <li><a class="card" href="patterns/proxy/page/index.html"><img src="patterns/proxy/steps/4.png" width="780" height="648" alt="" loading="lazy"><div><h3>Proxy</h3><p>Put a stand-in in front of the real thing, with the same face.</p></div></a></li>
+    </ul>
+    </section>
+    <section>
+    <h2>Behavioural</h2>
+    <ul>
+      <li><a class="card" href="patterns/chain-of-responsibility/page/index.html"><img src="patterns/chain-of-responsibility/steps/3.png" width="780" height="648" alt="" loading="lazy"><div><h3>Chain of Responsibility</h3><p>Pass a question along a line until one of them answers.</p></div></a></li>
+      <li><a class="card" href="patterns/command/page/index.html"><img src="patterns/command/steps/5.png" width="780" height="648" alt="" loading="lazy"><div><h3>Command</h3><p>Turn an action into an object you can keep, queue and undo.</p></div></a></li>
+      <li><a class="card" href="patterns/iterator/page/index.html"><img src="patterns/iterator/steps/6.png" width="780" height="648" alt="" loading="lazy"><div><h3>Iterator</h3><p>Give out the items one at a time, however they are kept.</p></div></a></li>
+      <li><a class="card" href="patterns/mediator/page/index.html"><img src="patterns/mediator/steps/4.png" width="780" height="648" alt="" loading="lazy"><div><h3>Mediator</h3><p>Let objects talk to one go‑between, not to each other.</p></div></a></li>
+      <li><a class="card" href="patterns/memento/page/index.html"><img src="patterns/memento/steps/5.png" width="780" height="648" alt="" loading="lazy"><div><h3>Memento</h3><p>Keep a sealed copy of an object's state, to put back later.</p></div></a></li>
+      <li><a class="card" href="patterns/observer/page/index.html"><img src="patterns/observer/steps/4.png" width="780" height="648" alt="" loading="lazy"><div><h3>Observer</h3><p>One object announces. It does not know who is listening.</p></div></a></li>
+      <li><a class="card" href="patterns/state/page/index.html"><img src="patterns/state/steps/3.png" width="780" height="648" alt="" loading="lazy"><div><h3>State</h3><p>Let an object change what it does when its state changes.</p></div></a></li>
+      <li><a class="card" href="patterns/strategy/page/index.html"><img src="patterns/strategy/steps/4.png" width="780" height="648" alt="" loading="lazy"><div><h3>Strategy</h3><p>The job stays. The rule that does it can be swapped.</p></div></a></li>
+    </ul>
+    </section>
+  </main>
+  <footer><p>Each pattern is one program in Java, Python and JavaScript, and all three print the same lines. <a href="https://github.com/mm-camelcase/design-patterns">The code is on GitHub</a>.</p></footer>
+</div>
+</body>
+</html>

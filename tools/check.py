@@ -16,6 +16,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import readme  # noqa: E402
+import home  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 LANGS = ("java", "python", "node")
@@ -24,9 +25,13 @@ MAX_PROGRAM_LINES = 80
 MAX_HEADING, MAX_TEXT = 34, 200
 
 
+HOME_LINK = 'href="../../../index.html"'
+
+
 def shell(page):
-    """The part every page shares: everything above its first script tag, without the title."""
+    """The part every page shares: everything above its first script tag, without its title and its own code link."""
     top = page.split("<script", 1)[0]
+    top = re.sub(r"/tree/main/patterns/[\w-]+\"", '/tree/main/patterns/NAME"', top)
     return re.sub(r"<title>.*?</title>", "", top)
 
 
@@ -74,8 +79,12 @@ def check_files(root, entry, first_shell):
         text = html.read_text()
         if shell(text) != first_shell:
             problems.append(f"{name}: the page's styles or markup differ from the other pages")
-        if "../" in text:
+        if text.count(HOME_LINK) != 1:
+            problems.append(f"{name}: the page needs one link back to the home page")
+        if "../" in text.replace(HOME_LINK, ""):
             problems.append(f"{name}: the page reads a file outside its own folder")
+        if f'/tree/main/patterns/{name}"' not in text:
+            problems.append(f"{name}: the page's code link does not point to its own folder")
     return problems
 
 
@@ -127,8 +136,11 @@ def check(root=ROOT, run_programs=True, in_images=False):
         problems += found
         if run_programs and not found:
             problems += check_runs(root, entry, in_images)
+    if not (root / ".nojekyll").exists():
+        problems.append(".nojekyll is missing: the live site needs it to serve the files as they are")
     if not problems:
         problems += [f"{path.relative_to(root)}: out of date. Run python3 tools/readme.py" for path in readme.stale(root)]
+        problems += [f"{path.relative_to(root)}: out of date. Run python3 tools/home.py" for path in home.stale(root)]
     return problems, len(present)
 
 
@@ -140,7 +152,7 @@ def main():
     if problems:
         sys.exit(1)
     ran = f"{count * 3} programs ran and printed what their pages say" if run_programs else "programs not run"
-    print(f"OK: {count} patterns, {ran}, every README matches its page")
+    print(f"OK: {count} patterns, {ran}, every README and the home page match the pages")
 
 
 if __name__ == "__main__":
