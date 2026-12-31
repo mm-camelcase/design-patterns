@@ -25,13 +25,14 @@ MAX_PROGRAM_LINES = 80
 MAX_HEADING, MAX_TEXT = 34, 200
 
 
-HOME_LINK = 'href="../../../index.html"'
+HOME_LINK = re.compile(r'href="\.\./\.\./\.\./index\.html#(\w+)"')
 
 
 def shell(page):
     """The part every page shares: everything above its first script tag, without its title and its own code link."""
     top = page.split("<script", 1)[0]
     top = re.sub(r"/tree/main/patterns/[\w-]+\"", '/tree/main/patterns/NAME"', top)
+    top = HOME_LINK.sub('href="../../../index.html#KIND"', top)
     return re.sub(r"<title>.*?</title>", "", top)
 
 
@@ -79,9 +80,9 @@ def check_files(root, entry, first_shell):
         text = html.read_text()
         if shell(text) != first_shell:
             problems.append(f"{name}: the page's styles or markup differ from the other pages")
-        if text.count(HOME_LINK) != 1:
-            problems.append(f"{name}: the page needs one link back to the home page")
-        if "../" in text.replace(HOME_LINK, ""):
+        if HOME_LINK.findall(text) != [entry["category"].lower()]:
+            problems.append(f"{name}: the page needs one link back to its own kind on the home page")
+        if "../" in HOME_LINK.sub("", text):
             problems.append(f"{name}: the page reads a file outside its own folder")
         if f'/tree/main/patterns/{name}"' not in text:
             problems.append(f"{name}: the page's code link does not point to its own folder")

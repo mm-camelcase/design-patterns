@@ -88,6 +88,8 @@ class LiveSite(Copy):
     def test_the_home_page_has_one_card_for_each_pattern(self):
         page = (self.root / "index.html").read_text()
         self.assertEqual(page.count('class="card"'), 2)
+        self.assertEqual(page.count('<button type="button" data-kind="behavioural" aria-pressed="false">Behavioural<span>2</span></button>'), 1)
+        self.assertEqual(page.count('<section data-kind="behavioural">'), 1)
         self.assertEqual(page.count('href="patterns/observer/page/index.html"'), 1)
 
     def test_a_home_page_edited_by_hand_is_reported(self):
@@ -97,8 +99,13 @@ class LiveSite(Copy):
 
     def test_a_page_with_no_way_back_is_reported(self):
         page = self.root / "patterns/strategy/page/index.html"
-        page.write_text(page.read_text().replace(check.HOME_LINK, 'href="#"'))
-        self.assertIn("needs one link back to the home page", " ".join(self.problems()))
+        page.write_text(check.HOME_LINK.sub('href="#"', page.read_text()))
+        self.assertIn("needs one link back to its own kind", " ".join(self.problems()))
+
+    def test_a_way_back_to_the_wrong_kind_is_reported(self):
+        page = self.root / "patterns/strategy/page/index.html"
+        page.write_text(page.read_text().replace("index.html#behavioural", "index.html#structural"))
+        self.assertIn("strategy: the page needs one link back to its own kind", " ".join(self.problems()))
 
     def test_a_code_link_to_another_pattern_is_reported(self):
         page = self.root / "patterns/strategy/page/index.html"
