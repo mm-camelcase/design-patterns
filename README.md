@@ -17,7 +17,8 @@
   <a href="#how-the-languages-compare">How the languages compare</a> ·
   <a href="#how-a-page-works">How a page works</a> ·
   <a href="#run-it">Run it</a> ·
-  <a href="#scope">Scope</a>
+  <a href="#scope">Scope</a> ·
+  <a href="AGENTS.md">For agents</a>
 </p>
 
 <p align="center">
