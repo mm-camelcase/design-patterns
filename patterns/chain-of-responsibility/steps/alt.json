@@ -1,0 +1,8 @@
+[
+  "One function holds every rule, one inside the next: Child, Off-peak, Standard. A new rule has to be cut into the middle.",
+  "The question is adult, peak. The rules in line: Child, Off-peak, Standard. Passed: Child, Off-peak. Standard answers 3.00. ",
+  "The question is child, off-peak. The rules in line: Child, Off-peak, Standard. Child answers 1.50. Never asked: Off-peak, Standard.",
+  "The question is adult, off-peak. The rules in line: Child, Off-peak, Standard. Passed: Child. Off-peak answers 2.00. Never asked: Standard.",
+  "The line of rules is now Child, Senior, Off-peak, Standard. Senior is new.",
+  "The question is senior, peak. The rules in line: Child, Senior, Off-peak, Standard. Passed: Child. Senior answers 1.00. Never asked: Off-peak, Standard."
+]

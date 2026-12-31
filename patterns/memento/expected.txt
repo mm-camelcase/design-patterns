@@ -1,0 +1,3 @@
+plan: 12 trains an hour, stops Park, Central, Mill, Harbour
+plan: 6 trains an hour, stops Park, Central, Harbour
+plan: 12 trains an hour, stops Park, Central, Mill, Harbour

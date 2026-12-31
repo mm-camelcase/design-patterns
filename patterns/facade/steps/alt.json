@@ -1,0 +1,8 @@
+[
+  "App and Kiosk each ask Routes, Timetable, Fares, one after another. Every caller repeats this.",
+  "The app asked the door: Park to Harbour after 09:00. Behind the door: Routes not asked yet. Timetable not asked yet. Fares not asked yet. No answer yet.",
+  "The app asked the door: Park to Harbour after 09:00. Behind the door: Routes via Central, Red, 14 minutes. Timetable not asked yet. Fares not asked yet. No answer yet.",
+  "The app asked the door: Park to Harbour after 09:00. Behind the door: Routes via Central, Red, 14 minutes. Timetable 09:04. Fares not asked yet. No answer yet.",
+  "The app asked the door: Park to Harbour after 09:00. Behind the door: Routes via Central, Red, 14 minutes. Timetable 09:04. Fares 3.00. The app got back: Park to Harbour: leave 09:04, arrive 09:18, 3.00",
+  "The app asked the door: Mill to Harbour after 09:05. Behind the door: Routes direct, Blue, 12 minutes. Timetable 09:10. Fares 2.00. The app got back: Mill to Harbour: leave 09:10, arrive 09:22, 2.00"
+]

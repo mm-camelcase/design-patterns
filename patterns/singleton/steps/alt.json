@@ -1,0 +1,8 @@
+[
+  "Park board: its own clock says 08:02. Harbour board: its own clock says 08:05. The boards disagree.",
+  "One network clock: 08:00. Park board: holds the clock, last read 08:00. Harbour board: has not asked yet.",
+  "One network clock: 08:00. Park board: holds the clock, last read 08:00. Harbour board: holds the clock, last read 08:00.",
+  "One network clock: 08:05. Park board: holds the clock, last read 08:00. Harbour board: holds the clock, last read 08:00. The control room moved it on 5 minutes.",
+  "One network clock: 08:05. Park board: holds the clock, last read 08:05. Harbour board: holds the clock, last read 08:05.",
+  "One network clock: 08:05. Park board: holds the clock, last read 08:05. Harbour board: holds the clock, last read 08:05. Both boards hold one object."
+]

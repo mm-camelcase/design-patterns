@@ -1,0 +1,8 @@
+[
+  "The board asks for line and minutes. The train feed answers with line and minutes and is joined to it. The bus feed answers with route and seconds. It does not fit the board.  The board is empty.",
+  "The board asks for line and minutes. The train feed answers with line and minutes and is joined to it.   The board has shown Red, 3 min.",
+  "The board asks for line and minutes. The train feed answers with line and minutes and is joined to it. The bus feed answers with route and seconds. It does not fit the board.  The board has shown Red, 3 min.",
+  "The board asks for line and minutes. The train feed answers with line and minutes and is joined to it. The bus feed answers with route and seconds. The adapter joins it to the board.  The board has shown Red, 3 min.",
+  "The board asks for line and minutes. The train feed answers with line and minutes and is joined to it. The bus feed answers with route and seconds. The adapter joins it to the board. The bus feed said route 42, seconds 240. The adapter answered line Bus 42, minutes 4. The board has shown Red, 3 min; Bus 42, 4 min.",
+  "The board asks for line and minutes. The train feed answers with line and minutes and is joined to it. The bus feed answers with route and seconds. The adapter joins it to the board. The bus feed said route 7, seconds 150. The adapter answered line Bus 7, minutes 3. The board has shown Red, 3 min; Bus 42, 4 min; Bus 7, 3 min."
+]

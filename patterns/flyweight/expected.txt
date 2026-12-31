@@ -1,0 +1,4 @@
+plain: 20000 rows, 40000 station and line objects
+shared: 20000 rows, 46 station and line objects
+row 6: 05:06 S07 Red
+rows 0 and 6 share one Red: true

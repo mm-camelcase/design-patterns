@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0a0f11">
+<title>Flyweight</title>
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#0a0f11; --panel:#0c1315; --rule:#26312f; --idle:#5d6866; --quiet:#84908d; --note:#a3aeab; --text:#c6d0cd; --white:#eff5f2;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --pad:16px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 var(--sans);overflow-x:hidden}
+[hidden]{display:none!important}
+h1,h2,h3,p,ul{margin:0;padding:0}
+h1,h2,h3,b{color:var(--white)}
+button,summary,label{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--white);outline-offset:3px}
+
+/* The first screen: a column that never grows past the window. Only the picture gives way. */
+.top{display:flex;flex-direction:column;max-height:100svh;min-height:600px}
+.top>*{flex:none}
+header{padding:10px var(--pad) 6px}
+h1{font-size:27px;line-height:32px;font-weight:650;letter-spacing:-.01em}
+header p{line-height:21px;text-wrap:balance}
+.scene{flex:0 1 calc(100vw * 324 / 390);min-height:0;overflow:hidden}
+.scene svg{display:block;width:100%;height:100%;overflow:visible}
+.scene text{font-family:var(--mono)}
+.words{padding:10px var(--pad) 2px}
+.words h2{font-size:19px;line-height:26px;font-weight:650;margin-bottom:2px}
+.words p{font-size:17px;line-height:25px}
+nav{padding:6px var(--pad) 2px;display:grid;grid-template-columns:auto 1fr auto;align-items:center}
+nav button{min-height:48px;border:1px solid var(--idle);border-radius:3px;background:none;font-weight:600;padding:0 22px}
+nav .next{background:#dfe7e4;border-color:#dfe7e4;color:#0a0f11;min-width:148px;padding:0 12px}
+nav button:disabled{border-color:var(--rule);color:#6f7b78;cursor:default}
+.dots{display:flex;justify-content:center;gap:9px}
+.dots i{width:6px;height:6px;border-radius:50%;background:#46514f}
+.dots i.on{background:var(--white)}
+nav .show{grid-column:1/-1;justify-self:center;border:0;font-weight:500;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px;text-decoration-color:var(--quiet)}
+
+/* The code, only when asked for */
+.code{background:var(--panel);border-block:1px solid var(--rule);display:flex;flex-direction:column;min-height:0}
+.bar{display:flex;align-items:center;justify-content:space-between;padding:0 var(--pad) 0 6px;border-bottom:1px solid var(--rule);font:12px/1 var(--mono);letter-spacing:.6px;text-transform:uppercase}
+.bar button{height:44px;padding:0 9px;border:0;background:none;font:inherit;letter-spacing:inherit;text-transform:inherit;color:var(--quiet)}
+.bar button[aria-pressed=true]{color:var(--white);box-shadow:inset 0 -2px 0 0 var(--white)}
+.bar button:focus-visible,.bar input:focus-visible,.lines:focus-visible{outline-offset:-3px}
+.bar label{display:flex;align-items:center;gap:8px;height:44px;cursor:pointer;color:var(--quiet)}
+.bar input{appearance:none;margin:0;width:26px;height:14px;border-radius:2px;border:1px solid var(--quiet);position:relative;cursor:pointer}
+.bar input::after{content:"";position:absolute;left:2px;top:2px;width:8px;height:8px;border-radius:1px;background:var(--quiet)}
+.bar input:checked{border-color:var(--white)}
+.bar input:checked::after{left:14px;background:var(--white)}
+.lines{flex:0 1 auto;min-height:0;overflow-y:auto;position:relative;font:12px/17px var(--mono);scrollbar-color:#3a4644 transparent}
+.lines:empty{display:none}
+.ln{display:grid;grid-template-columns:27px 1fr;border-left:4px solid var(--d);color:#76827f}
+.ln.gap{margin-top:6px}
+.ln.on{background:var(--t);border-color:var(--c);color:var(--white)}
+.ln span{text-align:right;padding-right:7px;user-select:none}
+.ln.on span{color:var(--note)}
+.ln code{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere;padding-right:3px;padding-left:calc(var(--in) * .5ch + 2ch);text-indent:calc(var(--in) * -.5ch - 2ch)}
+.ln code s{font-size:50%;line-height:0;text-decoration:none}
+.note{padding:7px var(--pad) 8px;font-size:16px;line-height:21px}
+
+/* Below the first screen */
+.more{padding:6px var(--pad) 18px}
+.body{max-width:66ch}
+details{border-top:1px solid var(--rule)}
+details:last-of-type{border-bottom:1px solid var(--rule)}
+summary{display:flex;justify-content:space-between;align-items:center;min-height:48px;font-weight:600;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:400 18px var(--mono);color:var(--quiet)}
+details[open] summary::after{content:"\2212"}
+.body{padding:2px 0 18px}
+.body h3{font-size:16px;font-weight:650;margin:0 0 4px}
+.body ul{list-style:none;margin:0 0 16px}
+.body li{padding:0 0 6px 18px;position:relative}
+.body li::before{content:"";position:absolute;left:1px;top:12px;width:8px;height:1px;background:var(--quiet)}
+.body p+p{margin-top:10px}
+.small{font-size:16px;line-height:22px;color:var(--note);padding-top:12px}
+.small a{display:inline-block;padding:8px 0;color:var(--white);text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-color:var(--quiet)}
+
+@media (max-width:375px){.dots{gap:6px} nav button{padding:0 14px} nav .next{min-width:134px}}
+
+/* Phone with the code open: the picture shrinks once, then stays that size */
+@media (max-width:899px){
+  .open .top{height:100svh;min-height:640px}
+  .open .scene{flex:none;height:max(clamp(220px,50svh - 82px,250px),min(31.5svh,324px))}
+  .open .code{flex:1 1 0}
+  .open nav{margin-top:auto}
+  .open header{padding:6px var(--pad) 0} .open header p{display:none}
+  .open .words{padding-top:6px}
+  .open .note{padding-block:5px 6px}
+}
+@media (min-width:900px){
+  :root{--pad:0px}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+  .top{height:min(100svh,880px);min-height:620px;padding:20px 0 12px}
+  .open .top{display:grid;grid-template:auto minmax(0,1fr) auto auto/minmax(0,1.08fr) minmax(0,1fr);column-gap:36px}
+  header{padding:0 0 12px} h1{font-size:34px;line-height:42px} header p{font-size:18px;line-height:26px}
+  .scene{flex:1 1 0}
+  .words{padding:16px 0 6px} .words h2{font-size:22px;line-height:30px} .words p{font-size:18px;line-height:27px}
+  nav{padding:10px 0 0;grid-template-columns:auto auto auto 1fr;column-gap:20px}
+  nav .show{grid-column:auto;justify-self:end;padding:0 4px}
+  .code{grid-area:1/2/5/3;border:1px solid var(--rule);border-radius:3px;overflow:hidden}
+  .open .scene{grid-area:2/1} .open .words{grid-area:3/1} .open nav{grid-area:4/1}
+  .bar{padding:0 16px 0 8px} .bar button{height:48px;padding:0 13px}
+  .lines{font-size:12.5px;line-height:17px;padding:6px 0}
+  .ln{grid-template-columns:36px 1fr}
+  .ln code{padding-left:calc(var(--in) * 1ch + 3ch);text-indent:calc(var(--in) * -1ch - 3ch)}
+  .ln code s{font-size:100%}
+  .note{padding:10px 16px 12px;border-top:1px solid var(--rule)}
+  .lines:empty+.note{border-top:0}
+  .more{padding:10px 0 30px;max-width:680px}
+}
+</style>
+</head>
+<body>
+<div class="wrap" id="wrap">
+  <main class="top">
+    <header><h1 id="title"></h1><p id="definition"></p></header>
+    <div class="scene"><svg id="scene" viewBox="0 0 390 324" role="img"></svg></div>
+    <div class="words" id="words" aria-live="polite"><h2 id="heading"></h2><p id="text"></p></div>
+    <section class="code" id="code" aria-label="Code" hidden>
+      <div class="bar"><div id="tabs"></div><label><input type="checkbox" role="switch" id="file">Whole file</label></div>
+      <div class="lines" id="lines" tabindex="0"></div>
+      <p class="note" id="note"></p>
+    </section>
+    <nav aria-label="Steps">
+      <button id="back">Back</button>
+      <div class="dots" id="dots" role="img"></div>
+      <button id="next" class="next">Next</button>
+      <button id="show" class="show" aria-controls="code"></button>
+    </nav>
+  </main>
+  <section class="more">
+    <details id="use"><summary>Use it when, skip it when</summary><div class="body" id="useBody"></div></details>
+    <details id="langs"><summary>How the languages differ</summary><div class="body" id="langsBody"></div></details>
+    <p class="small" id="recorded"></p>
+    <p class="small"><a href="../../../index.html#structural">All patterns</a> · <a href="https://github.com/mm-camelcase/design-patterns/tree/main/patterns/flyweight">The code on GitHub</a></p>
+  </section>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js" integrity="sha384-3vCAhD+a3BOliP3QqjQINn6ZWiZxoqu0WFxX5ZQZgqekDZuSb1mJBrrLMmu94H8f" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/DrawSVGPlugin.min.js" integrity="sha384-fynVx3iMchteqKcx/rkUAX8fWugxllTPhisYGTDw03tf1trspBGOvlurai60MD4A" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/CustomEase.min.js" integrity="sha384-++5sT9DVSABtc1XZtcb93Mq1PG0sp9qyiFZKq393rPM85QHjGHCtFM3Yr2f1QOk0" crossorigin="anonymous"></script>
+<script src="data.js"></script>
+<script>
+gsap.registerPlugin(DrawSVGPlugin, CustomEase);
+// Pulls away, runs at an even speed, then eases to rest. No overshoot.
+CustomEase.create('run', 'M0,0 C0.05,0 0.08,0.034 0.12,0.09 L0.62,0.79 C0.74,0.958 0.85,1 1,1');
+
+/* ================= 1. The data, and a few lookups ================= */
+const RUN = window.RUN, PAGE = window.PAGE;
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const LAST = PAGE.beats.length - 1;
+const START = RUN.steps[0], SAMPLE = RUN.steps.find(s => s.kind === 'plain').sample; // the two rows called out by name
+const OBJ = Object.fromEntries(RUN.objects.map(o => [o.id, o]));
+const SRC = Object.fromEntries(Object.entries(RUN.langs).map(([k, l]) => [k, l.code.replace(/\n$/, '').split('\n')]));
+// How the screen shows each object: its colour when live, and when dim. A row is the plain white of the screen.
+const WHITE = '#eff5f2', TEXT = '#bcc7c4', QUIET = '#84908d', TICK = '#7c8785', IDLE = '#5d6866', FAINT = '#6b7674', RULE = '#26312f', BG = '#0a0f11', PANEL = '#0c1315';
+const SHADE = { white:{ lit:TEXT, dim:FAINT }, amber:{ lit:'#f0b456', dim:'#5f4b2a' }, teal:{ lit:'#45bfb2', dim:'#1f4f4b' }, purple:{ lit:'#ac90ea', dim:'#463c66' }, red:{ lit:'#ff5b4c', dim:'#a53a31' }, blue:{ lit:'#5b9cff', dim:'#345c89' } };
+const LOOK = Object.fromEntries(RUN.objects.map(o => [o.id, SHADE[o.colour]]));
+const mix = (hex, a, base = PANEL) => '#' + [1, 3, 5].map(i => Math.round(parseInt(hex.substr(i, 2), 16) * a + parseInt(base.substr(i, 2), 16) * (1 - a)).toString(16).padStart(2, '0')).join('');
+const many = n => n.toLocaleString('en-GB');
+
+// What is true once a beat has finished, worked out from the steps alone.
+function stateAfter(beat) {
+  const s = { now:'setup', count:null, was:null, asked:[], lines:0, stations:0, shared:false, read:null, same:null, said:'' };
+  for (let b = 0; b <= beat; b++) PAGE.beats[b].steps.forEach(n => apply(s, RUN.steps[n]));
+  return s;
+}
+function apply(s, st) {
+  s.now = st.kind; s.read = s.same = null;
+  if (st.kind === 'plain') s.count = st.objects;
+  if (st.kind === 'ask') { s.asked = [...s.asked, st]; s.lines = st.linesHeld; s.stations = st.stationsHeld; }
+  if (st.kind === 'shared') { s.shared = true; s.was = s.count; s.count = st.objects; s.lines = START.lines.length; s.stations = START.stations.length; }
+  if (st.kind === 'read') s.read = st;
+  if (st.kind === 'same') s.same = st;
+  if (st.out) s.said = st.out;
+}
+
+/* ================= 2. The picture: a pure function of that state ================= */
+const W = 390, M = 14, POOL = LOOK.pool.lit;
+const BLOCK = { x:M, y:26, cols:5, rows:11, dx:34, dy:6, w:17, dot:3 };                              // a sample of dashes that stands for all the rows
+const CROWD = { x:M, y:30, cols:9, rows:14, dx:41, dy:8, w:20, dot:4 };                              // the same, filling the screen, for the problem
+const METER = { x:200, y:1, w:W - M - 200, h:84 };                                                   // how many objects there are
+const ROWS = [118, 186], ROW = { w:118, h:27 }, OWN = [{ x:244, w:66 }, { x:310, w:66 }];             // the two rows called out, and what each makes for itself
+const TANK = { x:226, y:100, w:W - M - 226, h:187 }, CELL = { x:234, y:152, w:64, h:24, dx:70, dy:30 };  // the pool, and its cells for the lines
+const PINS = { x:236, y:248, dx:3.4 }, STOP = { x:234, y:272, w:40, h:20 };                          // the pool's stations, one tick each, and the one a row points at
+const text = (x, y, s, fill = TEXT, more = '', size = 13) => `<text x="${x}" y="${y}" font-size="${size}" fill="${fill}" ${more}>${esc(s)}</text>`;
+const label = (x, y, s, fill = QUIET, more = '') => text(x, y, String(s).toUpperCase(), fill, `letter-spacing="1.1" ${more}`, 12);
+const line = (d, colour, w = 1, more = '') => `<path d="${d}" fill="none" stroke="${colour}" stroke-width="${w}" ${more}/>`;
+const box = (x, y, w, h, stroke, fill = 'none', more = '') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" stroke="${stroke}" fill="${fill}" ${more}/>`;
+const END = 'text-anchor="end"', MID = 'text-anchor="middle"', BOLD = 'font-weight="600"';
+// System fonts differ in width. Where a wide one would spill out of its box, close the letters up a little.
+const fit = root => root.querySelectorAll('[data-fit]').forEach(t => { if (t.getComputedTextLength() > +t.dataset.fit) { t.setAttribute('textLength', t.dataset.fit); t.setAttribute('lengthAdjust', 'spacingAndGlyphs'); } });
+
+/* Rows as dashes. Beside each, two dots: a station and a line of its own. Shown from one place in the block to another. */
+const total = g => g.cols * g.rows, spot = (g, i) => [g.x + g.dx * Math.floor(i / g.rows), g.y + g.dy * (i % g.rows)];
+const each = (g, a, b, draw) => Array.from({ length:Math.max(0, b - a) }, (_, i) => draw(...spot(g, a + i))).join('');
+const dashD = (g, a, b) => each(g, a, b, (x, y) => `M${x} ${y}h${g.w}`);
+const dotD = (g, a, b) => each(g, a, b, (x, y) => `M${x + g.w + 3} ${y}h${g.dot}M${x + g.w + 5 + g.dot} ${y}h${g.dot}`);
+const crowd = () => { const n = total(CROWD), num = (x, v, c) => text(x, 232, many(v), c, BOLD, 46);
+  return label(M, 14, many(START.rows) + ' rows', TEXT) + line(dashD(CROWD, 0, n), IDLE, 1.6) + line(dotD(CROWD, 0, n), TICK, CROWD.dot)
+    + num(M, START.copies, WHITE) + label(M + 2, 254, 'objects', TEXT) + line('M206.5 192V262', RULE) + num(226, START.facts, POOL) + label(228, 254, 'different facts', TEXT); };
+function block(s) {
+  const n = total(BLOCK), hot = ['plain', 'shared'].includes(s.now);
+  return label(M, 14, many(START.rows) + ' rows', hot ? TEXT : QUIET) + line(dashD(BLOCK, 0, n), hot ? TICK : mix(IDLE, .8), 1.6, 'data-p="dash"')
+    + line(dotD(BLOCK, 0, n), s.shared ? RULE : hot ? TEXT : mix(IDLE, .8), BLOCK.dot, 'data-p="dot"') + (s.shared ? line('', TEXT, BLOCK.dot, 'data-p="left"') : '');
+}
+function meter(s) { // the count: white while the rows own the objects, amber once the pool does
+  const hot = ['plain', 'shared'].includes(s.now), c = s.shared ? POOL : WHITE, { x, y, w, h } = METER;
+  return box(x, y, w, h, hot ? mix(c, .7) : RULE, hot ? mix(c, .08) : PANEL) + line(`M${x - .5} ${y}h${w + 1}`, mix(c, hot ? 1 : .5), 2)
+    + label(x + 10, y + 20, 'objects', hot ? TEXT : QUIET) + (s.was ? label(x + w - 9, y + 20, 'was ' + many(s.was), hot ? QUIET : FAINT, END) : '')
+    + text(x + w - 9, y + 66, many(s.count), hot ? c : mix(c, .4), `${END} ${BOLD} data-p="count"`, 44);
+}
+
+/* The two rows called out by name, and the station and line each made for itself the plain way. */
+function row(i, s) {
+  const r = SAMPLE[i], y = ROWS[i] - ROW.h / 2, on = s.now === 'same' || s.now === 'read' && s.read.row === r.row || s.now === 'ask' && s.asked.some(a => a.row === r.row), mid = s.now === 'plain';
+  return box(M, y, ROW.w, ROW.h, on ? TEXT : mid ? IDLE : RULE, on ? mix(WHITE, .09) : PANEL)
+    + label(M + 9, y + 18, 'row ' + r.row, on ? WHITE : mid ? TEXT : QUIET) + text(M + ROW.w - 9, y + 18.2, r.time, on ? WHITE : mid ? TEXT : QUIET, `${END} ${on ? BOLD : ''}`);
+}
+const own = i => line(`M${M + ROW.w} ${ROWS[i]}H${OWN[0].x}`, IDLE) + [SAMPLE[i].station, SAMPLE[i].line].map((name, j) => { const o = OWN[j], y = ROWS[i];
+  return box(o.x, y - 12, o.w, 24, TICK, PANEL) + label(o.x + o.w / 2, y + 4.4, name, TEXT, MID); }).join('');
+
+/* The pool: a cell for each line, a tick for each station. They are made in this order, so the first so many are held. */
+const cellAt = name => { const i = START.lines.indexOf(name); return [CELL.x + CELL.dx * (i % 2), CELL.y + CELL.dy * Math.floor(i / 2)]; };
+const tank = s => box(TANK.x, TANK.y, TANK.w, TANK.h, RULE, PANEL) + line(`M${TANK.x - .5} ${TANK.y}h${TANK.w + 1}`, POOL, 2) + label(TANK.x + 10, TANK.y + 21, OBJ.pool.says, POOL)
+  + label(TANK.x + TANK.w - 8, TANK.y + 21, s.shared ? s.lines + ' lines' : 'lines', s.now === 'shared' ? TEXT : FAINT, END);
+function cell(name, s) {
+  const [x, y] = cellAt(name), on = [s.now === 'ask' && s.asked[s.asked.length - 1], s.read, s.same].some(q => q && q.line === name), held = START.lines.indexOf(name) < s.lines, hot = s.now === 'shared';
+  return box(x, y - CELL.h / 2, CELL.w, CELL.h, on ? POOL : held ? mix(POOL, hot ? .65 : .35) : RULE, on ? mix(POOL, .2) : held ? mix(POOL, hot ? .1 : .04) : PANEL)
+    + (held ? label(x + CELL.w / 2, y + 4.4, name, on ? WHITE : hot ? mix(TEXT, .8) : FAINT, `${MID} ${on ? BOLD : ''}`) : '');
+}
+const pinD = (a, b) => Array.from({ length:Math.max(0, b - a) }, (_, i) => `M${PINS.x + PINS.dx * (a + i)} ${PINS.y}v9`).join('');
+function pins(s) {
+  const n = START.stations.length, hot = s.now === 'shared';
+  return label(CELL.x + 1, PINS.y - 7, s.shared ? s.stations + ' stations' : 'stations', hot ? TEXT : FAINT) + line(pinD(s.stations, n), RULE, 1.6) + line(pinD(0, s.stations), mix(POOL, hot ? .8 : .45), 1.6, 'data-p="pin"');
+}
+function pinned(s) { // the station the row being read points at
+  if (!s.read) return '';
+  const i = START.stations.indexOf(s.read.station), x = PINS.x + PINS.dx * i;
+  return line(pinD(i, i + 1), WHITE, 2) + line(`M${x} ${PINS.y + 9}V${STOP.y - STOP.h / 2}`, POOL) + box(STOP.x, STOP.y - STOP.h / 2, STOP.w, STOP.h, POOL, mix(POOL, .2)) + label(STOP.x + STOP.w / 2, STOP.y + 4.4, s.read.station, WHITE, `${MID} ${BOLD}`);
+}
+
+/* The traces. Both rows run into one short length of line, and so into one cell. */
+const JOIN = 206, X0 = M + ROW.w, tip = (x, y) => `M${x - 5} ${y - 4}l5 4l-5 4`;
+const traceD = i => { const [x, y] = cellAt(SAMPLE[i].line), r = Math.abs(ROWS[i] - y); return `M${X0} ${ROWS[i]}H${JOIN - r}L${JOIN} ${y}H${x}`; };
+const stopD = `M${X0} ${ROWS[1] + 7}H${JOIN - 18}l8 8V${STOP.y - 8}l8 8H${STOP.x}`;
+const wire = (d, x, y, on) => { const c = on ? POOL : mix(POOL, .4); return line(d, c, on ? 2 : 1.2, 'data-p="wire"') + line(tip(x, y), c, on ? 2 : 1.2, 'data-p="tip"'); };
+function trace(i, s) {
+  if (!s.asked.some(a => a.row === SAMPLE[i].row)) return '';
+  const [x, y] = cellAt(SAMPLE[i].line);
+  return wire(traceD(i), x, y, ['ask', 'same'].includes(s.now) || !!s.read && s.read.row === SAMPLE[i].row);
+}
+const answer = (i, s) => { const a = s.now === 'ask' && s.asked.find(q => q.row === SAMPLE[i].row); return a ? label(X0 + 8, ROWS[i] + (i ? 17 : -8), a.made ? 'made' : 'same one', a.made ? POOL : TEXT) : ''; };
+const one = s => s.same && s.same.same ? ['one', 'object'].map((w, j) => label(X0 + 28, cellAt(s.same.line)[1] - 3 + 15 * j, w, POOL, `${MID} ${BOLD}`)).join('') : '';
+
+/* A row put back together, and the line last printed. */
+const READ = { x:M, y:222, w:166, h:50 };
+const reading = s => s.read ? line(`M${M + 18} ${ROWS[1] + ROW.h / 2}V${READ.y}`, QUIET) + box(READ.x, READ.y, READ.w, READ.h, TEXT, mix(WHITE, .09)) + label(READ.x + 10, READ.y + 18, `row ${s.read.row} reads`, TEXT)
+  + `<text x="${READ.x + 10}" y="${READ.y + 39}" font-size="17" ${BOLD} fill="${WHITE}" data-fit="146"><tspan data-p="w0">${esc(s.read.time)}</tspan><tspan data-p="w1"> ${esc(s.read.station)}</tspan><tspan data-p="w2"> ${esc(s.read.line.toUpperCase())}</tspan></text>` : '';
+const said = s => text(M, 315, s.said, QUIET, 'data-fit="362"', 12);
+
+// Every part of the picture by name, in the order they are painted.
+const parts = s => s.now === 'setup' ? { problem:crowd() } : { block:block(s), meter:meter(s),
+  ...(s.now === 'plain' ? { own0:own(0), own1:own(1) } : {}), ...(s.asked.length ? { tank:tank(s), pins:pins(s), ...Object.fromEntries(START.lines.map(n => ['cell-' + n, cell(n, s)])) } : {}),
+  trace0:trace(0, s), trace1:trace(1, s), stopWire:s.read ? wire(stopD, STOP.x, STOP.y, true) : '', stop:pinned(s), row0:row(0, s), row1:row(1, s), answer0:answer(0, s), answer1:answer(1, s), one:one(s), whole:reading(s), said:said(s) };
+const PAINT = ['problem', 'block', 'meter', 'own0', 'own1', 'tank', 'pins', ...START.lines.map(n => 'cell-' + n), 'trace0', 'trace1', 'stopWire', 'stop', 'row0', 'row1', 'answer0', 'answer1', 'one', 'whole', 'said'];
+const picture = s => { const p = parts(s); return `${line(`M0 297.5H${W}`, RULE)}${PAINT.map(key => `<g id="p-${key}">${p[key] ? `<g data-k="${key}">${p[key]}</g>` : ''}</g>`).join('')}<g id="p-pulses"></g>`; };
+const say = s => s.now === 'setup' ? `${many(START.rows)} rows. ${many(START.copies)} objects, ${START.facts} different facts.`
+  : `${many(START.rows)} rows, ${many(s.count)} objects${s.was ? `, where there were ${many(s.was)}` : ''}. ${SAMPLE.map(r => `Row ${r.row}, ${r.time}: ${s.now === 'plain' ? `its own ${r.station} and its own ${r.line}` : `points at ${r.line} in the pool`}`).join('. ')}. ${s.said}`;
+
+/* ================= 3. The code panel ================= */
+let lang = 'java', whole = false, open = false;
+function codeLines(beat) {
+  const mine = new Set(PAGE.beats[beat].lines[lang]);
+  const show = whole ? SRC[lang].map((_, i) => i + 1) : [...mine].sort((a, b) => a - b);
+  $('lines').innerHTML = show.map((n, i) => {
+    const raw = SRC[lang][n - 1], lead = raw.match(/^ */)[0], o = PAGE.owner[lang][n - 1], c = o ? LOOK[o].lit : IDLE;
+    return `<div class="ln${i && show[i - 1] !== n - 1 ? ' gap' : ''}" data-n="${n}" style="--c:${c};--d:${mix(c, .45)};--t:${mix(c, .14)};--in:${lead.length}"><span>${n}</span><code><s>${lead}</s>${esc(raw.slice(lead.length)) || ' '}</code></div>`;
+  }).join('');
+  const note = (PAGE.builtIn[lang] || {})[PAGE.beats[beat].id] || (mine.size ? '' : 'No code runs yet.');
+  $('note').textContent = note; $('note').hidden = !note;
+}
+// Strong lines: one step's while it plays, the whole beat's when it is done.
+function strong(beat, step) {
+  const on = step ? PAGE.lines[lang][step] : PAGE.beats[beat].lines[lang], rows = [...$('lines').children].filter(r => {
+    const yes = on.includes(+r.dataset.n); r.classList.toggle('on', yes); return yes; });
+  const box = $('lines');
+  if (!open) return;
+  if (!rows.length) { box.scrollTop = 0; return; }
+  // Scroll to wherever the most of them can be seen; the earliest such place wins.
+  let best = 0, count = -1;
+  [rows[0].offsetTop - 54, ...rows.map(r => r.offsetTop - 6)].forEach(top => { const seen = rows.filter(q => q.offsetTop >= top && q.offsetTop + q.offsetHeight <= top + box.clientHeight).length;
+    if (seen > count) { count = seen; best = top; } });
+  box.scrollTop = best;
+}
+
+/* ================= 4. Draw one finished beat ================= */
+let cur = 0, still = false, tl = null, segs = [];
+function draw(beat) {
+  const b = PAGE.beats[beat], s = stateAfter(beat);
+  frame(beat); codeLines(beat); strong(beat);
+  $('scene').innerHTML = picture(s); fit($('scene')); $('scene').setAttribute('aria-label', say(s));
+}
+function frame(beat) {
+  $('heading').textContent = PAGE.beats[beat].heading; $('text').textContent = PAGE.beats[beat].text;
+  $('dots').innerHTML = PAGE.beats.map((_, i) => `<i class="${i === beat ? 'on' : ''}"></i>`).join('');
+  $('dots').setAttribute('aria-label', `${beat + 1} of ${LAST + 1}`);
+  $('back').disabled = beat === 0; $('next').textContent = beat === LAST ? 'Start again' : 'Next';
+}
+
+/* ================= 5. The motion of one beat ================= */
+const k = key => { const all = $('scene').querySelectorAll(`[data-k="${key}"]`); return all[all.length - 1]; };
+const bit = (g, name) => g.querySelector(`[data-p="${name}"]`);
+
+function play(beat) {
+  const s = stateAfter(beat - 1), steps = PAGE.beats[beat].steps;
+  draw(beat - 1); cur = beat; frame(beat); codeLines(beat);
+  segs = []; tl = gsap.timeline({ paused:true, defaults:{ ease:'power1.inOut' }, onUpdate:light, onComplete:settle });
+  const drawn = parts(s), show = (el, t, d = .15) => tl.fromTo(el, { autoAlpha:0 }, { autoAlpha:1, duration:d, ease:'none', immediateRender:true }, t);
+  // One part as it is after this step. The new drawing comes up over the old one, which then goes. Parts that look the same are left alone.
+  let to;
+  const swap = (key, t, d = .18, aim = to) => {
+    const html = aim[key] || '', old = k(key);
+    if (html === (drawn[key] || '')) return old;
+    drawn[key] = html;
+    if (old) html ? tl.set(old, { autoAlpha:0 }, t + d) : tl.to(old, { autoAlpha:0, duration:d, ease:'none' }, t);
+    if (!html) return null;
+    $('p-' + key).insertAdjacentHTML('beforeend', `<g data-k="${key}">${html}</g>`);
+    const el = $('p-' + key).lastElementChild; fit(el); show(el, t, d); return el;
+  };
+  const empty = (key, t, d) => swap(key, t, d, parts({ ...s, asked:[{}], lines:0, stations:0 })); // a part of the pool before anything is made
+  // A trace grows from its row to the cell, then gets its arrow.
+  const grow = (key, t, D) => { const g = swap(key, t, .01); tl.fromTo(bit(g, 'wire'), { drawSVG:'0% 0%' }, { drawSVG:'0% 100%', duration:D, immediateRender:true }, t); show(bit(g, 'tip'), t + D - .06, .06); };
+  const pulse = (d, t, D, back) => { $('p-pulses').insertAdjacentHTML('beforeend', `<g>${line(d, POOL, 7, 'opacity=".28"')}${line(d, WHITE, 3)}</g>`);
+    const g = $('p-pulses').lastElementChild, L = g.firstElementChild.getTotalLength(), ends = [12, -L];
+    g.childNodes.forEach(p => p.setAttribute('stroke-dasharray', `12 ${3 * L}`));
+    tl.fromTo(g.childNodes, { attr:{ 'stroke-dashoffset':ends[back ? 1 : 0] } }, { attr:{ 'stroke-dashoffset':ends[back ? 0 : 1] }, duration:D, immediateRender:true }, t); };
+  // Something that is redrawn as a number runs from 0 to 1.
+  const run = (t, D, ease, each) => { const p = { v:0 }; each(0); tl.to(p, { v:1, duration:D, ease, onUpdate:() => each(p.v) }, t); };
+  const print = (st, t) => { const was = k('said'), g = swap('said', t, .01), typed = g.querySelector('text'); if (was) tl.set(was, { autoAlpha:0 }, t);
+    run(t, .36, 'none', v => { const n = Math.round(v * st.out.length); typed.innerHTML = `${esc(st.out.slice(0, n))}<tspan fill="none">${esc(st.out.slice(n))}</tspan>`; }); return t + .4; };
+  let t = 0;
+  steps.forEach(n => { const st = RUN.steps[n], was = { ...s }; segs.push([t, n]); apply(s, st); to = parts(s); t = MOVE[st.kind](st, s, t, { was, show, swap, empty, grow, pulse, run, print }); });
+  light(); tl.play();
+}
+const N = total(BLOCK);
+const MOVE = {
+  // The rows are built from the first to the last, each with a station and a line of its own, and the count runs up with them.
+  plain(st, s, t, { swap, run, print }) {
+    swap('problem', t, .2); t += .16;
+    const b = swap('block', t, .2), m = swap('meter', t, .2), D = 1.7;
+    ['row0', 'row1'].forEach((key, i) => { swap(key, t + .12 + .2 * i); swap('own' + i, t + .26 + .2 * i); });
+    run(t + .2, D, 'run', v => { const n = Math.round(v * N); bit(b, 'dash').setAttribute('d', dashD(BLOCK, 0, n)); bit(b, 'dot').setAttribute('d', dotD(BLOCK, 0, n)); bit(m, 'count').textContent = many(Math.round(v * st.objects)); });
+    return print(st, t + D + .12);
+  },
+  // A row asks the pool. The first time, the cell is made. The second time the trace ends at the cell that is already there.
+  ask(st, s, t, { was, swap, empty, grow, pulse }) {
+    const i = SAMPLE.findIndex(r => r.row === st.row), key = 'cell-' + st.line, D = .45;
+    if (!was.asked.length) { // the pool comes up empty
+      ['own0', 'own1', 'block', 'meter', 'row1'].forEach(q => swap(q, t, .2));
+      ['tank', 'pins', ...START.lines.map(n => 'cell-' + n)].forEach(q => empty(q, t + .14, .2));
+      t += .32;
+    } else { // the rows between have asked for the other lines by now
+      const fresh = START.lines.slice(was.lines, s.lines);
+      swap('pins', t, .2); fresh.forEach((n, j) => swap('cell-' + n, t + .06 * j, .12)); t += .06 * fresh.length + .1;
+    }
+    swap('row' + i, t, .14); grow('trace' + i, t + .1, D); t += .1 + D;
+    swap(key, t, .2); if (!was.asked.length) swap('pins', t, .2);
+    swap('answer' + i, t, .15); pulse(traceD(i), t + .04, .42, true);
+    return t + .46;
+  },
+  // The rows are built again. Each one lets go of its own two objects, so the count falls, and turns amber, until only the pool's are left.
+  shared(st, s, t, { was, swap, run, print }) {
+    const old = k('meter'), D = 1.75, own = START.copies, n = START.stations.length;
+    ['row0', 'row1', 'trace0', 'trace1', 'answer0', 'answer1'].forEach(q => swap(q, t, .2));
+    START.lines.forEach((name, i) => swap('cell-' + name, t + .05 * i, .15));
+    swap('tank', t); const p = swap('pins', t, .15), b = swap('block', t, .2), m = swap('meter', t, .2);
+    run(t + .05, .4, 'none', v => bit(p, 'pin').setAttribute('d', pinD(0, Math.round(was.stations + v * (n - was.stations)))));
+    run(t + .3, D, 'run', v => { const i = Math.round(v * N); bit(b, 'left').setAttribute('d', dotD(BLOCK, i, N)); bit(b, 'dash').setAttribute('d', dashD(BLOCK, 0, N)); const c = bit(m, 'count'); c.textContent = many(Math.max(st.objects, Math.round((1 - v) * own))); c.setAttribute('fill', mix(POOL, v, WHITE)); });
+    return print(st, t + .3 + D + .05);
+  },
+  // Row 6 is read: its time from itself, its station and its line from the pool.
+  read(st, s, t, { show, swap, grow, pulse, print }) {
+    const i = SAMPLE.findIndex(r => r.row === st.row);
+    ['block', 'meter', 'tank', 'pins', ...START.lines.filter(n => n !== st.line).map(n => 'cell-' + n), 'row' + i].forEach(q => swap(q, t, .2));
+    t += .2; swap('trace' + i, t, .15); grow('stopWire', t, .45); pulse(traceD(i), t, .45);
+    t += .45; swap('cell-' + st.line, t); swap('stop', t); pulse(traceD(i), t + .1, .4, true); pulse(stopD, t + .1, .4, true);
+    t += .3; const g = swap('whole', t, .15); [0, 1, 2].forEach(j => show(bit(g, 'w' + j), t + .1 + .16 * j, .1));
+    return print(st, t + .55);
+  },
+  // The lines the two rows hold are compared. Both traces light at once, and meet in one cell.
+  same(st, s, t, { swap, pulse, print }) {
+    ['whole', 'stop', 'stopWire'].forEach(q => swap(q, t, .2)); t += .15;
+    SAMPLE.forEach((_, i) => { swap('row' + i, t); swap('trace' + i, t + .1); pulse(traceD(i), t + .15, .7); });
+    t += .8; swap('one', t, .2);
+    return print(st, t + .25);
+  },
+};
+// The lit lines follow the clock, so a paused or skipped timeline always shows the right ones.
+let lit = null;
+function light() {
+  const now = tl ? tl.time() : 0, seg = segs.filter(x => x[0] <= now + 1e-6).pop() || segs[0];
+  if (seg && lit !== cur + ':' + seg[1]) { lit = cur + ':' + seg[1]; strong(cur, seg[1]); }
+}
+function stop() { if (tl) { tl.kill(); tl = null; } segs = []; lit = null; }
+// A finished beat is always drawn afresh, so nothing a tween left behind can survive.
+function settle() { stop(); draw(cur); }
+function goTo(b) { stop(); cur = b; draw(b); }
+
+function next() {
+  if (tl) return settle();
+  if (cur === LAST) return goTo(0);
+  still ? goTo(cur + 1) : play(cur + 1);
+}
+function back() { if (tl) return settle(); if (cur) goTo(cur - 1); }
+
+/* ================= 6. Controls and layout ================= */
+function setCode(on) {
+  open = on; $('code').hidden = !on; $('wrap').classList.toggle('open', on);
+  $('show').textContent = on ? 'Hide the code' : 'Show the code'; $('show').setAttribute('aria-expanded', on);
+  measure(); settle();
+}
+function setLang(l) {
+  lang = l;
+  $('tabs').innerHTML = Object.entries(RUN.langs).map(([key, v]) => `<button data-lang="${key}" aria-pressed="${key === l}">${esc(v.label)}</button>`).join('');
+  settle();
+}
+function setWhole(on) { whole = on; $('file').checked = on; settle(); }
+// Keep room for the longest text, so the picture and the buttons never move between beats.
+function measure() {
+  $('words').style.minHeight = '';
+  const phone = open && innerWidth < 900; // here the first beat, which has no code, may borrow room from the panel
+  if (phone && innerHeight < 760) return;
+  let tall = 0;
+  PAGE.beats.forEach((b, i) => { if (phone && !b.steps.length) return; frame(i); tall = Math.max(tall, $('words').offsetHeight); });
+  $('words').style.minHeight = tall + 'px'; frame(cur);
+}
+$('next').onclick = next; $('back').onclick = back;
+$('show').onclick = () => setCode(!open);
+$('file').onchange = e => setWhole(e.target.checked);
+$('tabs').onclick = e => { const b = e.target.closest('button'); if (b) { setLang(b.dataset.lang); $('tabs').querySelector(`[data-lang="${lang}"]`).focus(); } };
+addEventListener('keydown', e => {
+  if (e.altKey || e.ctrlKey || e.metaKey) return;
+  if (e.key === 'ArrowRight') { e.preventDefault(); next(); }
+  if (e.key === 'ArrowLeft') { e.preventDefault(); back(); }
+});
+let size = innerWidth + 'x' + innerHeight;
+addEventListener('resize', () => { if (size !== (size = innerWidth + 'x' + innerHeight)) { measure(); settle(); } });
+
+const list = items => `<ul>${items.map(t => `<li>${esc(t)}</li>`).join('')}</ul>`;
+$('title').textContent = document.title = PAGE.title; $('definition').textContent = PAGE.definition; $('recorded').textContent = PAGE.recorded;
+$('useBody').innerHTML = `<h3>Use it when</h3>${list(PAGE.useWhen)}<h3>Skip it when</h3>${list(PAGE.skipWhen)}<p>${esc(PAGE.proof)}</p>`;
+$('langsBody').innerHTML = `<p>${esc(PAGE.languages.lead)}</p>` + PAGE.languages.items.map(i => `<p><b>${esc(RUN.langs[i.lang].label)}.</b> ${esc(i.text)}</p>`).join('');
+
+/* ================= 7. Start from the link ================= */
+const hash = new URLSearchParams(location.hash.slice(1)), flag = f => hash.get(f) === '1';
+gsap.matchMedia().add({ reduce:'(prefers-reduced-motion: reduce)', full:'(prefers-reduced-motion: no-preference)' }, c => { still = flag('still') || c.conditions.reduce; if (still && tl) settle(); });
+const wide = innerWidth >= 900;
+cur = Math.max(0, Math.min(LAST, +hash.get('beat') || 0));
+whole = flag('file'); $('file').checked = whole;
+setLang(RUN.langs[hash.get('lang')] ? hash.get('lang') : 'java');
+setCode(hash.has('code') ? flag('code') : wide);
+if (flag('mid') && cur > 0) { play(cur); tl.pause().eventCallback('onComplete', null).progress(hash.has('at') ? +hash.get('at') : .5); }
+if (['use', 'langs'].includes(hash.get('open'))) $(hash.get('open')).open = true;
+if (flag('selftest')) selftest();
+addEventListener('hashchange', () => location.reload());
+
+/* Forward and back through every beat, each language, panel open and shut, compared with a clean drawing. */
+function selftest() {
+  const bad = [], errors = []; addEventListener('error', e => errors.push(e.message));
+  const was = still; still = false; let longest = 0;
+  const shot = () => ['scene', 'words', 'code', 'dots', 'back', 'next'].map(i => $(i).outerHTML).join('') + $('lines').scrollTop;
+  // Where every visible part of the picture is, to catch a jump between the last frame and the drawing that replaces it.
+  const places = () => { const m = {}; $('scene').querySelectorAll('[data-k]').forEach(e => { if (+getComputedStyle(e).opacity < .5 || getComputedStyle(e).visibility === 'hidden') return; const r = e.getBoundingClientRect(); if (r.width) m[e.dataset.k] = [r.x, r.y, r.width, r.height]; }); return m; };
+  const jump = (a, b) => [...new Set([...Object.keys(a), ...Object.keys(b)])].filter(q => !a[q] || !b[q] || a[q].some((v, i) => Math.abs(v - b[q][i]) > .6));
+  for (const panel of [false, true]) for (const l of Object.keys(RUN.langs)) {
+    setCode(panel); setLang(l);
+    const name = `${l}/${panel ? 'open' : 'shut'}`, clean = PAGE.beats.map((_, i) => { goTo(i);
+      if ($('show').getBoundingClientRect().bottom > innerHeight + .5) bad.push(`${name} beat ${i}: buttons below the fold`);
+      if (panel && !whole && innerHeight >= 840 && $('lines').scrollHeight > $('lines').clientHeight + 1) bad.push(`${name} beat ${i}: code does not fit by ${$('lines').scrollHeight - $('lines').clientHeight}`);
+      return shot(); });
+    const same = (i, what) => { if (shot() !== clean[i]) bad.push(`${name} ${what} ${i}`); };
+    goTo(0);
+    for (let i = 1; i <= LAST; i++) { next(); longest = Math.max(longest, tl.duration()); tl.pause().eventCallback('onComplete', null).progress(1); const end = places(); settle(); const j = jump(end, places()); if (j.length) bad.push(`${name} jump ${i}: ${j}`); same(i, 'forward'); }
+    for (let i = LAST - 1; i >= 0; i--) { back(); same(i, 'back'); }
+    for (let i = 1; i <= LAST; i++) { next(); tl.progress(.4); tl.progress(1); same(i, 'played'); }
+    next(); same(0, 'start again');
+    for (let i = 1; i <= LAST; i++) { next(); tl.progress(.6); i % 2 ? next() : back(); same(i, 'interrupted'); }
+    goTo(0); same(0, 'reset');
+  }
+  still = was;
+  const p = document.createElement('pre'); p.id = 'selftest';
+  p.textContent = `SELFTEST ${bad.length || errors.length ? 'FAIL' : 'PASS'}\nproblems=${bad.length} ${bad.join('; ')}\nerrors=${errors.length} ${errors.join('; ')}\nliveTweens=${gsap.globalTimeline.getChildren().length}\nlongestBeat=${Math.round(longest * 1000)}ms\nsideways=${Math.max(0, document.documentElement.scrollWidth - innerWidth)}px`;
+  document.body.prepend(p);
+}
+</script>
+</body>
+</html>

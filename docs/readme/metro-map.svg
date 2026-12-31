@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 520" width="880" height="520" role="img" aria-labelledby="t d" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">
+<title id="t">Metro map of the design patterns</title>
+<desc id="d">A metro map with six lines. Seventeen design patterns are named at the part of the metro each one is shown with: Observer at a train arriving at Park, Iterator on the Red line, Strategy where the ways from Park to Harbour part, Mediator at the junction, Composite at a train of two units of cars, State at a gate, Singleton at the network clock. A key below names the departure board (Adapter, Proxy), the control room (Command, Memento), the timetable (Flyweight, Prototype), the fares (Chain of Responsibility, Decorator) and the trip planner (Facade, Builder).</desc>
+<defs><filter id="soft" filterUnits="userSpaceOnUse" x="0" y="150" width="500" height="200"><feGaussianBlur stdDeviation="3.5"/></filter></defs>
+<rect width="880" height="520" rx="10" fill="#0a0f11"/>
+<rect x=".5" y=".5" width="879" height="519" rx="9.5" fill="none" stroke="#26312f"/>
+<!-- network -->
+<g fill="none" stroke-linejoin="round">
+<path d="M24 98L856 98" stroke="#0a0f11" stroke-width="7.5"/>
+<path d="M24 98L856 98" stroke="#474e4e" stroke-width="2.5"/>
+<path d="M344 44L562 44Q574 44 582.5 52.5L811.5 281.5Q820 290 832 290L846 290" stroke="#0a0f11" stroke-width="7.5"/>
+<path d="M344 44L562 44Q574 44 582.5 52.5L811.5 281.5Q820 290 832 290L846 290" stroke="#4e456c" stroke-width="2.5"/>
+<path d="M24 60L262 60Q274 60 282.5 68.5L577.5 363.5Q586 372 598 372L772 372" stroke="#0a0f11" stroke-width="7.5"/>
+<path d="M24 60L262 60Q274 60 282.5 68.5L577.5 363.5Q586 372 598 372L772 372" stroke="#225551" stroke-width="2.5"/>
+<path d="M24 372L342 372Q354 372 362.5 363.5L628 98" stroke="#0a0f11" stroke-width="7.5"/>
+<path d="M24 372L342 372Q354 372 362.5 363.5L628 98" stroke="#66512d" stroke-width="2.5"/>
+<path d="M24 210L164 210Q176 210 184.5 218.5L261.5 295.5Q270 304 282 304L525 304Q537 304 545.5 295.5L645 196" stroke="#0a0f11" stroke-width="8"/>
+<path d="M24 210L164 210Q176 210 184.5 218.5L261.5 295.5Q270 304 282 304L525 304Q537 304 545.5 295.5L645 196" stroke="#345c89" stroke-width="3"/>
+<path d="M116 196H605M685 196H768" stroke="#0a0f11" stroke-width="8"/>
+<path d="M24 196L768 196" stroke="#a53a31" stroke-width="3"/>
+</g>
+<path d="M24 56v8M92 56v8M160 56v8M228 56v8M648 368v8M710 368v8M772 368v8M24 368v8M92 368v8M160 368v8M228 368v8M344 40v8M420 40v8M496 40v8M24 94v8M92 94v8M160 94v8M228 94v8M417 94v8M523 94v8M742 94v8M856 94v8M272 192v8M470 300v8M358.2 149.8l5.7 -5.7M674.2 149.8l5.7 -5.7M770.2 245.8l5.7 -5.7M576.2 144.2l5.7 5.7M587.2 248.2l5.7 5.7" stroke="#6b7574" stroke-width="1.2"/>
+<!-- trains and junction -->
+<g fill="none">
+<path d="M90 196H135.2" stroke="#ff5b4c" stroke-width="9" opacity=".34" filter="url(#soft)"/>
+<path d="M90 196h14M105.6 196h14M121.2 196h14" stroke="#e65346" stroke-width="5.5"/>
+<path d="M131.7 196H135.2" stroke="#ffe9e4" stroke-width="5.5"/>
+<path d="M284 304H360.8" stroke="#5b9cff" stroke-width="9" opacity=".34" filter="url(#soft)"/>
+<path d="M284 304h13M298.6 304h13M313.2 304h13M333.2 304h13M347.8 304h13" stroke="#538ee7" stroke-width="5.5"/>
+<path d="M357.3 304H360.8" stroke="#e8f1ff" stroke-width="5.5"/>
+</g>
+<rect x="627" y="183" width="56" height="26" fill="#bcc7c4" fill-opacity=".05" stroke="#757d7c"/>
+<!-- stations where lines meet -->
+<g fill="#0a0f11" stroke="#717b79" stroke-width="1.5"><circle cx="312" cy="98" r="4"/>
+<circle cx="628" cy="98" r="4"/>
+<circle cx="470" cy="256" r="4"/>
+<circle cx="422" cy="304" r="4"/>
+<circle cx="518" cy="304" r="4"/>
+<circle cx="726" cy="196" r="4"/>
+<circle cx="846" cy="290" r="5"/>
+<rect x="147" y="191" width="10" height="24" rx="5"/>
+<circle cx="410" cy="196" r="5.5"/>
+<circle cx="530" cy="196" r="5.5"/>
+<circle cx="768" cy="196" r="5.5"/>
+</g>
+<!-- names -->
+<text x="138" y="182" font-size="10.5" fill="#84908d" letter-spacing="0.9">PARK</text>
+<text x="254.4" y="182" font-size="10.5" fill="#84908d" letter-spacing="0.9">GROVE</text>
+<text x="417" y="182" font-size="10.5" fill="#84908d" letter-spacing="0.9">CENTRAL</text>
+<text x="495" y="182" font-size="10.5" fill="#84908d" letter-spacing="0.9">MILL</text>
+<text x="743.2" y="182" font-size="10.5" fill="#84908d" letter-spacing="0.9">HARBOUR</text>
+<text x="806.4" y="311" font-size="10.5" fill="#84908d" letter-spacing="0.9">AIRPORT</text>
+<text x="626.6" y="175" font-size="10.5" fill="#9ca6a4" letter-spacing="0.9">JUNCTION</text>
+<text x="24" y="186" font-size="10.5" fill="#d34d41" letter-spacing="0.9">RED LINE</text>
+<text x="24" y="228" font-size="10.5" fill="#487ac6" letter-spacing="0.9">BLUE LINE</text>
+<text x="24" y="50" font-size="10.5" fill="#32877e" letter-spacing="0.9">GREEN LINE</text>
+<text x="24" y="88" font-size="10.5" fill="#84908d" letter-spacing="0.9">GREY LINE</text>
+<text x="24" y="362" font-size="10.5" fill="#99753c" letter-spacing="0.9">AMBER LINE</text>
+<text x="344" y="34" font-size="10.5" fill="#826eb2" letter-spacing="0.9">PURPLE LINE</text>
+<path d="M777 196H800" stroke="#636b6a" stroke-width="1.5" stroke-dasharray="2 3"/>
+<rect x="800" y="187" width="56" height="18" fill="#181e1f" stroke="#6c7473"/>
+<text x="806.8" y="199.9" font-size="10.5" fill="#9ca6a4" letter-spacing="0.9">BUS 42</text>
+<path d="M410 203V232" stroke="#788180" stroke-width="1"/>
+<rect x="387" y="232" width="46" height="18" fill="#181e1f" stroke="#6c7473"/>
+<text x="396" y="244.9" font-size="10.5" fill="#9ca6a4" letter-spacing="0.9">GATE</text>
+<path d="M410 250V260" stroke="#788180" stroke-width="1"/>
+<text x="389.6" y="274" font-size="12.5" fill="#eff5f2" letter-spacing="0.8" font-weight="600">STATE</text>
+<rect x="744.5" y="20.5" width="111" height="50" fill="#212018" stroke="#ab8241"/>
+<text x="753.5" y="35.5" font-size="10.5" fill="#9ca6a4" letter-spacing="0.9">NETWORK CLOCK</text>
+<text x="763.9" y="61.5" font-size="24" fill="#d4a04e" font-weight="600">08:05</text>
+<path d="M734 45H744" stroke="#788180" stroke-width="1"/>
+<text x="653.9" y="49.5" font-size="12.5" fill="#eff5f2" letter-spacing="0.8" font-weight="600">SINGLETON</text>
+<path d="M112.6 191V166" stroke="#788180" stroke-width="1"/>
+<text x="79.7" y="160" font-size="12.5" fill="#eff5f2" letter-spacing="0.8" font-weight="600">OBSERVER</text>
+<path d="M176 211.8V260" stroke="#788180" stroke-width="1"/>
+<circle cx="176" cy="211.8" r="2.6" fill="#bcc7c4"/>
+<text x="143.1" y="274" font-size="12.5" fill="#eff5f2" letter-spacing="0.8" font-weight="600">STRATEGY</text>
+<path d="M337 196V232" stroke="#788180" stroke-width="1"/>
+<circle cx="337" cy="196" r="2.6" fill="#bcc7c4"/>
+<text x="304.1" y="246" font-size="12.5" fill="#eff5f2" letter-spacing="0.8" font-weight="600">ITERATOR</text>
+<path d="M322.4 309V324" stroke="#788180" stroke-width="1"/>
+<text x="285.3" y="338" font-size="12.5" fill="#eff5f2" letter-spacing="0.8" font-weight="600">COMPOSITE</text>
+<path d="M655 209V232" stroke="#788180" stroke-width="1"/>
+<text x="622.1" y="246" font-size="12.5" fill="#eff5f2" letter-spacing="0.8" font-weight="600">MEDIATOR</text>
+<!-- key -->
+<rect x="24.5" y="412.5" width="147" height="85" fill="#0c1315" stroke="#26312f"/>
+<path d="M24 412h148" stroke="#636b6a" stroke-width="2"/>
+<text x="36" y="432" font-size="10.5" fill="#9ca6a4" letter-spacing="0.9">DEPARTURE BOARD</text>
+<text x="36" y="458" font-size="12.5" fill="#eff5f2" letter-spacing="0.8" font-weight="600">ADAPTER</text>
+<text x="36" y="477" font-size="12.5" fill="#eff5f2" letter-spacing="0.8" font-weight="600">PROXY</text>
+<rect x="182.5" y="412.5" width="147" height="85" fill="#0c1315" stroke="#26312f"/>
+<path d="M182 412h148" stroke="#636b6a" stroke-width="2"/>
+<text x="194" y="432" font-size="10.5" fill="#9ca6a4" letter-spacing="0.9">CONTROL ROOM</text>
+<text x="194" y="458" font-size="12.5" fill="#eff5f2" letter-spacing="0.8" font-weight="600">COMMAND</text>
+<text x="194" y="477" font-size="12.5" fill="#eff5f2" letter-spacing="0.8" font-weight="600">MEMENTO</text>
+<rect x="340.5" y="412.5" width="147" height="85" fill="#0c1315" stroke="#26312f"/>
+<path d="M340 412h148" stroke="#636b6a" stroke-width="2"/>
+<text x="352" y="432" font-size="10.5" fill="#9ca6a4" letter-spacing="0.9">TIMETABLE</text>
+<text x="352" y="458" font-size="12.5" fill="#eff5f2" letter-spacing="0.8" font-weight="600">FLYWEIGHT</text>
+<text x="352" y="477" font-size="12.5" fill="#eff5f2" letter-spacing="0.8" font-weight="600">PROTOTYPE</text>
+<rect x="498.5" y="412.5" width="199" height="85" fill="#0c1315" stroke="#26312f"/>
+<path d="M498 412h200" stroke="#636b6a" stroke-width="2"/>
+<text x="510" y="432" font-size="10.5" fill="#9ca6a4" letter-spacing="0.9">FARES</text>
+<text x="510" y="458" font-size="12.5" fill="#eff5f2" font-weight="600" textLength="176">CHAIN OF RESPONSIBILITY</text>
+<text x="510" y="477" font-size="12.5" fill="#eff5f2" letter-spacing="0.8" font-weight="600">DECORATOR</text>
+<rect x="708.5" y="412.5" width="147" height="85" fill="#0c1315" stroke="#26312f"/>
+<path d="M708 412h148" stroke="#636b6a" stroke-width="2"/>
+<text x="720" y="432" font-size="10.5" fill="#9ca6a4" letter-spacing="0.9">TRIP PLANNER</text>
+<text x="720" y="458" font-size="12.5" fill="#eff5f2" letter-spacing="0.8" font-weight="600">FACADE</text>
+<text x="720" y="477" font-size="12.5" fill="#eff5f2" letter-spacing="0.8" font-weight="600">BUILDER</text>
+</svg>

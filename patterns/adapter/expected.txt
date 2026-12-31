@@ -1,0 +1,3 @@
+Red: 3 min
+Bus 42: 4 min
+Bus 7: 3 min

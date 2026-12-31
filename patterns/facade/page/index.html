@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0a0f11">
+<title>Facade</title>
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#0a0f11; --panel:#0c1315; --rule:#26312f; --idle:#5d6866; --quiet:#84908d; --note:#a3aeab; --text:#c6d0cd; --white:#eff5f2;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --pad:16px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 var(--sans);overflow-x:hidden}
+[hidden]{display:none!important}
+h1,h2,h3,p,ul{margin:0;padding:0}
+h1,h2,h3,b{color:var(--white)}
+button,summary,label{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--white);outline-offset:3px}
+
+/* The first screen: a column that never grows past the window. Only the picture gives way. */
+.top{display:flex;flex-direction:column;max-height:100svh;min-height:600px}
+.top>*{flex:none}
+header{padding:10px var(--pad) 6px}
+h1{font-size:27px;line-height:32px;font-weight:650;letter-spacing:-.01em}
+header p{line-height:21px;text-wrap:balance}
+.scene{flex:0 1 calc(100vw * 324 / 390);min-height:0;overflow:hidden}
+.scene svg{display:block;width:100%;height:100%;overflow:visible}
+.scene text{font-family:var(--mono)}
+.words{padding:10px var(--pad) 2px}
+.words h2{font-size:19px;line-height:26px;font-weight:650;margin-bottom:2px}
+.words p{font-size:17px;line-height:25px}
+nav{padding:6px var(--pad) 2px;display:grid;grid-template-columns:auto 1fr auto;align-items:center}
+nav button{min-height:48px;border:1px solid var(--idle);border-radius:3px;background:none;font-weight:600;padding:0 22px}
+nav .next{background:#dfe7e4;border-color:#dfe7e4;color:#0a0f11;min-width:148px;padding:0 12px}
+nav button:disabled{border-color:var(--rule);color:#6f7b78;cursor:default}
+.dots{display:flex;justify-content:center;gap:9px}
+.dots i{width:6px;height:6px;border-radius:50%;background:#46514f}
+.dots i.on{background:var(--white)}
+nav .show{grid-column:1/-1;justify-self:center;border:0;font-weight:500;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px;text-decoration-color:var(--quiet)}
+
+/* The code, only when asked for */
+.code{background:var(--panel);border-block:1px solid var(--rule);display:flex;flex-direction:column;min-height:0}
+.bar{display:flex;align-items:center;justify-content:space-between;padding:0 var(--pad) 0 6px;border-bottom:1px solid var(--rule);font:12px/1 var(--mono);letter-spacing:.6px;text-transform:uppercase}
+.bar button{height:44px;padding:0 9px;border:0;background:none;font:inherit;letter-spacing:inherit;text-transform:inherit;color:var(--quiet)}
+.bar button[aria-pressed=true]{color:var(--white);box-shadow:inset 0 -2px 0 0 var(--white)}
+.bar button:focus-visible,.bar input:focus-visible,.lines:focus-visible{outline-offset:-3px}
+.bar label{display:flex;align-items:center;gap:8px;height:44px;cursor:pointer;color:var(--quiet)}
+.bar input{appearance:none;margin:0;width:26px;height:14px;border-radius:2px;border:1px solid var(--quiet);position:relative;cursor:pointer}
+.bar input::after{content:"";position:absolute;left:2px;top:2px;width:8px;height:8px;border-radius:1px;background:var(--quiet)}
+.bar input:checked{border-color:var(--white)}
+.bar input:checked::after{left:14px;background:var(--white)}
+.lines{flex:0 1 auto;min-height:0;overflow-y:auto;position:relative;font:12px/17px var(--mono);scrollbar-color:#3a4644 transparent}
+.lines:empty{display:none}
+.ln{display:grid;grid-template-columns:27px 1fr;border-left:4px solid var(--d);color:#76827f}
+.ln.gap{margin-top:6px}
+.ln.on{background:var(--t);border-color:var(--c);color:var(--white)}
+.ln span{text-align:right;padding-right:7px;user-select:none}
+.ln.on span{color:var(--note)}
+.ln code{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere;padding-right:3px;padding-left:calc(var(--in) * .5ch + 2ch);text-indent:calc(var(--in) * -.5ch - 2ch)}
+.ln code s{font-size:50%;line-height:0;text-decoration:none}
+.note{padding:7px var(--pad) 8px;font-size:16px;line-height:21px}
+
+/* Below the first screen */
+.more{padding:6px var(--pad) 18px}
+.body{max-width:66ch}
+details{border-top:1px solid var(--rule)}
+details:last-of-type{border-bottom:1px solid var(--rule)}
+summary{display:flex;justify-content:space-between;align-items:center;min-height:48px;font-weight:600;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:400 18px var(--mono);color:var(--quiet)}
+details[open] summary::after{content:"\2212"}
+.body{padding:2px 0 18px}
+.body h3{font-size:16px;font-weight:650;margin:0 0 4px}
+.body ul{list-style:none;margin:0 0 16px}
+.body li{padding:0 0 6px 18px;position:relative}
+.body li::before{content:"";position:absolute;left:1px;top:12px;width:8px;height:1px;background:var(--quiet)}
+.body p+p{margin-top:10px}
+.small{font-size:16px;line-height:22px;color:var(--note);padding-top:12px}
+.small a{display:inline-block;padding:8px 0;color:var(--white);text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-color:var(--quiet)}
+
+@media (max-width:375px){.dots{gap:6px} nav button{padding:0 14px} nav .next{min-width:134px}}
+
+/* Phone with the code open: the picture shrinks once, then stays that size */
+@media (max-width:899px){
+  .open .top{height:100svh;min-height:640px}
+  .open .scene{flex:none;height:max(clamp(220px,50svh - 82px,250px),min(31.5svh,324px))}
+  .open .code{flex:1 1 0}
+  .open nav{margin-top:auto}
+  .open header{padding:6px var(--pad) 0} .open header p{display:none}
+  .open .words{padding-top:6px}
+  .open .note{padding-block:5px 6px}
+}
+@media (min-width:900px){
+  :root{--pad:0px}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+  .top{height:min(100svh,880px);min-height:620px;padding:20px 0 12px}
+  .open .top{display:grid;grid-template:auto minmax(0,1fr) auto auto/minmax(0,1.08fr) minmax(0,1fr);column-gap:36px}
+  header{padding:0 0 12px} h1{font-size:34px;line-height:42px} header p{font-size:18px;line-height:26px}
+  .scene{flex:1 1 0}
+  .words{padding:16px 0 6px} .words h2{font-size:22px;line-height:30px} .words p{font-size:18px;line-height:27px}
+  nav{padding:10px 0 0;grid-template-columns:auto auto auto 1fr;column-gap:20px}
+  nav .show{grid-column:auto;justify-self:end;padding:0 4px}
+  .code{grid-area:1/2/5/3;border:1px solid var(--rule);border-radius:3px;overflow:hidden}
+  .open .scene{grid-area:2/1} .open .words{grid-area:3/1} .open nav{grid-area:4/1}
+  .bar{padding:0 16px 0 8px} .bar button{height:48px;padding:0 13px}
+  .lines{font-size:12.5px;line-height:17px;padding:6px 0}
+  .ln{grid-template-columns:36px 1fr}
+  .ln code{padding-left:calc(var(--in) * 1ch + 3ch);text-indent:calc(var(--in) * -1ch - 3ch)}
+  .ln code s{font-size:100%}
+  .note{padding:10px 16px 12px;border-top:1px solid var(--rule)}
+  .lines:empty+.note{border-top:0}
+  .more{padding:10px 0 30px;max-width:680px}
+}
+</style>
+</head>
+<body>
+<div class="wrap" id="wrap">
+  <main class="top">
+    <header><h1 id="title"></h1><p id="definition"></p></header>
+    <div class="scene"><svg id="scene" viewBox="0 0 390 324" role="img"></svg></div>
+    <div class="words" id="words" aria-live="polite"><h2 id="heading"></h2><p id="text"></p></div>
+    <section class="code" id="code" aria-label="Code" hidden>
+      <div class="bar"><div id="tabs"></div><label><input type="checkbox" role="switch" id="file">Whole file</label></div>
+      <div class="lines" id="lines" tabindex="0"></div>
+      <p class="note" id="note"></p>
+    </section>
+    <nav aria-label="Steps">
+      <button id="back">Back</button>
+      <div class="dots" id="dots" role="img"></div>
+      <button id="next" class="next">Next</button>
+      <button id="show" class="show" aria-controls="code"></button>
+    </nav>
+  </main>
+  <section class="more">
+    <details id="use"><summary>Use it when, skip it when</summary><div class="body" id="useBody"></div></details>
+    <details id="langs"><summary>How the languages differ</summary><div class="body" id="langsBody"></div></details>
+    <p class="small" id="recorded"></p>
+    <p class="small"><a href="../../../index.html#structural">All patterns</a> · <a href="https://github.com/mm-camelcase/design-patterns/tree/main/patterns/facade">The code on GitHub</a></p>
+  </section>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js" integrity="sha384-3vCAhD+a3BOliP3QqjQINn6ZWiZxoqu0WFxX5ZQZgqekDZuSb1mJBrrLMmu94H8f" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/DrawSVGPlugin.min.js" integrity="sha384-fynVx3iMchteqKcx/rkUAX8fWugxllTPhisYGTDw03tf1trspBGOvlurai60MD4A" crossorigin="anonymous"></script>
+<script src="data.js"></script>
+<script>
+gsap.registerPlugin(DrawSVGPlugin);
+
+/* ================= 1. The data, and a few lookups ================= */
+const RUN = window.RUN, PAGE = window.PAGE;
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const LAST = PAGE.beats.length - 1;
+const START = RUN.steps[0], SERVICES = START.services;
+const OBJ = Object.fromEntries(RUN.objects.map(o => [o.id, o]));
+const SRC = Object.fromEntries(Object.entries(RUN.langs).map(([k, l]) => [k, l.code.replace(/\n$/, '').split('\n')]));
+// How the screen shows each object: its colour when live, and when dim. The app is the plain white of the screen.
+const WHITE = '#eff5f2', TEXT = '#bcc7c4', QUIET = '#84908d', IDLE = '#5d6866', FAINT = '#6b7674', RULE = '#26312f', BG = '#0a0f11', PANEL = '#0c1315';
+const SHADE = { white:{ lit:TEXT, dim:FAINT }, amber:{ lit:'#f0b456', dim:'#5f4b2a' }, teal:{ lit:'#45bfb2', dim:'#1f4f4b' }, purple:{ lit:'#ac90ea', dim:'#463c66' }, red:{ lit:'#ff5b4c', dim:'#a53a31' }, blue:{ lit:'#5b9cff', dim:'#345c89' } };
+const LOOK = Object.fromEntries(RUN.objects.map(o => [o.id, SHADE[o.colour]]));
+const mix = (hex, a, base = PANEL) => '#' + [1, 3, 5].map(i => Math.round(parseInt(hex.substr(i, 2), 16) * a + parseInt(base.substr(i, 2), 16) * (1 - a)).toString(16).padStart(2, '0')).join('');
+
+// What is true once a beat has finished, worked out from the steps alone.
+function stateAfter(beat) {
+  const s = { door:beat > 0, trip:0, ask:null, got:{}, live:null, answer:null, said:'' };
+  for (let b = 0; b <= beat; b++) PAGE.beats[b].steps.forEach(n => apply(s, RUN.steps[n]));
+  return s;
+}
+function apply(s, st) {
+  s.live = st.kind;
+  if (st.kind === 'ask') { s.trip++; s.ask = st; s.got = {}; s.answer = null; }
+  if (SERVICES.includes(st.kind)) s.got = { ...s.got, [st.kind]:st };
+  if (st.kind === 'answer') s.answer = s.said = st.out;
+}
+
+/* ================= 2. The picture: a pure function of that state ================= */
+const W = 390, M = 14, MID = 142;                                           // MID: the level of the one line on the app's side
+const APP = { x:M, y:60, w:138, h:172 }, DOOR = { x:188, y:8, w:44, h:268 }, PART = { x:264, w:W - M - 264, h:80, y:i => 8 + 94 * i };
+const CALL = { w:100, h:68, y:[14, 202] }, FOOT = 311;                      // the callers in the problem, and the printed line
+const text = (x, y, s, fill = TEXT, more = '', size = 13) => `<text x="${x}" y="${y}" font-size="${size}" fill="${fill}" ${more}>${esc(s)}</text>`;
+const label = (x, y, s, fill = QUIET, more = '') => text(x, y, String(s).toUpperCase(), fill, `letter-spacing="1.1" ${more}`, 12);
+const line = (d, colour, w = 1, more = '') => `<path d="${d}" fill="none" stroke="${colour}" stroke-width="${w}" ${more}/>`;
+const box = (x, y, w, h, fill, edge) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" stroke="${edge}"/>`;
+const tip = (x, y, way, colour, w = 1.5) => line(`M${x - 5 * way} ${y - 4}l${4 * way} 4l${-4 * way} 4`, colour, w, 'class="tip"');
+const part = (key, art) => `<g data-k="${key}">${art}</g>`;
+// System fonts differ in width. Where a wide one would spill out of its box, close the letters up a little.
+const fit = root => root.querySelectorAll('[data-fit]').forEach(t => { if (t.getComputedTextLength() > +t.dataset.fit) { t.setAttribute('textLength', t.dataset.fit); t.setAttribute('lengthAdjust', 'spacingAndGlyphs'); } });
+
+/* The problem: every caller joined to every service, by lines of its own. */
+const RISE = [[0, 172, 148], [196, 220, 0]];                                // where each line turns up or down. 0: it is nearly level
+function problem() {
+  const red = SHADE.red.lit;
+  return START.callers.map((name, c) => {
+    const y = CALL.y[c], mid = y + CALL.h / 2, edge = c ? red : TEXT, x0 = M + CALL.w;
+    return SERVICES.map((id, i) => {
+      const from = mid + 19 * (i - 1), to = PART.y(i) + PART.h / 2 + (c ? 9 : -9), x = RISE[c][i] || 236, s = Math.sign(to - from), k = Math.min(6, Math.abs(to - from) / 2);
+      return line(`M${x0} ${from}H${x - k}l${k} ${s * k}V${to - s * k}l${k} ${s * k}H${PART.x - 1}`, mix(edge, .72), 1.5) + tip(PART.x - 1, to, 1, mix(edge, .72));
+    }).join('') + box(M, y, CALL.w, CALL.h, PANEL, c ? mix(red, .72) : mix(TEXT, .6)) + label(M + 10, mid + 4.3, name, WHITE)
+      + SERVICES.map((id, i) => label(x0 - 9, mid + 19 * (i - 1) + 4.3, i + 1, c ? red : TEXT, 'text-anchor="end"')).join('');
+  }).join('') + text(M, FOOT, START.warns.toUpperCase(), red, 'letter-spacing="1.1" font-weight="600"');
+}
+
+/* The app's side: what it asked, one line to the door, and what it got back. */
+function app(s) {
+  const { x, y, w, h } = APP, l = x + 10, r = x + w - 10, now = s.live === 'ask', done = s.answer;
+  let g = box(x, y, w, h, now ? mix(TEXT, .08) : PANEL, now || done ? TEXT : IDLE) + label(l, y + 21, OBJ.app.says, TEXT) + line(`M${x} ${MID}h${w}`, now || done ? IDLE : RULE);
+  if (s.ask) g += [`${s.ask.from} to ${s.ask.to}`, `after ${s.ask.after}`].map((t, i) => text(l, y + 47 + 18 * i, t.toUpperCase(), now ? WHITE : TEXT, `data-fit="${w - 18}" ${now ? 'font-weight="600"' : ''}`)).join('');
+  if (s.trip > 1) g += label(r, y + 21, 'Trip ' + s.trip, TEXT, 'text-anchor="end"');
+  if (done) g += done.split(': ')[1].split(', ').map(t => t.split(' ')).map((t, i) => label(l, MID + 26 + 23 * i, t.length > 1 ? t[0] : 'fare') + text(r, MID + 26.5 + 23 * i, t[t.length - 1], WHITE, 'text-anchor="end" font-weight="600"', 16)).join('');
+  else if (s.ask) g += label(l, MID + 26, 'No answer yet', FAINT, `data-fit="${w - 18}"`);
+  return part('app', g);
+}
+function link(s) { // one line, whatever happens on the other side
+  const a = APP.x + APP.w, b = DOOR.x, back = s.answer, c = !s.ask ? RULE : back ? LOOK.door.lit : s.live === 'ask' ? WHITE : mix(TEXT, .6);
+  return part('link', line(`M${a} ${MID}H${b}`, c, back || s.live === 'ask' ? 2 : 1.5, 'class="wire"') + (s.ask ? back ? tip(a + 1, MID, -1, c, 2) : tip(b - 1, MID, 1, c) : ''));
+}
+const door = s => { const c = LOOK.door, on = s.ask, a = ['ask', 'answer'].includes(s.live) ? 1 : .78;
+  return part('door', box(DOOR.x, DOOR.y, DOOR.w, DOOR.h, on ? mix(c.lit, .13) : PANEL, on ? mix(c.lit, a) : c.dim) + OBJ.door.says.split(' ').map((t, i) => label(DOOR.x + DOOR.w / 2 + .5, 91 + 16 * i, t, mix(c.lit, on ? a : .6), 'text-anchor="middle" font-weight="600"')).join('')); };
+
+/* The door's side: three lines, numbered in the order they are asked, and three services. */
+function wire(id, i, s) {
+  const y = PART.y(i) + PART.h / 2, a = DOOR.x + DOOR.w, b = PART.x, now = s.live === id, c = now ? LOOK[id].lit : s.got[id] ? mix(LOOK[id].lit, .55) : RULE;
+  return part('wire-' + id, line(`M${a} ${y}H${b}`, c, now ? 2 : 1.5, 'class="wire"') + (s.got[id] ? tip(b - 1, y, 1, c, now ? 2 : 1.5) : '') + label((a + b) / 2, y - 8, i + 1, now ? LOOK[id].lit : s.got[id] ? mix(LOOK[id].lit, .75) : FAINT, 'text-anchor="middle"'));
+}
+function service(id, i, s) {
+  const { x, w, h } = PART, y = PART.y(i), got = s.got[id], now = s.live === id, c = LOOK[id].lit, l = x + 9, wide = `data-fit="${w - 15}"`;
+  const shade = now ? c : mix(c, .66), bold = now ? 'font-weight="600"' : '';
+  let g = box(x, y, w, h, now ? mix(c, .11) : PANEL, now ? c : got ? mix(c, .4) : RULE) + line(`M${x - .5} ${y}h${w + 1}`, now ? c : mix(c, .6), 2) + label(l, y + 21, OBJ[id].says, now ? WHITE : got || !s.door ? TEXT : QUIET);
+  const figure = t => text(l, y + 65, t, shade, bold, 20);
+  if (got && id === 'routes') g += text(l, y + 45, got.way.toUpperCase(), shade, `${wide} ${bold}`) + `<text x="${l}" y="${y + 64}" font-size="13" fill="${shade}" ${wide} ${bold}><tspan ${s.live === 'timetable' ? `fill="${c}" font-weight="600"` : ''}>${esc(got.line.toUpperCase())}</tspan> · ${got.minutes} MIN</text>`;
+  // The timetable was asked about the line the route finder named, so that word keeps the route finder's colour.
+  if (got && id === 'timetable') g += `<text x="${l}" y="${y + 40}" font-size="12" fill="${now ? TEXT : QUIET}"><tspan ${now ? `fill="${LOOK.routes.lit}" font-weight="600"` : ''}>${esc(got.line.toUpperCase())}</tspan> · ${esc(got.at.toUpperCase())}</text>` + figure(got.leaves);
+  if (got && id === 'fares') g += figure(got.price);
+  return part('svc-' + id, g);
+}
+const printed = s => part('said', s.said ? text(M, FOOT, s.said, QUIET, `data-fit="${W - 2 * M}"`, 12) : '');
+const ruled = s => part('foot', s.door ? line(`M0 291H${W}`, RULE) : '');
+
+const parts = s => ({ problem:part('problem', s.door ? '' : problem()), link:s.door ? link(s) : '', app:s.door ? app(s) : '', door:s.door ? door(s) : '',
+  ...Object.fromEntries(SERVICES.flatMap((id, i) => [['wire-' + id, s.door ? wire(id, i, s) : ''], ['svc-' + id, service(id, i, s)]])), foot:ruled(s), said:printed(s) });
+const picture = s => Object.entries(parts(s)).map(([key, art]) => `<g id="p-${key}">${art}</g>`).join('') + '<g id="pulses"></g>';
+const say = s => !s.door ? `${START.callers.join(' and ')} each ask ${SERVICES.map(id => OBJ[id].says).join(', ')}, one after another. ${START.warns}.`
+  : `The app asked the door: ${s.ask.from} to ${s.ask.to} after ${s.ask.after}. Behind the door: ${SERVICES.map(id => { const g = s.got[id]; return `${OBJ[id].says} ${!g ? 'not asked yet' : id === 'routes' ? `${g.way}, ${g.line}, ${g.minutes} minutes` : id === 'timetable' ? g.leaves : g.price}`; }).join('. ')}. ${s.answer ? `The app got back: ${s.answer}` : 'No answer yet.'}`;
+
+/* ================= 3. The code panel ================= */
+let lang = 'java', whole = false, open = false;
+function codeLines(beat) {
+  const mine = new Set(PAGE.beats[beat].lines[lang]);
+  const show = whole ? SRC[lang].map((_, i) => i + 1) : [...mine].sort((a, b) => a - b);
+  $('lines').innerHTML = show.map((n, i) => {
+    const raw = SRC[lang][n - 1], lead = raw.match(/^ */)[0], o = PAGE.owner[lang][n - 1], c = o ? LOOK[o].lit : IDLE;
+    return `<div class="ln${i && show[i - 1] !== n - 1 ? ' gap' : ''}" data-n="${n}" style="--c:${c};--d:${mix(c, .45)};--t:${mix(c, .14)};--in:${lead.length}"><span>${n}</span><code><s>${lead}</s>${esc(raw.slice(lead.length)) || ' '}</code></div>`;
+  }).join('');
+  const note = (PAGE.builtIn[lang] || {})[PAGE.beats[beat].id] || (mine.size ? '' : 'No code runs yet.');
+  $('note').textContent = note; $('note').hidden = !note;
+}
+// Strong lines: one step's while it plays, the whole beat's when it is done.
+function strong(beat, step) {
+  const on = step ? PAGE.lines[lang][step] : PAGE.beats[beat].lines[lang], rows = [...$('lines').children].filter(r => {
+    const yes = on.includes(+r.dataset.n); r.classList.toggle('on', yes); return yes; });
+  const box = $('lines');
+  if (!open) return;
+  if (!rows.length) { box.scrollTop = 0; return; }
+  // Scroll to wherever the most of them can be seen; the earliest such place wins.
+  let best = 0, count = -1;
+  [rows[0].offsetTop - 54, ...rows.map(r => r.offsetTop - 6)].forEach(top => { const seen = rows.filter(q => q.offsetTop >= top && q.offsetTop + q.offsetHeight <= top + box.clientHeight).length;
+    if (seen > count) { count = seen; best = top; } });
+  box.scrollTop = best;
+}
+
+/* ================= 4. Draw one finished beat ================= */
+let cur = 0, still = false, tl = null, segs = [];
+function draw(beat) {
+  const b = PAGE.beats[beat], s = stateAfter(beat);
+  frame(beat); codeLines(beat); strong(beat);
+  $('scene').innerHTML = picture(s); fit($('scene')); $('scene').setAttribute('aria-label', say(s));
+}
+function frame(beat) {
+  $('heading').textContent = PAGE.beats[beat].heading; $('text').textContent = PAGE.beats[beat].text;
+  $('dots').innerHTML = PAGE.beats.map((_, i) => `<i class="${i === beat ? 'on' : ''}"></i>`).join('');
+  $('dots').setAttribute('aria-label', `${beat + 1} of ${LAST + 1}`);
+  $('back').disabled = beat === 0; $('next').textContent = beat === LAST ? 'Start again' : 'Next';
+}
+
+/* ================= 5. The motion of one beat ================= */
+const k = key => { const all = $('scene').querySelectorAll(`[data-k="${key}"]`); return all[all.length - 1]; };
+function add(where, html) { $(where).insertAdjacentHTML('beforeend', html); fit($(where).lastElementChild); return $(where).lastElementChild; }
+
+function play(beat) {
+  const s = stateAfter(beat - 1), steps = PAGE.beats[beat].steps, q = steps.length > 2 ? 1 : 1.5;   // q: a long beat goes a little quicker
+  draw(beat - 1); cur = beat; frame(beat); codeLines(beat);
+  segs = []; tl = gsap.timeline({ paused:true, defaults:{ ease:'power1.inOut' }, onUpdate:light, onComplete:settle });
+  let drawn = parts(s);
+  const show = (el, t, d = .15) => tl.fromTo(el, { autoAlpha:0 }, { autoAlpha:1, duration:d, ease:'none', immediateRender:true }, t);
+  const hide = (el, t, d = .15) => tl.to(el, { autoAlpha:0, duration:d, ease:'none' }, t);
+  // Bring some parts up to date. Each that changed is drawn again over the old one, which then goes.
+  const to = (keys, t, d = .15) => { const now = parts(s); return keys.filter(key => now[key] !== drawn[key]).map(key => {
+    const old = drawn[key] && k(key), el = now[key] && add('p-' + key, now[key]); drawn[key] = now[key];
+    if (el) show(el, t, d); if (old) el ? tl.set(old, { autoAlpha:0 }, t + d) : hide(old, t, d); return el; }); };
+  const all = Object.keys(drawn);
+  // The same, for a line: the new one is drawn along from one end, and its arrow comes when it lands.
+  const run = (key, t, D) => { const old = k(key), el = to([key], t, .01)[0]; tl.set(old, { autoAlpha:1 }, t + .01).set(old, { autoAlpha:0 }, t + D);
+    tl.fromTo(el.querySelector('.wire'), { drawSVG:'0% 0%' }, { drawSVG:'0% 100%', duration:D, immediateRender:true }, t); show(el.querySelector('.tip'), t + D - .04, .04); };
+  let t = 0;
+  if (!s.door) { s.door = true; to(all, 0, .35); t = .5; }
+  steps.forEach(n => {
+    const st = RUN.steps[n]; segs.push([t, n]);
+    const was = { ...s }; apply(s, st);
+    t = (MOVE[st.kind] || MOVE.service)(st, t, { q, show, hide, to, run, all, was });
+    to(all, t - .01, .01);                                                   // whatever a step left behind is up to date before the next
+  });
+  light(); tl.play();
+}
+const MOVE = {
+  // The app asks. The old answers go, the question stands, and one line reaches the door.
+  ask(st, t, { q, to, run }) {
+    to(['app', ...SERVICES.flatMap(id => ['svc-' + id, 'wire-' + id])], t, .15 * q); t += .15 * q;
+    run('link', t, .24 * q); t += .24 * q;
+    to(['door'], t - .04, .12 * q);
+    return t + .16 * q;
+  },
+  // The door asks one service. The line reaches it, it answers, and its readout shows what it said.
+  service(st, t, { q, to, run, all }) {
+    to(all.filter(key => !key.endsWith('-' + st.kind) && key !== 'said'), t, .1 * q);
+    run('wire-' + st.kind, t + .04, .2 * q); t += .04 + .2 * q;
+    to(['svc-' + st.kind], t, .12 * q);
+    return t + .24 * q;
+  },
+  // One answer goes back along the one line.
+  answer(st, t, { q, show, hide, to, all, was }) {
+    to(all.filter(key => !['app', 'link', 'said'].includes(key)), t, .15 * q);
+    const d = `M${DOOR.x} ${MID}H${APP.x + APP.w}`, D = .3 * q, g = add('pulses', `<g>${line(d, LOOK.door.lit, 8, 'opacity=".28"')}${line(d, WHITE, 3.5)}</g>`), L = DOOR.x - APP.x - APP.w;
+    g.childNodes.forEach(p => p.setAttribute('stroke-dasharray', `11 ${3 * L}`));
+    show(g, t, .01); to(['link'], t, .12);
+    tl.fromTo(g.childNodes, { attr:{ 'stroke-dashoffset':11 } }, { attr:{ 'stroke-dashoffset':-L }, duration:D, immediateRender:true }, t);
+    t += D; to(['app'], t - .04, .12 * q);
+    if (was.said) hide(k('said'), t - .06, .05);
+    const typed = to(['said'], t, .01)[0].querySelector('text'), whole = RUN.steps[st.n].out, c = { n:0 };
+    tl.to(c, { n:whole.length, duration:.36, ease:'none', onUpdate:() => { const n = Math.round(c.n); typed.innerHTML = `${esc(whole.slice(0, n))}<tspan fill="none">${esc(whole.slice(n))}</tspan>`; } }, t); // typed in place
+    return t + .4;
+  },
+};
+// The lit lines follow the clock, so a paused or skipped timeline always shows the right ones.
+let lit = null;
+function light() {
+  const now = tl ? tl.time() : 0, seg = segs.filter(x => x[0] <= now + 1e-6).pop() || segs[0];
+  if (seg && lit !== cur + ':' + seg[1]) { lit = cur + ':' + seg[1]; strong(cur, seg[1]); }
+}
+function stop() { if (tl) { tl.kill(); tl = null; } segs = []; lit = null; }
+// A finished beat is always drawn afresh, so nothing a tween left behind can survive.
+function settle() { stop(); draw(cur); }
+function goTo(b) { stop(); cur = b; draw(b); }
+
+function next() {
+  if (tl) return settle();
+  if (cur === LAST) return goTo(0);
+  still ? goTo(cur + 1) : play(cur + 1);
+}
+function back() { if (tl) return settle(); if (cur) goTo(cur - 1); }
+
+/* ================= 6. Controls and layout ================= */
+function setCode(on) {
+  open = on; $('code').hidden = !on; $('wrap').classList.toggle('open', on);
+  $('show').textContent = on ? 'Hide the code' : 'Show the code'; $('show').setAttribute('aria-expanded', on);
+  measure(); settle();
+}
+function setLang(l) {
+  lang = l;
+  $('tabs').innerHTML = Object.entries(RUN.langs).map(([key, v]) => `<button data-lang="${key}" aria-pressed="${key === l}">${esc(v.label)}</button>`).join('');
+  settle();
+}
+function setWhole(on) { whole = on; $('file').checked = on; settle(); }
+// Keep room for the longest text, so the picture and the buttons never move between beats.
+function measure() {
+  $('words').style.minHeight = '';
+  const phone = open && innerWidth < 900; // here the first beat, which has no code, may borrow room from the panel
+  if (phone && innerHeight < 760) return;
+  let tall = 0;
+  PAGE.beats.forEach((b, i) => { if (phone && !b.steps.length) return; frame(i); tall = Math.max(tall, $('words').offsetHeight); });
+  $('words').style.minHeight = tall + 'px'; frame(cur);
+}
+$('next').onclick = next; $('back').onclick = back;
+$('show').onclick = () => setCode(!open);
+$('file').onchange = e => setWhole(e.target.checked);
+$('tabs').onclick = e => { const b = e.target.closest('button'); if (b) { setLang(b.dataset.lang); $('tabs').querySelector(`[data-lang="${lang}"]`).focus(); } };
+addEventListener('keydown', e => {
+  if (e.altKey || e.ctrlKey || e.metaKey) return;
+  if (e.key === 'ArrowRight') { e.preventDefault(); next(); }
+  if (e.key === 'ArrowLeft') { e.preventDefault(); back(); }
+});
+let size = innerWidth + 'x' + innerHeight;
+addEventListener('resize', () => { if (size !== (size = innerWidth + 'x' + innerHeight)) { measure(); settle(); } });
+
+const list = items => `<ul>${items.map(t => `<li>${esc(t)}</li>`).join('')}</ul>`;
+$('title').textContent = document.title = PAGE.title; $('definition').textContent = PAGE.definition; $('recorded').textContent = PAGE.recorded;
+$('useBody').innerHTML = `<h3>Use it when</h3>${list(PAGE.useWhen)}<h3>Skip it when</h3>${list(PAGE.skipWhen)}<p>${esc(PAGE.proof)}</p>`;
+$('langsBody').innerHTML = `<p>${esc(PAGE.languages.lead)}</p>` + PAGE.languages.items.map(i => `<p><b>${esc(RUN.langs[i.lang].label)}.</b> ${esc(i.text)}</p>`).join('');
+
+/* ================= 7. Start from the link ================= */
+const hash = new URLSearchParams(location.hash.slice(1)), flag = f => hash.get(f) === '1';
+gsap.matchMedia().add({ reduce:'(prefers-reduced-motion: reduce)', full:'(prefers-reduced-motion: no-preference)' }, c => { still = flag('still') || c.conditions.reduce; if (still && tl) settle(); });
+const wide = innerWidth >= 900;
+cur = Math.max(0, Math.min(LAST, +hash.get('beat') || 0));
+whole = flag('file'); $('file').checked = whole;
+setLang(RUN.langs[hash.get('lang')] ? hash.get('lang') : 'java');
+setCode(hash.has('code') ? flag('code') : wide);
+if (flag('mid') && cur > 0) { play(cur); tl.pause().eventCallback('onComplete', null).progress(hash.has('at') ? +hash.get('at') : .5); }
+if (['use', 'langs'].includes(hash.get('open'))) $(hash.get('open')).open = true;
+if (flag('selftest')) selftest();
+addEventListener('hashchange', () => location.reload());
+
+/* Forward and back through every beat, each language, panel open and shut, compared with a clean drawing. */
+function selftest() {
+  const bad = [], errors = []; addEventListener('error', e => errors.push(e.message));
+  const was = still; still = false; let longest = 0;
+  const shot = () => ['scene', 'words', 'code', 'dots', 'back', 'next'].map(i => $(i).outerHTML).join('') + $('lines').scrollTop;
+  // Where every visible part of the picture is, to catch a jump between the last frame and the drawing that replaces it.
+  const places = () => { const m = {}; $('scene').querySelectorAll('[data-k]').forEach(e => { if (+getComputedStyle(e).opacity < .5 || getComputedStyle(e).visibility === 'hidden') return; const r = e.getBoundingClientRect(); if (r.width) m[e.dataset.k] = [r.x, r.y, r.width, r.height]; }); return m; };
+  const jump = (a, b) => [...new Set([...Object.keys(a), ...Object.keys(b)])].filter(q => !a[q] || !b[q] || a[q].some((v, i) => Math.abs(v - b[q][i]) > .6));
+  for (const panel of [false, true]) for (const l of Object.keys(RUN.langs)) {
+    setCode(panel); setLang(l);
+    const name = `${l}/${panel ? 'open' : 'shut'}`, clean = PAGE.beats.map((_, i) => { goTo(i);
+      if ($('show').getBoundingClientRect().bottom > innerHeight + .5) bad.push(`${name} beat ${i}: buttons below the fold`);
+      if (panel && !whole && innerHeight >= 840 && $('lines').scrollHeight > $('lines').clientHeight + 1) bad.push(`${name} beat ${i}: code does not fit by ${$('lines').scrollHeight - $('lines').clientHeight}`);
+      return shot(); });
+    const same = (i, what) => { if (shot() !== clean[i]) bad.push(`${name} ${what} ${i}`); };
+    goTo(0);
+    for (let i = 1; i <= LAST; i++) { next(); longest = Math.max(longest, tl.duration()); tl.pause().eventCallback('onComplete', null).progress(1); const end = places(); settle(); const j = jump(end, places()); if (j.length) bad.push(`${name} jump ${i}: ${j}`); same(i, 'forward'); }
+    for (let i = LAST - 1; i >= 0; i--) { back(); same(i, 'back'); }
+    for (let i = 1; i <= LAST; i++) { next(); tl.progress(.4); tl.progress(1); same(i, 'played'); }
+    next(); same(0, 'start again');
+    for (let i = 1; i <= LAST; i++) { next(); tl.progress(.6); i % 2 ? next() : back(); same(i, 'interrupted'); }
+    goTo(0); same(0, 'reset');
+  }
+  still = was;
+  const p = document.createElement('pre'); p.id = 'selftest';
+  p.textContent = `SELFTEST ${bad.length || errors.length ? 'FAIL' : 'PASS'}\nproblems=${bad.length} ${bad.join('; ')}\nerrors=${errors.length} ${errors.join('; ')}\nliveTweens=${gsap.globalTimeline.getChildren().length}\nlongestBeat=${Math.round(longest * 1000)}ms\nsideways=${Math.max(0, document.documentElement.scrollWidth - innerWidth)}px`;
+  document.body.prepend(p);
+}
+</script>
+</body>
+</html>

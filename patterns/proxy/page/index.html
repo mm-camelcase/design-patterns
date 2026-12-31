@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0a0f11">
+<title>Proxy</title>
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#0a0f11; --panel:#0c1315; --rule:#26312f; --idle:#5d6866; --quiet:#84908d; --note:#a3aeab; --text:#c6d0cd; --white:#eff5f2;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --pad:16px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 var(--sans);overflow-x:hidden}
+[hidden]{display:none!important}
+h1,h2,h3,p,ul{margin:0;padding:0}
+h1,h2,h3,b{color:var(--white)}
+button,summary,label{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--white);outline-offset:3px}
+
+/* The first screen: a column that never grows past the window. Only the picture gives way. */
+.top{display:flex;flex-direction:column;max-height:100svh;min-height:600px}
+.top>*{flex:none}
+header{padding:10px var(--pad) 6px}
+h1{font-size:27px;line-height:32px;font-weight:650;letter-spacing:-.01em}
+header p{line-height:21px;text-wrap:balance}
+.scene{flex:0 1 calc(100vw * 324 / 390);min-height:0;overflow:hidden}
+.scene svg{display:block;width:100%;height:100%;overflow:visible}
+.scene text{font-family:var(--mono)}
+.words{padding:10px var(--pad) 2px}
+.words h2{font-size:19px;line-height:26px;font-weight:650;margin-bottom:2px}
+.words p{font-size:17px;line-height:25px}
+nav{padding:6px var(--pad) 2px;display:grid;grid-template-columns:auto 1fr auto;align-items:center}
+nav button{min-height:48px;border:1px solid var(--idle);border-radius:3px;background:none;font-weight:600;padding:0 22px}
+nav .next{background:#dfe7e4;border-color:#dfe7e4;color:#0a0f11;min-width:148px;padding:0 12px}
+nav button:disabled{border-color:var(--rule);color:#6f7b78;cursor:default}
+.dots{display:flex;justify-content:center;gap:9px}
+.dots i{width:6px;height:6px;border-radius:50%;background:#46514f}
+.dots i.on{background:var(--white)}
+nav .show{grid-column:1/-1;justify-self:center;border:0;font-weight:500;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px;text-decoration-color:var(--quiet)}
+
+/* The code, only when asked for */
+.code{background:var(--panel);border-block:1px solid var(--rule);display:flex;flex-direction:column;min-height:0}
+.bar{display:flex;align-items:center;justify-content:space-between;padding:0 var(--pad) 0 6px;border-bottom:1px solid var(--rule);font:12px/1 var(--mono);letter-spacing:.6px;text-transform:uppercase}
+.bar button{height:44px;padding:0 9px;border:0;background:none;font:inherit;letter-spacing:inherit;text-transform:inherit;color:var(--quiet)}
+.bar button[aria-pressed=true]{color:var(--white);box-shadow:inset 0 -2px 0 0 var(--white)}
+.bar button:focus-visible,.bar input:focus-visible,.lines:focus-visible{outline-offset:-3px}
+.bar label{display:flex;align-items:center;gap:8px;height:44px;cursor:pointer;color:var(--quiet)}
+.bar input{appearance:none;margin:0;width:26px;height:14px;border-radius:2px;border:1px solid var(--quiet);position:relative;cursor:pointer}
+.bar input::after{content:"";position:absolute;left:2px;top:2px;width:8px;height:8px;border-radius:1px;background:var(--quiet)}
+.bar input:checked{border-color:var(--white)}
+.bar input:checked::after{left:14px;background:var(--white)}
+.lines{flex:0 1 auto;min-height:0;overflow-y:auto;position:relative;font:12px/17px var(--mono);scrollbar-color:#3a4644 transparent}
+.lines:empty{display:none}
+.ln{display:grid;grid-template-columns:27px 1fr;border-left:4px solid var(--d);color:#76827f}
+.ln.gap{margin-top:6px}
+.ln.on{background:var(--t);border-color:var(--c);color:var(--white)}
+.ln span{text-align:right;padding-right:7px;user-select:none}
+.ln.on span{color:var(--note)}
+.ln code{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere;padding-right:3px;padding-left:calc(var(--in) * .5ch + 2ch);text-indent:calc(var(--in) * -.5ch - 2ch)}
+.ln code s{font-size:50%;line-height:0;text-decoration:none}
+.note{padding:7px var(--pad) 8px;font-size:16px;line-height:21px}
+
+/* Below the first screen */
+.more{padding:6px var(--pad) 18px}
+.body{max-width:66ch}
+details{border-top:1px solid var(--rule)}
+details:last-of-type{border-bottom:1px solid var(--rule)}
+summary{display:flex;justify-content:space-between;align-items:center;min-height:48px;font-weight:600;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:400 18px var(--mono);color:var(--quiet)}
+details[open] summary::after{content:"\2212"}
+.body{padding:2px 0 18px}
+.body h3{font-size:16px;font-weight:650;margin:0 0 4px}
+.body ul{list-style:none;margin:0 0 16px}
+.body li{padding:0 0 6px 18px;position:relative}
+.body li::before{content:"";position:absolute;left:1px;top:12px;width:8px;height:1px;background:var(--quiet)}
+.body p+p{margin-top:10px}
+.small{font-size:16px;line-height:22px;color:var(--note);padding-top:12px}
+.small a{display:inline-block;padding:8px 0;color:var(--white);text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-color:var(--quiet)}
+
+@media (max-width:375px){.dots{gap:6px} nav button{padding:0 14px} nav .next{min-width:134px}}
+
+/* Phone with the code open: the picture shrinks once, then stays that size */
+@media (max-width:899px){
+  .open .top{height:100svh;min-height:640px}
+  .open .scene{flex:none;height:max(clamp(220px,50svh - 82px,250px),min(31.5svh,324px))}
+  .open .code{flex:1 1 0}
+  .open nav{margin-top:auto}
+  .open header{padding:6px var(--pad) 0} .open header p{display:none}
+  .open .words{padding-top:6px}
+  .open .note{padding-block:5px 6px}
+}
+@media (min-width:900px){
+  :root{--pad:0px}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+  .top{height:min(100svh,880px);min-height:620px;padding:20px 0 12px}
+  .open .top{display:grid;grid-template:auto minmax(0,1fr) auto auto/minmax(0,1.08fr) minmax(0,1fr);column-gap:36px}
+  header{padding:0 0 12px} h1{font-size:34px;line-height:42px} header p{font-size:18px;line-height:26px}
+  .scene{flex:1 1 0}
+  .words{padding:16px 0 6px} .words h2{font-size:22px;line-height:30px} .words p{font-size:18px;line-height:27px}
+  nav{padding:10px 0 0;grid-template-columns:auto auto auto 1fr;column-gap:20px}
+  nav .show{grid-column:auto;justify-self:end;padding:0 4px}
+  .code{grid-area:1/2/5/3;border:1px solid var(--rule);border-radius:3px;overflow:hidden}
+  .open .scene{grid-area:2/1} .open .words{grid-area:3/1} .open nav{grid-area:4/1}
+  .bar{padding:0 16px 0 8px} .bar button{height:48px;padding:0 13px}
+  .lines{font-size:12.5px;line-height:17px;padding:6px 0}
+  .ln{grid-template-columns:36px 1fr}
+  .ln code{padding-left:calc(var(--in) * 1ch + 3ch);text-indent:calc(var(--in) * -1ch - 3ch)}
+  .ln code s{font-size:100%}
+  .note{padding:10px 16px 12px;border-top:1px solid var(--rule)}
+  .lines:empty+.note{border-top:0}
+  .more{padding:10px 0 30px;max-width:680px}
+}
+</style>
+</head>
+<body>
+<div class="wrap" id="wrap">
+  <main class="top">
+    <header><h1 id="title"></h1><p id="definition"></p></header>
+    <div class="scene"><svg id="scene" viewBox="0 0 390 324" role="img"></svg></div>
+    <div class="words" id="words" aria-live="polite"><h2 id="heading"></h2><p id="text"></p></div>
+    <section class="code" id="code" aria-label="Code" hidden>
+      <div class="bar"><div id="tabs"></div><label><input type="checkbox" role="switch" id="file">Whole file</label></div>
+      <div class="lines" id="lines" tabindex="0"></div>
+      <p class="note" id="note"></p>
+    </section>
+    <nav aria-label="Steps">
+      <button id="back">Back</button>
+      <div class="dots" id="dots" role="img"></div>
+      <button id="next" class="next">Next</button>
+      <button id="show" class="show" aria-controls="code"></button>
+    </nav>
+  </main>
+  <section class="more">
+    <details id="use"><summary>Use it when, skip it when</summary><div class="body" id="useBody"></div></details>
+    <details id="langs"><summary>How the languages differ</summary><div class="body" id="langsBody"></div></details>
+    <p class="small" id="recorded"></p>
+    <p class="small"><a href="../../../index.html#structural">All patterns</a> · <a href="https://github.com/mm-camelcase/design-patterns/tree/main/patterns/proxy">The code on GitHub</a></p>
+  </section>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js" integrity="sha384-3vCAhD+a3BOliP3QqjQINn6ZWiZxoqu0WFxX5ZQZgqekDZuSb1mJBrrLMmu94H8f" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/DrawSVGPlugin.min.js" integrity="sha384-fynVx3iMchteqKcx/rkUAX8fWugxllTPhisYGTDw03tf1trspBGOvlurai60MD4A" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/CustomEase.min.js" integrity="sha384-++5sT9DVSABtc1XZtcb93Mq1PG0sp9qyiFZKq393rPM85QHjGHCtFM3Yr2f1QOk0" crossorigin="anonymous"></script>
+<script src="data.js"></script>
+<script>
+gsap.registerPlugin(DrawSVGPlugin, CustomEase);
+// Pulls away, runs at an even speed, then eases to rest. No overshoot.
+CustomEase.create('run', 'M0,0 C0.05,0 0.08,0.034 0.12,0.09 L0.62,0.79 C0.74,0.958 0.85,1 1,1');
+
+/* ================= 1. The data, and a few lookups ================= */
+const RUN = window.RUN, PAGE = window.PAGE;
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const LAST = PAGE.beats.length - 1;
+const START = RUN.steps[0];
+const OBJ = Object.fromEntries(RUN.objects.map(o => [o.id, o]));
+const SRC = Object.fromEntries(Object.entries(RUN.langs).map(([k, l]) => [k, l.code.replace(/\n$/, '').split('\n')]));
+// How the screen shows each object: its colour when live, and when dim. The board is the plain white of the screen.
+const WHITE = '#eff5f2', TEXT = '#bcc7c4', QUIET = '#84908d', IDLE = '#5d6866', FAINT = '#6b7674', RULE = '#26312f', BG = '#0a0f11', PANEL = '#0c1315';
+const SHADE = { white:{ lit:TEXT, dim:FAINT }, amber:{ lit:'#f0b456', dim:'#5f4b2a' }, teal:{ lit:'#45bfb2', dim:'#1f4f4b' }, purple:{ lit:'#ac90ea', dim:'#463c66' }, red:{ lit:'#ff5b4c', dim:'#a53a31' }, blue:{ lit:'#5b9cff', dim:'#345c89' } };
+const LOOK = Object.fromEntries(RUN.objects.map(o => [o.id, SHADE[o.colour]]));
+const mix = (hex, a, base = PANEL) => '#' + [1, 3, 5].map(i => Math.round(parseInt(hex.substr(i, 2), 16) * a + parseInt(base.substr(i, 2), 16) * (1 - a)).toString(16).padStart(2, '0')).join('');
+
+// What is true once a beat has finished, worked out from the steps alone.
+// trip: the question on the line and how far it, and its answer, have come ('now' is live, 'was' is where it has been).
+// look: what the stand-in looked for. lit: the parts that are live. dark: the feed was never reached.
+const stand = { queue:null, kept:[], shown:null, asked:0, questions:0, trip:null, look:null, lit:[], dark:false, said:'' };
+function stateAfter(beat) {
+  let s = beat ? { ...stand } : { ...stand, queue:START.queue, asked:START.asked };
+  for (let b = 0; b <= beat; b++) PAGE.beats[b].steps.forEach(n => { s = after(s, RUN.steps[n]); });
+  return s;
+}
+function after(s, st) {
+  const { station, line, minutes, asked, out:said } = st, answer = { station, line, minutes }, clear = { ...s, trip:null, look:null, lit:[], dark:false, said, asked };
+  if (st.kind === 'ask') return { ...clear, trip:{ station, q1:'was', q2:'now' }, look:station, lit:['feed'] };
+  if (st.kind === 'answer') return { ...clear, trip:{ ...s.trip, ...answer, q1:'was', q2:'was', a2:'was', a1:'now' }, kept:[...s.kept, answer], shown:answer, lit:['cell', 'board'] };
+  if (st.kind === 'recall') return { ...clear, trip:{ ...answer, q1:'now', turn:'now', a1:'now' }, shown:answer, lit:['cell', 'board', 'standin'], dark:true };
+  return { ...clear, questions:st.questions, lit:['counts'] };
+}
+
+/* ================= 2. The picture: a pure function of that state ================= */
+const W = 390, H = 324, M = 14, T = 92, HALF = 36, UP = T - 13, DOWN = T + 13;   // one double line: questions run out along the top, answers come back below
+const BOX = { board:{ x:M, w:102 }, standin:{ x:140, w:84 }, feed:{ x:322, w:54 } };
+const right = id => BOX[id].x + BOX[id].w, mid = id => BOX[id].x + BOX[id].w / 2;
+const LEG = { q1:{ from:right('board'), to:BOX.standin.x, y:UP, who:'board' }, q2:{ from:right('standin'), to:BOX.feed.x, y:UP, who:'standin' },
+  a2:{ from:BOX.feed.x, to:right('standin'), y:DOWN, who:'feed' }, a1:{ from:BOX.standin.x, to:right('board'), y:DOWN, who:'standin' } };
+const UNDER = T + HALF, CELL = { x:BOX.standin.x, y:UNDER + 27, w:136, h:30, gap:8 }, FOOT = 268;
+const text = (x, y, s, fill = TEXT, more = '', size = 13) => `<text x="${x}" y="${y}" font-size="${size}" fill="${fill}" ${more}>${esc(s)}</text>`;
+const label = (x, y, s, fill = QUIET, more = '') => text(x, y, String(s).toUpperCase(), fill, `letter-spacing="1.1" ${more}`, 12);
+const line = (d, colour, w = 1, more = '') => `<path d="${d}" fill="none" stroke="${colour}" stroke-width="${w}" ${more}/>`;
+const CENTRE = 'text-anchor="middle"', END = 'text-anchor="end"', BOLD = 'font-weight="600"';
+// System fonts differ in width. Where a wide one would spill out of its box, close the letters up a little.
+const fit = root => root.querySelectorAll('[data-fit]').forEach(t => { if (t.getComputedTextLength() > +t.dataset.fit) { t.setAttribute('textLength', t.dataset.fit); t.setAttribute('lengthAdjust', 'spacingAndGlyphs'); } });
+
+/* A lit length of line, in short segments with a hot leading edge, as a train is. It is shown up to a distance h. */
+const GAPS = 1.6, TIP = 3.5, long = key => Math.abs(LEG[key].to - LEG[key].from);
+function dashes(L, h) {
+  const n = Math.round(L / 19), car = (L - (n - 1) * GAPS) / n, whole = Math.floor(h / (car + GAPS));
+  return Array(whole).fill(`${car} ${GAPS} `).join('') + `${Math.min(car, h - whole * (car + GAPS))} 9999`;
+}
+// Inside the stand-in: a question goes straight through to the feed, or turns round and goes back. So does an answer from the feed.
+const INNER = { over:`M${BOX.standin.x} ${UP}H${right('standin')}`, turn:`M${BOX.standin.x} ${UP}H${right('standin') - 9}l5 5V${DOWN - 5}l-5 5H${BOX.standin.x}`, under:`M${right('standin')} ${DOWN}H${BOX.standin.x}` };
+const inner = key => s => s.trip && s.trip[{ over:'q2', turn:'turn', under:'a2' }[key]] ? line(INNER[key], key === 'turn' ? LOOK.standin.lit : mix(LOOK.standin.lit, .6), 2) : '';
+const legD = key => `M${LEG[key].from} ${LEG[key].y}H${LEG[key].to}`;
+const train = (d, L, h, c) => line(d, c, 8, `class="glow" opacity=".5" filter="url(#soft)" stroke-dasharray="${h} 9999"`) + line(d, c, 4.5, `class="cars" stroke-dasharray="${dashes(L, h)}"`) + line(d, mix(c, .14, WHITE), 4.5, `class="tip" stroke-dasharray="${TIP} 9999" stroke-dashoffset="${TIP - h}"`);
+function runTo(g, L, h) { // the same length, further along
+  g.querySelector('.glow').setAttribute('stroke-dasharray', h + ' 9999');
+  g.querySelector('.cars').setAttribute('stroke-dasharray', dashes(L, h));
+  g.querySelector('.tip').setAttribute('stroke-dashoffset', TIP - h);
+}
+const leg = key => s => { const on = s.trip && s.trip[key], c = LOOK[LEG[key].who].lit; return !on ? '' : on === 'now' ? train(legD(key), long(key), long(key), c) : line(legD(key), mix(c, .6), 2); };
+
+/* The panels. Each has a thin edge in its own colour, bright when it is live. */
+function box(id, on, dark) {
+  const b = BOX[id], c = LOOK[id].lit;
+  return `<rect x="${b.x}" y="${T - HALF}" width="${b.w}" height="${2 * HALF}" fill="${on ? mix(c, .11) : PANEL}" stroke="${on ? c : dark ? RULE : IDLE}"/>` + line(`M${b.x - .5} ${T - HALF}h${b.w + 1}`, on ? c : mix(c, dark ? .25 : .6), 2);
+}
+const row = a => `${a.line} ${a.minutes}`;
+const slotY = i => CELL.y + i * (CELL.h + CELL.gap);
+// One answer the stand-in has kept, or the empty place where it looked and found none.
+const cell = i => s => {
+  const a = s.kept[i], want = !a && i === s.kept.length && s.look, c = LOOK.standin.lit, y = slotY(i);
+  if (!a && !want) return '';
+  const on = a && s.lit.includes('cell') && s.trip.station === a.station;
+  return `<rect x="${CELL.x}" y="${y}" width="${CELL.w}" height="${CELL.h}" fill="${on ? mix(c, .16) : 'none'}" stroke="${on ? c : a ? mix(c, .5) : IDLE}" ${want ? 'stroke-dasharray="3 3"' : ''}/>`
+    + label(CELL.x + 9, y + 19.4, a ? a.station : want, on || want ? TEXT : QUIET) + text(CELL.x + CELL.w - 9, y + 19.8, a ? row(a).toUpperCase() : 'NONE', on ? WHITE : a ? mix(c, .75) : TEXT, `${END} ${on ? BOLD : ''}`);
+};
+const count = (id, name, n, c) => label(mid(id) + .5, UNDER + 17, name, mix(c, .8), CENTRE) + text(mid(id), UNDER + 46, n, c, `${CENTRE} ${BOLD}`, 26);
+
+/* Every part of the picture, each a pure function of the state. Later ones lie on top. */
+const PART = {
+  track: s => { const x = s.queue ? right('board') : LEG.q2.from, c = s.dark ? mix(IDLE, .5) : IDLE;
+    return [UP, DOWN].map(y => line(`M${x} ${y}H${BOX.feed.x}`, c, 1.75, s.dark ? 'stroke-dasharray="2 5"' : '') + (s.queue ? '' : line(`M${LEG.q1.from} ${y}H${LEG.q1.to}`, IDLE, 1.75))).join('') + label((x + BOX.feed.x) / 2, T + 4.4, 'slow', s.dark ? mix(QUIET, .6) : QUIET, CENTRE); },
+  queue: s => !s.queue ? '' : s.queue.map((station, i) => { const x = right('board') + 14 + i * 66, d = `M${x} ${UP}h50`; return train(d, 50, 50, LOOK.board.lit) + label(x + 25, UP - 10, station + '?', WHITE, CENTRE); }).join(''),
+  q1: leg('q1'), q2: leg('q2'), a2: leg('a2'), a1: leg('a1'),
+  asks: s => s.trip && s.trip.q1 ? label((LEG.q1.from + LEG.q1.to) / 2, T - HALF - 9, s.trip.station + '?', s.trip.q1 === 'now' ? WHITE : s.trip.a1 ? QUIET : TEXT, CENTRE) : '',
+  passes: s => s.trip && s.trip.q2 ? label(LEG.q2.to - 3, UP - 10, s.trip.station + '?', s.trip.q2 === 'now' ? WHITE : QUIET, END) : '',
+  gives: s => s.trip && s.trip.a2 ? label(LEG.a2.to + 4, DOWN + 19, row(s.trip), mix(LOOK.feed.lit, s.trip.a2 === 'now' ? 1 : .8), BOLD) : '',
+  board: s => { const on = s.lit.includes('board'), a = s.shown, x = M + 8, r = M + 5;
+    return box('board', on) + label(x, T - 18, OBJ.board.says, TEXT) + `<rect x="${r}" y="${T - 9}" width="${BOX.board.w - 10}" height="39" fill="${BG}" stroke="${RULE}"/>`
+      + (a ? label(r + 5, T + 6, a.station, on ? TEXT : QUIET) + text(r + 5, T + 23, `${row(a)} min`, on ? WHITE : QUIET, `${BOLD} data-fit="82"`, 14) : ''); },
+  standin: s => s.queue ? '' : box('standin', s.lit.includes('standin')) + label(mid('standin') - 1.5, T + 4.4, OBJ.standin.says, TEXT, CENTRE),
+  over: inner('over'), turn: inner('turn'), under: inner('under'),
+  feed: s => box('feed', s.lit.includes('feed'), s.dark) + OBJ.feed.says.split(' ').map((w, i) => label(mid('feed') + .5, T - 3.6 + 16 * i, w, s.dark ? IDLE : TEXT, CENTRE)).join(''),
+  memory: s => s.queue ? '' : label(CELL.x, UNDER + 17, 'Memory', QUIET),
+  cell0: cell(0), cell1: cell(1),
+  asked: s => count('feed', 'asked', s.asked, s.queue ? SHADE.red.lit : s.dark ? FAINT : s.lit.includes('feed') || s.lit.includes('counts') ? LOOK.feed.lit : mix(LOOK.feed.lit, s.trip && s.trip.q2 ? .8 : .6)),
+  questions: s => s.questions ? count('board', 'questions', s.questions, WHITE) : '',
+  said: s => s.said ? text(M, FOOT + 22, s.said, QUIET, 'data-fit="362"') : '',
+};
+const wrap = (key, s) => { const html = PART[key](s); return html && `<g data-k="${key}">${html}</g>`; };
+const DEFS = `<defs><filter id="soft" filterUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}"><feGaussianBlur stdDeviation="4"/></filter></defs>`;
+const picture = s => DEFS + line(`M0 ${FOOT}H${W}`, RULE, 1.5) + Object.keys(PART).map(key => `<g id="p-${key}">${wrap(key, s)}</g>`).join('');
+const say = s => s.queue ? `The board is joined straight to the live feed by a slow line. ${s.queue.length} questions wait on it: ${s.queue.join(', ')}. The feed has been asked ${s.asked} times.`
+  : `The board, the stand-in and the live feed, in a line. ${s.dark ? 'The feed was not reached. ' : ''}The stand-in has kept: ${s.kept.map(a => `${a.station}, ${row(a)} min`).join('; ') || 'nothing yet'}. The feed has been asked ${s.asked} ${s.asked === 1 ? 'time' : 'times'}. ${s.said}`;
+
+/* ================= 3. The code panel ================= */
+let lang = 'java', whole = false, open = false;
+function codeLines(beat) {
+  const mine = new Set(PAGE.beats[beat].lines[lang]);
+  const show = whole ? SRC[lang].map((_, i) => i + 1) : [...mine].sort((a, b) => a - b);
+  $('lines').innerHTML = show.map((n, i) => {
+    const raw = SRC[lang][n - 1], lead = raw.match(/^ */)[0], o = PAGE.owner[lang][n - 1], c = o ? LOOK[o].lit : IDLE;
+    return `<div class="ln${i && show[i - 1] !== n - 1 ? ' gap' : ''}" data-n="${n}" style="--c:${c};--d:${mix(c, .45)};--t:${mix(c, .14)};--in:${lead.length}"><span>${n}</span><code><s>${lead}</s>${esc(raw.slice(lead.length)) || ' '}</code></div>`;
+  }).join('');
+  const note = (PAGE.builtIn[lang] || {})[PAGE.beats[beat].id] || (mine.size ? '' : 'No code runs yet.');
+  $('note').textContent = note; $('note').hidden = !note;
+}
+// Strong lines: one step's while it plays, the whole beat's when it is done.
+function strong(beat, step) {
+  const on = step ? PAGE.lines[lang][step] : PAGE.beats[beat].lines[lang], rows = [...$('lines').children].filter(r => {
+    const yes = on.includes(+r.dataset.n); r.classList.toggle('on', yes); return yes; });
+  const box = $('lines');
+  if (!open) return;
+  if (!rows.length) { box.scrollTop = 0; return; }
+  // Scroll to wherever the most of them can be seen; the earliest such place wins.
+  let best = 0, count = -1;
+  [rows[0].offsetTop - 54, ...rows.map(r => r.offsetTop - 6)].forEach(top => { const seen = rows.filter(q => q.offsetTop >= top && q.offsetTop + q.offsetHeight <= top + box.clientHeight).length;
+    if (seen > count) { count = seen; best = top; } });
+  box.scrollTop = best;
+}
+
+/* ================= 4. Draw one finished beat ================= */
+let cur = 0, still = false, tl = null, segs = [];
+function draw(beat) {
+  const b = PAGE.beats[beat], s = stateAfter(beat);
+  frame(beat); codeLines(beat); strong(beat);
+  $('scene').innerHTML = picture(s); fit($('scene')); $('scene').setAttribute('aria-label', say(s));
+}
+function frame(beat) {
+  $('heading').textContent = PAGE.beats[beat].heading; $('text').textContent = PAGE.beats[beat].text;
+  $('dots').innerHTML = PAGE.beats.map((_, i) => `<i class="${i === beat ? 'on' : ''}"></i>`).join('');
+  $('dots').setAttribute('aria-label', `${beat + 1} of ${LAST + 1}`);
+  $('back').disabled = beat === 0; $('next').textContent = beat === LAST ? 'Start again' : 'Next';
+}
+
+/* ================= 5. The motion of one beat ================= */
+const k = key => { const all = $('scene').querySelectorAll(`[data-k="${key}"]`); return all[all.length - 1]; };
+function add(key, html) { const box = $('p-' + key); box.insertAdjacentHTML('beforeend', html); fit(box.lastElementChild); return box.lastElementChild; }
+
+function play(beat) {
+  let s = stateAfter(beat - 1); const steps = PAGE.beats[beat].steps, busy = steps.length > 1;
+  draw(beat - 1); cur = beat; frame(beat); codeLines(beat);
+  segs = []; tl = gsap.timeline({ paused:true, defaults:{ ease:'power1.inOut' }, onUpdate:light, onComplete:settle });
+  const show = (el, t, d) => tl.fromTo(el, { autoAlpha:0 }, { autoAlpha:1, duration:d, ease:'none', immediateRender:true }, t);
+  // Bring some parts, or all of them, to another state. Only a part that looks different is drawn again: the new drawing comes up over the old one, which then goes.
+  const drawn = Object.fromEntries(Object.keys(PART).map(key => [key, wrap(key, s)]));
+  const to = (v, t, d = .15, keys = Object.keys(PART)) => keys.forEach(key => {
+    const html = wrap(key, v), old = drawn[key] && k(key); if (html === drawn[key]) return;
+    if (html) show(add(key, html), t, d);
+    if (old) html ? tl.set(old, { autoAlpha:0 }, t + d) : tl.to(old, { autoAlpha:0, duration:d, ease:'none' }, t);
+    drawn[key] = html;
+  });
+  // A question or an answer runs along one stretch of the line. Its name, if it has one, goes with it.
+  const run = (key, v, t, D, name) => {
+    const p = { h:0 }, L = long(key), html = wrap(key, v), old = drawn[key] && k(key), g = add(key, html); runTo(g, L, 0); drawn[key] = html;
+    show(g, t, .01); if (old) tl.set(old, { autoAlpha:0 }, t);
+    tl.to(p, { h:L, duration:D, ease:D > .5 ? 'run' : 'none', onUpdate:() => runTo(g, L, p.h) }, t);
+    if (name) { to(v, t, .12, [name]); tl.fromTo(k(name).firstElementChild, { x:(LEG[key].from - LEG[key].to) * .4 }, { x:0, duration:D, ease:'run', immediateRender:true }, t); }
+  };
+  const trace = (key, v, t, D) => { to(v, t, .01, [key]); tl.fromTo(k(key).firstElementChild, { drawSVG:'0% 0%' }, { drawSVG:'0% 100%', duration:D, ease:'none', immediateRender:true }, t); };
+  const print = (v, t) => { // typed in place
+    to(v, t, .01, ['said']); const el = k('said').querySelector('text'), c = { n:0 };
+    tl.to(c, { n:v.said.length, duration:.34, ease:'none', onUpdate:() => { const n = Math.round(c.n); el.innerHTML = `${esc(v.said.slice(0, n))}<tspan fill="none">${esc(v.said.slice(n))}</tspan>`; } }, t);
+  };
+  let t = 0;
+  if (beat === 1) { s = { ...stand }; to(s, 0, .3); t = .4; } // the stand-in takes its place
+  steps.forEach(n => {
+    const st = RUN.steps[n], end = after(s, st); segs.push([t, n]);
+    t = MOVE[st.kind](s, end, t, { to, run, trace, print, busy });
+    to(end, t, .12); t += .12; s = end;
+  });
+  light(); tl.play();
+}
+const MOVE = {
+  // The question reaches the stand-in, which looks in its memory and finds nothing. So it goes on, along the slow stretch.
+  ask(s, end, t, { to, run, trace, print, busy }) {
+    const station = end.trip.station, v = { ...s, trip:{ station }, look:null, lit:[], dark:false }, slow = busy ? .68 : 1.25;
+    if (s.trip) { to(v, t, .18); t += .12; }
+    v.trip = { station, q1:'now' }; to(v, t, .1, ['asks']); run('q1', v, t, .2); t += .2;
+    v.lit = ['standin']; v.look = station; to(v, t, .12); t += busy ? .26 : .55;
+    v.lit = []; v.trip = { station, q1:'was', q2:'now' }; to(v, t, .15, ['asks', 'q1', 'standin']); trace('over', v, t, .14); t += .14; run('q2', v, t, slow, 'passes'); t += slow;
+    to({ ...v, lit:['feed'], asked:end.asked }, t - .1, .12, ['feed', 'asked']); print(end, t - .1);
+    return t + .24;
+  },
+  // The answer comes back along the slow stretch. The stand-in keeps it, and hands it on.
+  answer(s, end, t, { to, run, trace, print, busy }) {
+    const slow = busy ? .68 : 1.25, v = { ...s, trip:{ ...end.trip, q2:'was', a2:'now', a1:null }, lit:[] };
+    to(v, t, .15, ['q2', 'passes', 'feed', 'asked']); run('a2', v, t, slow, 'gives'); t += slow; trace('under', v, t, .14);
+    const kept = { ...v, kept:end.kept, look:null, lit:['cell'] }; to(kept, t, .15, ['cell0', 'cell1']); t += busy ? .14 : .4;
+    kept.trip = end.trip; to(kept, t, .15, ['a2', 'gives']); run('a1', kept, t, .2); t += .2;
+    to(end, t, .12, ['board']); print(end, t);
+    return t + .24;
+  },
+  // The answer is already in memory. The question turns round at the stand-in, and the feed goes dark.
+  recall(s, end, t, { to, run, trace, print }) {
+    const v = { ...s, trip:{ station:end.trip.station }, lit:[], dark:true };
+    to(v, t, .25); t += .3;
+    v.trip = { ...v.trip, q1:'now' }; to(v, t, .1, ['asks']); run('q1', v, t, .22); t += .22;
+    v.lit = ['cell', 'standin']; to(v, t, .12, ['cell0', 'cell1', 'standin']); v.trip = { ...v.trip, turn:'now' }; trace('turn', v, t, .4); t += .4;
+    v.trip = end.trip; run('a1', v, t, .22); t += .22;
+    to(end, t, .12, ['board']); print(end, t);
+    return t + .24;
+  },
+  count(s, end, t, { to, print }) { to(end, t, .4, Object.keys(PART).filter(key => key !== 'said')); print(end, t + .3); return t + .7; },
+};
+// The lit lines follow the clock, so a paused or skipped timeline always shows the right ones.
+let lit = null;
+function light() {
+  const now = tl ? tl.time() : 0, seg = segs.filter(x => x[0] <= now + 1e-6).pop() || segs[0];
+  if (seg && lit !== cur + ':' + seg[1]) { lit = cur + ':' + seg[1]; strong(cur, seg[1]); }
+}
+function stop() { if (tl) { tl.kill(); tl = null; } segs = []; lit = null; }
+// A finished beat is always drawn afresh, so nothing a tween left behind can survive.
+function settle() { stop(); draw(cur); }
+function goTo(b) { stop(); cur = b; draw(b); }
+
+function next() {
+  if (tl) return settle();
+  if (cur === LAST) return goTo(0);
+  still ? goTo(cur + 1) : play(cur + 1);
+}
+function back() { if (tl) return settle(); if (cur) goTo(cur - 1); }
+
+/* ================= 6. Controls and layout ================= */
+function setCode(on) {
+  open = on; $('code').hidden = !on; $('wrap').classList.toggle('open', on);
+  $('show').textContent = on ? 'Hide the code' : 'Show the code'; $('show').setAttribute('aria-expanded', on);
+  measure(); settle();
+}
+function setLang(l) {
+  lang = l;
+  $('tabs').innerHTML = Object.entries(RUN.langs).map(([key, v]) => `<button data-lang="${key}" aria-pressed="${key === l}">${esc(v.label)}</button>`).join('');
+  settle();
+}
+function setWhole(on) { whole = on; $('file').checked = on; settle(); }
+// Keep room for the longest text, so the picture and the buttons never move between beats.
+function measure() {
+  $('words').style.minHeight = '';
+  const phone = open && innerWidth < 900; // here the first beat, which has no code, may borrow room from the panel
+  if (phone && innerHeight < 760) return;
+  let tall = 0;
+  PAGE.beats.forEach((b, i) => { if (phone && !b.steps.length) return; frame(i); tall = Math.max(tall, $('words').offsetHeight); });
+  $('words').style.minHeight = tall + 'px'; frame(cur);
+}
+$('next').onclick = next; $('back').onclick = back;
+$('show').onclick = () => setCode(!open);
+$('file').onchange = e => setWhole(e.target.checked);
+$('tabs').onclick = e => { const b = e.target.closest('button'); if (b) { setLang(b.dataset.lang); $('tabs').querySelector(`[data-lang="${lang}"]`).focus(); } };
+addEventListener('keydown', e => {
+  if (e.altKey || e.ctrlKey || e.metaKey) return;
+  if (e.key === 'ArrowRight') { e.preventDefault(); next(); }
+  if (e.key === 'ArrowLeft') { e.preventDefault(); back(); }
+});
+let size = innerWidth + 'x' + innerHeight;
+addEventListener('resize', () => { if (size !== (size = innerWidth + 'x' + innerHeight)) { measure(); settle(); } });
+
+const list = items => `<ul>${items.map(t => `<li>${esc(t)}</li>`).join('')}</ul>`;
+$('title').textContent = document.title = PAGE.title; $('definition').textContent = PAGE.definition; $('recorded').textContent = PAGE.recorded;
+$('useBody').innerHTML = `<h3>Use it when</h3>${list(PAGE.useWhen)}<h3>Skip it when</h3>${list(PAGE.skipWhen)}<p>${esc(PAGE.proof)}</p>`;
+$('langsBody').innerHTML = `<p>${esc(PAGE.languages.lead)}</p>` + PAGE.languages.items.map(i => `<p><b>${esc(RUN.langs[i.lang].label)}.</b> ${esc(i.text)}</p>`).join('');
+
+/* ================= 7. Start from the link ================= */
+const hash = new URLSearchParams(location.hash.slice(1)), flag = f => hash.get(f) === '1';
+gsap.matchMedia().add({ reduce:'(prefers-reduced-motion: reduce)', full:'(prefers-reduced-motion: no-preference)' }, c => { still = flag('still') || c.conditions.reduce; if (still && tl) settle(); });
+const wide = innerWidth >= 900;
+cur = Math.max(0, Math.min(LAST, +hash.get('beat') || 0));
+whole = flag('file'); $('file').checked = whole;
+setLang(RUN.langs[hash.get('lang')] ? hash.get('lang') : 'java');
+setCode(hash.has('code') ? flag('code') : wide);
+if (flag('mid') && cur > 0) { play(cur); tl.pause().eventCallback('onComplete', null).progress(hash.has('at') ? +hash.get('at') : .5); }
+if (['use', 'langs'].includes(hash.get('open'))) $(hash.get('open')).open = true;
+if (flag('selftest')) selftest();
+addEventListener('hashchange', () => location.reload());
+
+/* Forward and back through every beat, each language, panel open and shut, compared with a clean drawing. */
+function selftest() {
+  const bad = [], errors = []; addEventListener('error', e => errors.push(e.message));
+  const was = still; still = false; let longest = 0;
+  const shot = () => ['scene', 'words', 'code', 'dots', 'back', 'next'].map(i => $(i).outerHTML).join('') + $('lines').scrollTop;
+  // Where every visible part of the picture is, to catch a jump between the last frame and the drawing that replaces it.
+  const places = () => { const m = {}; $('scene').querySelectorAll('[data-k]').forEach(e => { if (+getComputedStyle(e).opacity < .5 || getComputedStyle(e).visibility === 'hidden') return; const r = e.getBoundingClientRect(); if (r.width) m[e.dataset.k] = [r.x, r.y, r.width, r.height]; }); return m; };
+  const jump = (a, b) => [...new Set([...Object.keys(a), ...Object.keys(b)])].filter(q => !a[q] || !b[q] || a[q].some((v, i) => Math.abs(v - b[q][i]) > .6));
+  for (const panel of [false, true]) for (const l of Object.keys(RUN.langs)) {
+    setCode(panel); setLang(l);
+    const name = `${l}/${panel ? 'open' : 'shut'}`, clean = PAGE.beats.map((_, i) => { goTo(i);
+      if ($('show').getBoundingClientRect().bottom > innerHeight + .5) bad.push(`${name} beat ${i}: buttons below the fold`);
+      if (panel && !whole && innerHeight >= 840 && $('lines').scrollHeight > $('lines').clientHeight + 1) bad.push(`${name} beat ${i}: code does not fit by ${$('lines').scrollHeight - $('lines').clientHeight}`);
+      return shot(); });
+    const same = (i, what) => { if (shot() !== clean[i]) bad.push(`${name} ${what} ${i}`); };
+    goTo(0);
+    for (let i = 1; i <= LAST; i++) { next(); longest = Math.max(longest, tl.duration()); tl.pause().eventCallback('onComplete', null).progress(1); const end = places(); settle(); const j = jump(end, places()); if (j.length) bad.push(`${name} jump ${i}: ${j}`); same(i, 'forward'); }
+    for (let i = LAST - 1; i >= 0; i--) { back(); same(i, 'back'); }
+    for (let i = 1; i <= LAST; i++) { next(); tl.progress(.4); tl.progress(1); same(i, 'played'); }
+    next(); same(0, 'start again');
+    for (let i = 1; i <= LAST; i++) { next(); tl.progress(.6); i % 2 ? next() : back(); same(i, 'interrupted'); }
+    goTo(0); same(0, 'reset');
+  }
+  still = was;
+  const p = document.createElement('pre'); p.id = 'selftest';
+  p.textContent = `SELFTEST ${bad.length || errors.length ? 'FAIL' : 'PASS'}\nproblems=${bad.length} ${bad.join('; ')}\nerrors=${errors.length} ${errors.join('; ')}\nliveTweens=${gsap.globalTimeline.getChildren().length}\nlongestBeat=${Math.round(longest * 1000)}ms\nsideways=${Math.max(0, document.documentElement.scrollWidth - innerWidth)}px`;
+  document.body.prepend(p);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+[
+  "Gate. The fare, from the middle out: single",
+  "Gate, fare 3.00. The fare, from the middle out: single; peak +1.00",
+  "Gate, fare 4.00. The fare, from the middle out: single, gives 3.00; peak +1.00, gives 4.00",
+  "Gate, fare 6.00. The fare, from the middle out: single, gives 3.00; peak +1.00, gives 4.00; airport +2.00, gives 6.00",
+  "Gate, fare 3.00. The fare, from the middle out: single, gives 3.00; peak +1.00, gives 4.00; airport +2.00, gives 6.00; railcard half, gives 3.00",
+  "Gate, fare 4.00. The fare, from the middle out: single, gives 3.00; peak +1.00, gives 4.00; railcard half, gives 2.00; airport +2.00, gives 4.00"
+]

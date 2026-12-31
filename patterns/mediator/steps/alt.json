@@ -1,0 +1,8 @@
+[
+  "R1, B1, R2: every train is joined to every other. 3 trains, 3 links. 4 trains, 6 links.",
+  "R1 is in the junction. B1 stands on its own line. The control room: junction R1, waiting nobody. R1 asks for the junction: go",
+  "R1 is in the junction. B1 stands on its own line. The control room: junction R1, waiting B1. B1 asks for the junction: wait",
+  "R1 is past the junction. B1 is in the junction. The control room: junction B1, waiting nobody. B1 is told: go",
+  "B1 is past the junction. The control room: junction free, waiting nobody. B1 is clear of the junction",
+  "B1 is past the junction. R2 is in the junction. The control room: junction R2, waiting nobody. R2 asks for the junction: go"
+]

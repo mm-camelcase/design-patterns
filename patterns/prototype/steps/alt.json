@@ -1,0 +1,8 @@
+[
+  "Weekday: 06:00 Red, 06:10 Blue, 06:20 Red. Saturday is wanted the same, with its first train at 07:30.",
+  "Weekday: its own rows, 06:00 Red, 06:10 Blue, 06:20 Red. First train 06:00. Saturday: the same rows, 06:00 Red, 06:10 Blue, 06:20 Red.",
+  "Weekday: its own rows, 07:30 Red, 06:10 Blue, 06:20 Red. First train 06:00. Saturday: the same rows, 07:30 Red, 06:10 Blue, 06:20 Red. First train 07:30.",
+  "Weekday: its own rows, 07:30 Red, 06:10 Blue, 06:20 Red. First train 07:30, was 06:00. Saturday: the same rows, 07:30 Red, 06:10 Blue, 06:20 Red. First train 07:30.",
+  "Weekday: its own rows, 06:00 Red, 06:10 Blue, 06:20 Red. First train 06:00. Saturday: its own rows, 06:00 Red, 06:10 Blue, 06:20 Red.",
+  "Weekday: its own rows, 06:00 Red, 06:10 Blue, 06:20 Red. First train 06:00. Saturday: its own rows, 07:30 Red, 06:10 Blue, 06:20 Red. First train 07:30."
+]

@@ -1,0 +1,6 @@
+tap: the gate opens
+tap: already open
+pass: the gate closes
+fault: out of order
+tap: use another gate
+repair: the gate is closed

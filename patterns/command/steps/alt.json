@@ -1,0 +1,8 @@
+[
+  "Red line: Park, Central, Mill, Harbour. R1 at Park is held. Stops are Park, Central, Harbour. The control room kept no note of what was done, or in what order.",
+  "Red line: Park, Central, Mill, Harbour. R1 at Park is running. Stops are Park, Central, Mill, Harbour. The control room has the order hold R1 at Park, not yet run. The log is empty. ",
+  "Red line: Park, Central, Mill, Harbour. R1 at Park is held. Stops are Park, Central, Mill, Harbour. On the log, newest first: hold R1 at Park. hold R1 at Park: R1 is held",
+  "Red line: Park, Central, Mill, Harbour. R1 at Park is held. Stops are Park, Central, Harbour. On the log, newest first: skip Mill, hold R1 at Park. skip Mill: stops are Park, Central, Harbour",
+  "Red line: Park, Central, Mill, Harbour. R1 at Park is held. Stops are Park, Central, Mill, Harbour. On the log, newest first: hold R1 at Park. undo: stops are Park, Central, Mill, Harbour",
+  "Red line: Park, Central, Mill, Harbour. R1 at Park is running. Stops are Park, Central, Mill, Harbour. The log is empty. undo: R1 is running"
+]

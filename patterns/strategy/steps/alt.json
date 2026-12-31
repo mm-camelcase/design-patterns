@@ -1,0 +1,8 @@
+[
+  "Park to Harbour. via Central: 14 min, 1 change. direct: 19 min, 0 changes. via Mill: 24 min, 1 change, step-free. The planner holds no rule. ",
+  "Park to Harbour. via Central: 14 min, 1 change. direct: 19 min, 0 changes. via Mill: 24 min, 1 change, step-free. The planner holds the rule fastest. ",
+  "Park to Harbour. via Central: 14 min, 1 change. direct: 19 min, 0 changes. via Mill: 24 min, 1 change, step-free. The planner holds the rule fastest. fastest: via Central, 14 min",
+  "Park to Harbour. via Central: 14 min, 1 change. direct: 19 min, 0 changes. via Mill: 24 min, 1 change, step-free. The planner holds the rule fewest changes. fewest changes: direct, 19 min",
+  "Park to Harbour. via Central: 14 min, 1 change. direct: 19 min, 0 changes. via Mill: 24 min, 1 change, step-free. The planner holds the rule step-free. step-free: via Mill, 24 min",
+  "Park to Harbour. via Central: 14 min, 1 change. direct: 19 min, 0 changes. via Mill: 24 min, 1 change, step-free. The planner holds the rule not via Central. not via Central: direct, 19 min"
+]

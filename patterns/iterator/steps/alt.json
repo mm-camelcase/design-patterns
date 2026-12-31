@@ -1,0 +1,8 @@
+[
+  "Five stations in numbered boxes: 0 Park, 1 Grove, 2 Central, 3 Mill, 4 Harbour. Two callers each keep a counter and reach in by number: 1 and 3. Both break if the way the stations are kept changes.",
+  "The line: Park, express stop; Grove; Central, express stop; Mill; Harbour, express stop. The forwards walker has given Park. Printed: forwards: Park",
+  "The line: Park, express stop; Grove; Central, express stop; Mill; Harbour, express stop. The forwards walker has given Park, Grove, Central, Mill, Harbour and has finished. Printed: forwards: Harbour",
+  "The line: Park, express stop; Grove; Central, express stop; Mill; Harbour, express stop. The express walker has given Park, Central, Harbour and has finished. It passed Grove and Mill. Printed: express: Harbour",
+  "The line: Park, express stop; Grove; Central, express stop; Mill; Harbour, express stop. The forwards walker has given Park. The backwards walker has given Harbour. Printed: two walkers: Park and Harbour",
+  "The line: Park, express stop; Grove; Central, express stop; Mill; Harbour, express stop. The forwards walker has given Park, Grove. The backwards walker has given Harbour, Mill. Printed: two walkers: Grove and Mill"
+]
