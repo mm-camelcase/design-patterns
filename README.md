@@ -21,9 +21,7 @@
 </p>
 
 <p align="center">
-  <a href="https://camelcase.club/design-patterns/patterns/observer/page/#beat=3"><img src="patterns/observer/steps/4.png" width="32%" alt="Observer: a train arrives at Park, and the board, the control room and the timetable are each told."></a>
-  <a href="https://camelcase.club/design-patterns/patterns/mediator/page/#beat=3"><img src="patterns/mediator/steps/4.png" width="32%" alt="Mediator: one train clears the junction and the control room tells the waiting train to go."></a>
-  <a href="https://camelcase.club/design-patterns/patterns/composite/page/#beat=3"><img src="patterns/composite/steps/4.png" width="32%" alt="Composite: one question to a train runs down to its units and cars, and the seats add up."></a>
+  <a href="https://camelcase.club/design-patterns/"><img src="docs/readme/metro-map.png" width="880" alt="A metro map drawn as a control room screen, with six lines and the seventeen patterns named at the part of the metro each one uses. On the map: Observer at a train arriving at Park, Strategy where two ways to Harbour part, Iterator on the Red line, State at a gate, Composite at a train of two units, Mediator at the junction and Singleton at the network clock. A key names the rest under the departure board, the control room, the timetable, the fares and the trip planner."></a>
 </p>
 
 **Status:** reference build. Seventeen patterns, each written in three languages and run on OpenJDK 27, Python 3.15 and Node.js 26.
@@ -186,4 +184,4 @@ Seventeen of the twenty-three Gang of Four patterns, in three languages: Builder
 make check
 ```
 
-It runs the tools' own tests, runs every program in all three languages and compares the output, and checks that every README and the site's home page match the pages. It uses `java`, `python3` and `node` from the path. `make check DOCKER=1` runs Python and Node.js in their official images, and `JAVA`, `PYTHON` or `NODE` names another command for a language.
+It runs the tools' own tests, runs every program in all three languages and compares the output, and checks that every README and the site's home page match the pages and that the map names every pattern. It uses `java`, `python3` and `node` from the path. `make check DOCKER=1` runs Python and Node.js in their official images, and `JAVA`, `PYTHON` or `NODE` names another command for a language.

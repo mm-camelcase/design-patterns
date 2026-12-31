@@ -2,8 +2,10 @@
 
     python3 tools/stills.py strategy observer     # these patterns
     python3 tools/stills.py                       # every pattern in patterns.json
+    python3 tools/stills.py --map                 # the overview map at the top of the README
 
-Writes patterns/<name>/steps/1.png to 6.png and steps/alt.json.
+Writes patterns/<name>/steps/1.png to 6.png and steps/alt.json. With --map it writes
+docs/readme/metro-map.png from the drawing beside it, metro-map.svg.
 
 It needs a Chromium or Chrome that can run headless. Name it in CHROME if it is not on the path.
 The page loads GSAP from the address its script tags give, so this needs a network connection.
@@ -20,6 +22,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 WIDTH, HEIGHT = 390, 844  # the phone the pages are drawn for
 SCALE = 2
+MAP = ROOT / "docs" / "readme" / "metro-map.svg"
 MEASURE = """<script>addEventListener('load', () => setTimeout(() => {
   const r = document.getElementById('scene').getBoundingClientRect();
   document.title = 'RECT ' + [r.x, r.y, r.width, r.height].join(' ');
@@ -84,9 +87,24 @@ def take(name, binary):
     print(f"{name}: 6 stills, {sum((steps / f'{n}.png').stat().st_size for n in range(1, 7)) // 1024} KB")
 
 
+def take_map(binary):
+    """The README shows the map as a picture, so its letters look the same on every machine."""
+    size = re.search(r'viewBox="0 0 (\d+) (\d+)"', MAP.read_text())
+    if not size:
+        sys.exit(f"{MAP.name}: no viewBox to take the size from")
+    out = MAP.with_suffix(".png")
+    # A clear background, so the rounded corners show the page behind them and not a white square.
+    run(binary, *size.groups(), f"file://{MAP}", f"--screenshot={out}", "--default-background-color=00000000")
+    if not out.exists() or out.stat().st_size < 2000:
+        sys.exit(f"{out.name}: no picture was written")
+    print(f"{out.relative_to(ROOT)}: {out.stat().st_size // 1024} KB")
+
+
 def main():
-    names = sys.argv[1:] or [p["name"] for p in json.loads((ROOT / "patterns.json").read_text())["patterns"]]
     binary = chrome()
+    if sys.argv[1:] == ["--map"]:
+        return take_map(binary)
+    names = sys.argv[1:] or [p["name"] for p in json.loads((ROOT / "patterns.json").read_text())["patterns"]]
     for name in names:
         take(name, binary)
 

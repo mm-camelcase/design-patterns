@@ -10,6 +10,7 @@ import json
 import os
 import re
 import shlex
+import struct
 import subprocess
 import sys
 from pathlib import Path
@@ -25,6 +26,7 @@ MAX_PROGRAM_LINES = 80
 MAX_HEADING, MAX_TEXT = 34, 200
 
 
+MAP = "docs/readme/metro-map"
 HOME_LINK = re.compile(r'href="\.\./\.\./\.\./index\.html#(\w+)"')
 
 
@@ -120,6 +122,31 @@ def check_runs(root, entry, in_images):
     return problems
 
 
+def png_size(path):
+    head = path.read_bytes()[:24]
+    return struct.unpack(">II", head[16:24]) if head[:8] == b"\x89PNG\r\n\x1a\n" else None
+
+
+def check_map(root, patterns):
+    """The overview map at the top of the README: a plain picture, at twice its drawn size, naming every pattern once."""
+    drawn, picture = root / f"{MAP}.svg", root / f"{MAP}.png"
+    if not drawn.exists() or not picture.exists():
+        return [f"{MAP}.svg and {MAP}.png: the README's map needs both"]
+    problems = []
+    svg = drawn.read_text()
+    for entry in patterns:
+        if svg.count(f">{entry['title'].upper()}<") != 1:
+            problems.append(f"{entry['name']}: the map in {MAP}.svg must name it once")
+    if re.search(r"<script|<image|<a[\s>]|href=|<foreignObject|<animate", svg):
+        problems.append(f"{MAP}.svg: the map is a plain picture, with no script, link, motion or outside file")
+    box = re.search(r'viewBox="0 0 (\d+) (\d+)"', svg)
+    if not box or png_size(picture) != tuple(2 * int(n) for n in box.groups()):
+        problems.append(f"{MAP}.png: not the map at twice its drawn size. Run python3 tools/stills.py --map")
+    if f"{MAP}.png" not in (root / "README.md").read_text():
+        problems.append(f"README.md: does not show the map, {MAP}.png")
+    return problems
+
+
 def check(root=ROOT, run_programs=True, in_images=False):
     data = readme.index(root)
     problems = []
@@ -139,6 +166,7 @@ def check(root=ROOT, run_programs=True, in_images=False):
             problems += check_runs(root, entry, in_images)
     if not (root / ".nojekyll").exists():
         problems.append(".nojekyll is missing: the live site needs it to serve the files as they are")
+    problems += check_map(root, present)
     if not problems:
         problems += [f"{path.relative_to(root)}: out of date. Run python3 tools/readme.py" for path in readme.stale(root)]
         problems += [f"{path.relative_to(root)}: out of date. Run python3 tools/home.py" for path in home.stale(root)]
@@ -153,7 +181,7 @@ def main():
     if problems:
         sys.exit(1)
     ran = f"{count * 3} programs ran and printed what their pages say" if run_programs else "programs not run"
-    print(f"OK: {count} patterns, {ran}, every README and the home page match the pages")
+    print(f"OK: {count} patterns, {ran}, every README and the home page match the pages, the map names every pattern")
 
 
 if __name__ == "__main__":

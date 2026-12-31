@@ -26,7 +26,8 @@ class Copy(unittest.TestCase):
         (self.root / "patterns.json").write_text(json.dumps(data))
         for name in ("observer", "strategy"):
             shutil.copytree(ROOT / "patterns" / name, self.root / "patterns" / name)
-        (self.root / "README.md").write_text("<!-- patterns:start -->\n<!-- patterns:end -->\n<!-- compare:start -->\n<!-- compare:end -->\n")
+        shutil.copytree(ROOT / "docs", self.root / "docs")
+        (self.root / "README.md").write_text("![The metro map](docs/readme/metro-map.png)\n<!-- patterns:start -->\n<!-- patterns:end -->\n<!-- compare:start -->\n<!-- compare:end -->\n")
         for path, text in readme.wanted(self.root).items():
             path.write_text(text)
         (self.root / ".nojekyll").write_text("")
@@ -121,6 +122,32 @@ class LiveSite(Copy):
         site = readme.index(self.root)["site"]
         for step in range(1, 7):
             self.assertIn(f'<a href="{site}patterns/observer/page/#beat={step - 1}"><img src="steps/{step}.png"', text)
+
+
+class MapOnTheReadme(Copy):
+    def drawn(self):
+        return self.root / "docs/readme/metro-map.svg"
+
+    def test_a_pattern_the_map_does_not_name_is_reported(self):
+        self.drawn().write_text(self.drawn().read_text().replace(">STRATEGY<", ">STRATEGIES<"))
+        self.assertIn("strategy: the map in docs/readme/metro-map.svg must name it once", self.problems())
+
+    def test_a_map_with_a_link_in_it_is_reported(self):
+        self.drawn().write_text(self.drawn().read_text().replace("</svg>", '<a href="https://example.com">x</a></svg>'))
+        self.assertIn("the map is a plain picture", " ".join(self.problems()))
+
+    def test_a_picture_that_is_not_the_map_is_reported(self):
+        shutil.copy(self.root / "patterns/observer/steps/1.png", self.root / "docs/readme/metro-map.png")
+        self.assertIn("metro-map.png: not the map at twice its drawn size", " ".join(self.problems()))
+
+    def test_a_missing_picture_is_reported(self):
+        (self.root / "docs/readme/metro-map.png").unlink()
+        self.assertIn("the README's map needs both", " ".join(self.problems()))
+
+    def test_a_readme_without_the_map_is_reported(self):
+        page = self.root / "README.md"
+        page.write_text(page.read_text().replace("metro-map.png", "other.png"))
+        self.assertIn("README.md: does not show the map", " ".join(self.problems()))
 
 
 class ReadmeWords(Copy):
