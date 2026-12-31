@@ -1,0 +1,7 @@
+Park: Red train in at 09:14
+  board: Red train at Park, 09:14
+  control: Red at Park logged
+  timetable: 09:14 Red ticked
+Park: Blue train in at 09:20
+  control: Blue at Park logged
+  timetable: 09:20 Blue ticked

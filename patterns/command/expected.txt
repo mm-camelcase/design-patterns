@@ -1,0 +1,4 @@
+hold R1 at Park: R1 is held
+skip Mill: stops are Park, Central, Harbour
+undo: stops are Park, Central, Mill, Harbour
+undo: R1 is running

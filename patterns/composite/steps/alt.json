@@ -1,0 +1,8 @@
+[
+  "unit A: car A1, 40 seats; car A2, 56 seats; car A3, 40 seats. unit B: car B1, 40 seats; car B2, 56 seats. Which am I holding?",
+  "unit A: car A1, 40 seats; car A2, 56 seats; car A3, 40 seats. unit B: car B1, 40 seats; car B2, 56 seats. \"seats?\" goes to car A1.  It printed: car A1: 40 seats",
+  "unit A: car A1, 40 seats; car A2, 56 seats; car A3, 40 seats. unit B: car B1, 40 seats; car B2, 56 seats. \"seats?\" goes to unit A. unit A answers 136. It printed: unit A: 136 seats",
+  "unit A: car A1, 40 seats; car A2, 56 seats; car A3, 40 seats. unit B: car B1, 40 seats; car B2, 56 seats. \"seats?\" goes to train. train answers 232. unit A answers 136. unit B answers 96. It printed: train: 232 seats",
+  "unit A: car A1, 40 seats; car A2, 56 seats; car A3, 40 seats. unit B: car B1, 40 seats; car B2, 56 seats; car B3, 40 seats. \"add B3\" goes to unit B.",
+  "unit A: car A1, 40 seats; car A2, 56 seats; car A3, 40 seats. unit B: car B1, 40 seats; car B2, 56 seats; car B3, 40 seats. \"seats?\" goes to train. train answers 272. unit A answers 136. unit B answers 136. It printed: train: 272 seats"
+]

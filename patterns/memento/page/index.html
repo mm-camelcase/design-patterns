@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0a0f11">
+<title>Memento</title>
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#0a0f11; --panel:#0c1315; --rule:#26312f; --idle:#5d6866; --quiet:#84908d; --note:#a3aeab; --text:#c6d0cd; --white:#eff5f2;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --pad:16px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 var(--sans);overflow-x:hidden}
+[hidden]{display:none!important}
+h1,h2,h3,p,ul{margin:0;padding:0}
+h1,h2,h3,b{color:var(--white)}
+button,summary,label{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--white);outline-offset:3px}
+
+/* The first screen: a column that never grows past the window. Only the picture gives way. */
+.top{display:flex;flex-direction:column;max-height:100svh;min-height:600px}
+.top>*{flex:none}
+header{padding:10px var(--pad) 6px}
+h1{font-size:27px;line-height:32px;font-weight:650;letter-spacing:-.01em}
+header p{line-height:21px;text-wrap:balance}
+.scene{flex:0 1 calc(100vw * 324 / 390);min-height:0;overflow:hidden}
+.scene svg{display:block;width:100%;height:100%;overflow:visible}
+.scene text{font-family:var(--mono)}
+.words{padding:10px var(--pad) 2px}
+.words h2{font-size:19px;line-height:26px;font-weight:650;margin-bottom:2px}
+.words p{font-size:17px;line-height:25px}
+nav{padding:6px var(--pad) 2px;display:grid;grid-template-columns:auto 1fr auto;align-items:center}
+nav button{min-height:48px;border:1px solid var(--idle);border-radius:3px;background:none;font-weight:600;padding:0 22px}
+nav .next{background:#dfe7e4;border-color:#dfe7e4;color:#0a0f11;min-width:148px;padding:0 12px}
+nav button:disabled{border-color:var(--rule);color:#6f7b78;cursor:default}
+.dots{display:flex;justify-content:center;gap:9px}
+.dots i{width:6px;height:6px;border-radius:50%;background:#46514f}
+.dots i.on{background:var(--white)}
+nav .show{grid-column:1/-1;justify-self:center;border:0;font-weight:500;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px;text-decoration-color:var(--quiet)}
+
+/* The code, only when asked for */
+.code{background:var(--panel);border-block:1px solid var(--rule);display:flex;flex-direction:column;min-height:0}
+.bar{display:flex;align-items:center;justify-content:space-between;padding:0 var(--pad) 0 6px;border-bottom:1px solid var(--rule);font:12px/1 var(--mono);letter-spacing:.6px;text-transform:uppercase}
+.bar button{height:44px;padding:0 9px;border:0;background:none;font:inherit;letter-spacing:inherit;text-transform:inherit;color:var(--quiet)}
+.bar button[aria-pressed=true]{color:var(--white);box-shadow:inset 0 -2px 0 0 var(--white)}
+.bar button:focus-visible,.bar input:focus-visible,.lines:focus-visible{outline-offset:-3px}
+.bar label{display:flex;align-items:center;gap:8px;height:44px;cursor:pointer;color:var(--quiet)}
+.bar input{appearance:none;margin:0;width:26px;height:14px;border-radius:2px;border:1px solid var(--quiet);position:relative;cursor:pointer}
+.bar input::after{content:"";position:absolute;left:2px;top:2px;width:8px;height:8px;border-radius:1px;background:var(--quiet)}
+.bar input:checked{border-color:var(--white)}
+.bar input:checked::after{left:14px;background:var(--white)}
+.lines{flex:0 1 auto;min-height:0;overflow-y:auto;position:relative;font:12px/17px var(--mono);scrollbar-color:#3a4644 transparent}
+.lines:empty{display:none}
+.ln{display:grid;grid-template-columns:27px 1fr;border-left:4px solid var(--d);color:#76827f}
+.ln.gap{margin-top:6px}
+.ln.on{background:var(--t);border-color:var(--c);color:var(--white)}
+.ln span{text-align:right;padding-right:7px;user-select:none}
+.ln.on span{color:var(--note)}
+.ln code{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere;padding-right:3px;padding-left:calc(var(--in) * .5ch + 2ch);text-indent:calc(var(--in) * -.5ch - 2ch)}
+.ln code s{font-size:50%;line-height:0;text-decoration:none}
+.note{padding:7px var(--pad) 8px;font-size:16px;line-height:21px}
+
+/* Below the first screen */
+.more{padding:6px var(--pad) 18px}
+.body{max-width:66ch}
+details{border-top:1px solid var(--rule)}
+details:last-of-type{border-bottom:1px solid var(--rule)}
+summary{display:flex;justify-content:space-between;align-items:center;min-height:48px;font-weight:600;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:400 18px var(--mono);color:var(--quiet)}
+details[open] summary::after{content:"\2212"}
+.body{padding:2px 0 18px}
+.body h3{font-size:16px;font-weight:650;margin:0 0 4px}
+.body ul{list-style:none;margin:0 0 16px}
+.body li{padding:0 0 6px 18px;position:relative}
+.body li::before{content:"";position:absolute;left:1px;top:12px;width:8px;height:1px;background:var(--quiet)}
+.body p+p{margin-top:10px}
+.small{font-size:16px;line-height:22px;color:var(--note);padding-top:12px}
+
+@media (max-width:375px){.dots{gap:6px} nav button{padding:0 14px} nav .next{min-width:134px}}
+
+/* Phone with the code open: the picture shrinks once, then stays that size */
+@media (max-width:899px){
+  .open .top{height:100svh;min-height:640px}
+  .open .scene{flex:none;height:max(clamp(220px,50svh - 82px,250px),min(31.5svh,324px))}
+  .open .code{flex:1 1 0}
+  .open nav{margin-top:auto}
+  .open header{padding:6px var(--pad) 0} .open header p{display:none}
+  .open .words{padding-top:6px}
+  .open .note{padding-block:5px 6px}
+}
+@media (min-width:900px){
+  :root{--pad:0px}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+  .top{height:min(100svh,880px);min-height:620px;padding:20px 0 12px}
+  .open .top{display:grid;grid-template:auto minmax(0,1fr) auto auto/minmax(0,1.08fr) minmax(0,1fr);column-gap:36px}
+  header{padding:0 0 12px} h1{font-size:34px;line-height:42px} header p{font-size:18px;line-height:26px}
+  .scene{flex:1 1 0}
+  .words{padding:16px 0 6px} .words h2{font-size:22px;line-height:30px} .words p{font-size:18px;line-height:27px}
+  nav{padding:10px 0 0;grid-template-columns:auto auto auto 1fr;column-gap:20px}
+  nav .show{grid-column:auto;justify-self:end;padding:0 4px}
+  .code{grid-area:1/2/5/3;border:1px solid var(--rule);border-radius:3px;overflow:hidden}
+  .open .scene{grid-area:2/1} .open .words{grid-area:3/1} .open nav{grid-area:4/1}
+  .bar{padding:0 16px 0 8px} .bar button{height:48px;padding:0 13px}
+  .lines{font-size:12.5px;line-height:17px;padding:6px 0}
+  .ln{grid-template-columns:36px 1fr}
+  .ln code{padding-left:calc(var(--in) * 1ch + 3ch);text-indent:calc(var(--in) * -1ch - 3ch)}
+  .ln code s{font-size:100%}
+  .note{padding:10px 16px 12px;border-top:1px solid var(--rule)}
+  .lines:empty+.note{border-top:0}
+  .more{padding:10px 0 30px;max-width:680px}
+}
+</style>
+</head>
+<body>
+<div class="wrap" id="wrap">
+  <main class="top">
+    <header><h1 id="title"></h1><p id="definition"></p></header>
+    <div class="scene"><svg id="scene" viewBox="0 0 390 324" role="img"></svg></div>
+    <div class="words" id="words" aria-live="polite"><h2 id="heading"></h2><p id="text"></p></div>
+    <section class="code" id="code" aria-label="Code" hidden>
+      <div class="bar"><div id="tabs"></div><label><input type="checkbox" role="switch" id="file">Whole file</label></div>
+      <div class="lines" id="lines" tabindex="0"></div>
+      <p class="note" id="note"></p>
+    </section>
+    <nav aria-label="Steps">
+      <button id="back">Back</button>
+      <div class="dots" id="dots" role="img"></div>
+      <button id="next" class="next">Next</button>
+      <button id="show" class="show" aria-controls="code"></button>
+    </nav>
+  </main>
+  <section class="more">
+    <details id="use"><summary>Use it when, skip it when</summary><div class="body" id="useBody"></div></details>
+    <details id="langs"><summary>How the languages differ</summary><div class="body" id="langsBody"></div></details>
+    <p class="small" id="recorded"></p>
+  </section>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js" integrity="sha384-3vCAhD+a3BOliP3QqjQINn6ZWiZxoqu0WFxX5ZQZgqekDZuSb1mJBrrLMmu94H8f" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/DrawSVGPlugin.min.js" integrity="sha384-fynVx3iMchteqKcx/rkUAX8fWugxllTPhisYGTDw03tf1trspBGOvlurai60MD4A" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/CustomEase.min.js" integrity="sha384-++5sT9DVSABtc1XZtcb93Mq1PG0sp9qyiFZKq393rPM85QHjGHCtFM3Yr2f1QOk0" crossorigin="anonymous"></script>
+<script src="data.js"></script>
+<script>
+gsap.registerPlugin(DrawSVGPlugin, CustomEase);
+// Pulls away, runs at an even speed, then eases to rest. No overshoot.
+CustomEase.create('run', 'M0,0 C0.05,0 0.08,0.034 0.12,0.09 L0.62,0.79 C0.74,0.958 0.85,1 1,1');
+
+/* ================= 1. The data, and a few lookups ================= */
+const RUN = window.RUN, PAGE = window.PAGE;
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const LAST = PAGE.beats.length - 1;
+const START = RUN.steps[0].plan;                                        // the plan as it began, and every stop on the line
+const OBJ = Object.fromEntries(RUN.objects.map(o => [o.id, o]));
+const SRC = Object.fromEntries(Object.entries(RUN.langs).map(([k, l]) => [k, l.code.replace(/\n$/, '').split('\n')]));
+// How the screen shows each object: its colour when live, and when dim. The control room is the plain white of the screen.
+const WHITE = '#eff5f2', TEXT = '#bcc7c4', QUIET = '#84908d', IDLE = '#5d6866', FAINT = '#6b7674', RULE = '#26312f', BG = '#0a0f11', PANEL = '#0c1315', ALERT = '#ff5b4c';
+const SHADE = { white:{ lit:TEXT, dim:FAINT }, amber:{ lit:'#f0b456', dim:'#5f4b2a' }, teal:{ lit:'#45bfb2', dim:'#1f4f4b' }, purple:{ lit:'#ac90ea', dim:'#463c66' }, red:{ lit:'#ff5b4c', dim:'#a53a31' }, blue:{ lit:'#5b9cff', dim:'#345c89' } };
+const LOOK = Object.fromEntries(RUN.objects.map(o => [o.id, SHADE[o.colour]]));
+const mix = (hex, a, base = PANEL) => '#' + [1, 3, 5].map(i => Math.round(parseInt(hex.substr(i, 2), 16) * a + parseInt(base.substr(i, 2), 16) * (1 - a)).toString(16).padStart(2, '0')).join('');
+
+// What is true once a beat has finished, worked out from the steps alone.
+function stateAfter(beat) {
+  const s = { beat:0, plan:START, live:[], was:null, snap:null, since:0, orders:[], moved:null, said:'', fresh:false };
+  for (let b = 1; b <= beat; b++) { begin(s, b); PAGE.beats[b].steps.forEach(n => apply(s, RUN.steps[n])); }
+  return s;
+}
+// A new beat: what the last one lit goes quiet, and a snapshot that has been opened is done with.
+function begin(s, b) {
+  Object.assign(s, { beat:b, live:[], orders:[], moved:null, fresh:false });
+  if (s.snap && s.snap.open) { s.was = null; s.snap = { ...s.snap, done:true }; }
+}
+const ORDER = { show:() => 'show plan', save:() => 'save', change:st => st.skip ? `skip ${st.skip}` : `${st.trains} trains`, restore:() => 'restore' };
+function apply(s, st) {
+  const old = s.plan; s.plan = st.plan; s.orders = [...s.orders, ORDER[st.kind](st)];
+  if (st.kind === 'show') { s.live = ['trains', 'line']; s.said = st.out; s.fresh = true; }
+  if (st.kind === 'save') { s.live = []; s.fresh = false; s.snap = { open:false, holds:st.snapshot }; s.since = 0; s.moved = 'out'; }
+  if (st.kind === 'change') { s.live = [...s.live, st.skip || 'trains']; if (!st.skip) s.was = old.trains; s.since++; }
+  if (st.kind === 'restore') { s.live = ['trains', ...st.plan.stops.filter(x => !old.stops.includes(x))]; s.was = old.trains; s.snap = { open:true, holds:st.snapshot }; s.moved = 'in'; }
+}
+
+/* ================= 2. The picture: a pure function of that state ================= */
+const W = 390, M = 14;
+const TOP = 6, FOOT = 256, HOME = { x:M, w:234 }, ROOM = { x:260, w:116 };       // the plan's panel, and the control room's
+const COL = 146, SLOT = 271, WIDE = 94, MID = 143, SHUT = 58, TALL = 212;         // the snapshot: where it stands in each, how big shut and open
+const RAIL = 32, NAME = 45, FIRST = 136, ROW = 30, READ = 84, ARROW = 118;        // the plan's stops and readout, and where a trace meets them
+const rowY = i => FIRST + ROW * i;
+const text = (x, y, s, fill = TEXT, more = '', size = 13) => `<text x="${x}" y="${y}" font-size="${size}" fill="${fill}" ${more}>${esc(s)}</text>`;
+const label = (x, y, s, fill = QUIET, more = '') => text(x, y, String(s).toUpperCase(), fill, `letter-spacing="1.1" ${more}`, 12);
+const word = (x, y, s, fill = TEXT, more = '') => text(x, y, String(s).toUpperCase(), fill, `letter-spacing=".8" ${more}`);
+const line = (d, colour, w = 1, more = '') => `<path d="${d}" fill="none" stroke="${colour}" stroke-width="${w}" ${more}/>`;
+const arrow = (x0, x1, y, colour, w = 1.25) => { const s = Math.sign(x1 - x0); return line(`M${x0} ${y}H${x1}`, colour, w) + line(`M${x1 - 4.5 * s} ${y - 4}L${x1} ${y}L${x1 - 4.5 * s} ${y + 4}`, colour, w); };
+// System fonts differ in width. Where a wide one would spill out of its box, close the letters up a little.
+const fit = root => root.querySelectorAll('[data-fit]').forEach(t => { if (t.getComputedTextLength() > +t.dataset.fit) { t.setAttribute('textLength', t.dataset.fit); t.setAttribute('lengthAdjust', 'spacingAndGlyphs'); } });
+const PLAN = LOOK.plan.lit, SNAP = LOOK.snapshot.lit;
+
+/* The two panels. These never change. */
+const panel = (b, colour, id) => `<rect x="${b.x}" y="${TOP}" width="${b.w}" height="${FOOT - TOP}" fill="${PANEL}" stroke="${RULE}"/>${line(`M${b.x - .5} ${TOP}H${b.x + b.w + .5}`, mix(colour, .6), 2)}${text(b.x + 10, TOP + 21, OBJ[id].says.toUpperCase(), TEXT, `letter-spacing=".7" data-fit="${b.w - 20}"`, 12)}`;
+const still0 = () => panel(HOME, PLAN, 'plan') + panel(ROOM, TEXT, 'control') + label(HOME.x + 10, 51, 'Trains an hour') + label(HOME.x + 10, 116, 'Stops');
+
+/* The plan's own readouts. A stop that is skipped keeps its place: the line bends round it at 45 degrees. */
+function trainsArt(s) {
+  const on = s.live.includes('trains'), n = String(s.plan.trains);
+  return text(HOME.x + 10, READ, n, on ? PLAN : mix(PLAN, .66), 'font-weight="600"', 30) + (s.was === null ? '' : label(HOME.x + 20 + 18.1 * n.length, READ, `was ${s.was}`, FAINT));
+}
+function stopsArt(s) {
+  const all = START.stops, on = all.map(x => s.plan.stops.includes(x)), ends = [on.indexOf(true), on.lastIndexOf(true)], lit = s.live.includes('line');
+  let d = `M${RAIL} ${rowY(ends[0])}`, g = '';
+  for (let i = ends[0] + 1; i < ends[1]; i++) if (!on[i]) d += `V${rowY(i) - 16}l-9 9v14l9 9`;
+  all.forEach((x, i) => {
+    const y = rowY(i), hot = s.live.includes(x);
+    if (!on[i]) g += line(`M${RAIL} ${y - 13}v26`, IDLE, 1.5, 'stroke-dasharray="2 4"');
+    g += line(`M${RAIL} ${y}h9`, !on[i] ? IDLE : lit || hot ? PLAN : mix(PLAN, .6), 2);
+    g += word(NAME, y + 4.6, x, !on[i] ? FAINT : hot ? WHITE : mix(TEXT, .86), hot && on[i] ? 'font-weight="600"' : '');
+    if (!on[i]) g += `<g data-k="skipped">${text(NAME + 8.7 * x.length + 7, y + 4.4, 'SKIPPED', hot ? WHITE : QUIET, 'letter-spacing=".6"', 12)}</g>`;
+  });
+  return line(`${d}V${rowY(ends[1])}`, lit ? PLAN : mix(PLAN, .6), 3.5) + g;
+}
+
+/* The snapshot. Shut, it shows two words and nothing else. Open, the wall that faces the plan's readouts is gone. p.x: 0 in the plan, 1 in the control room. p.o: 0 shut, 1 open. */
+const cellAt = p => `translate(${COL + (SLOT - COL) * p.x} 0)`;
+function cellIn(p) {
+  const c = p.done ? mix(SNAP, .6) : SNAP, h = SHUT + (TALL - SHUT) * p.o, y = MID - h / 2, shut = Math.max(0, 1 - 2 * p.o), seen = Math.max(0, 2 * p.o - 1), mid = 'text-anchor="middle"';
+  let g = `<rect y="${y}" width="${WIDE}" height="${h}" fill="${mix(SNAP, p.done ? .04 : .12)}"/>${line(`M0 ${y}H${WIDE}V${y + h}H0`, c, 1.5)}${line(`M0 ${y - .75}V${y + h + .75}`, c, 1.5, `opacity="${1 - p.o}"`)}`;
+  g += text(WIDE / 2, (MID - 5) * (1 - p.o) + (y + 17) * p.o, OBJ.snapshot.says.toUpperCase(), c, `${mid} letter-spacing=".5" ${p.done ? '' : 'font-weight="600"'}`);
+  if (shut) g += `<g opacity="${shut}">${label(WIDE / 2, MID + 15, 'sealed', TEXT, mid)}</g>`;
+  if (p.holds && seen) g += `<g opacity="${seen}">${text(60, READ - 1, p.holds.trains, c, `${mid} ${p.done ? '' : 'font-weight="600"'}`, 22)}${line(`M66 ${rowY(0)}V${rowY(p.holds.stops.length - 1)}`, c, 2.5)}${p.holds.stops.map((_, i) => line(`M57 ${rowY(i)}h9`, c, 2)).join('')}</g>`;
+  return g;
+}
+
+/* What passes between the snapshot and the plan's readouts, and between the two panels. */
+const LEVELS = [READ - 10, ...START.stops.map((_, i) => rowY(i))];
+const isLive = (s, i) => s.live.includes(i ? START.stops[i - 1] : 'trains');
+const tracesArt = s => LEVELS.map((y, i) => arrow(COL + 40, ARROW, y, isLive(s, i) ? SNAP : mix(SNAP, .45), isLive(s, i) ? 1.5 : 1)).join('');
+const passArt = s => s.moved === 'out' ? `<rect x="${COL}" y="${MID - SHUT / 2}" width="${WIDE}" height="${SHUT}" fill="none" stroke="${mix(SNAP, .5)}" stroke-dasharray="3 4"/>${arrow(COL + WIDE + 1, SLOT - 2, MID, mix(SNAP, .8), 1.5)}` : arrow(SLOT - 1, COL + WIDE + 2, MID, mix(SNAP, .8), 1.5);
+const slotArt = () => `<rect x="${SLOT}" y="${MID - SHUT / 2}" width="${WIDE}" height="${SHUT}" fill="${BG}" stroke="${IDLE}" stroke-dasharray="3 4"/>`;
+const orderY = i => 71 + 18 * i;
+const ordersArt = s => label(SLOT, 51, 'Orders') + s.orders.map((o, i) => word(SLOT, orderY(i), o, i === s.orders.length - 1 ? TEXT : FAINT, 'data-fit="94"')).join('') + arrow(SLOT - 9, COL + WIDE + 3, orderY(s.orders.length - 1) - 4.5, TEXT);
+const sinceArt = s => label(SLOT, 192, `${s.since} change${s.since === 1 ? '' : 's'}`) + label(SLOT, 208, 'since save');
+
+/* The first beat: no snapshot yet. The control room has copied down what it knew to copy. */
+const noteArt = () => { const y = 58, h = 84;
+  return `${label(SLOT, 51, 'Note')}<rect x="${SLOT}" y="${y}" width="${WIDE}" height="${h}" fill="${BG}" stroke="${IDLE}" stroke-dasharray="3 4"/>
+    ${arrow(80, SLOT - 2, READ - 10, IDLE)}${label(SLOT + 8, READ - 5.6, 'Trains')}${text(SLOT + WIDE - 8, READ - 5, START.trains, TEXT, 'text-anchor="end" font-weight="600"', 15)}
+    ${line(`M88 ${FIRST}H${COL + 20}l14 -14H${SLOT - 2}`, IDLE, 1.25, 'stroke-dasharray="2 5"')}${label(SLOT + 8, 126, 'Stops')}${text(SLOT + WIDE - 8, 127, '?', ALERT, 'text-anchor="end" font-weight="600"', 17)}
+    ${['What else', 'is in', 'a plan?'].map((r, i) => word(SLOT, 170 + 18 * i, r, ALERT)).join('')}`; };
+
+/* What the program last printed, broken before its second half. */
+const rows = said => said.split(/(?<=,) (?=stops )/);
+const saidArt = (said, on) => rows(said).map((r, i) => text(M, 290 + 18 * i, r, on ? WHITE : IDLE, on ? 'font-weight="600"' : '')).join('');
+const answerArt = () => line(`M${RAIL} ${FOOT}V273`, PLAN, 1.5) + line(`M${RAIL - 4} 268.5L${RAIL} 273L${RAIL + 4} 268.5`, PLAN, 1.5);
+
+// Every part that can change, by name, back to front. An empty one is not there.
+function parts(s) {
+  const p = s.snap && { x:s.snap.open ? 0 : 1, o:s.snap.open ? 1 : 0, holds:s.snap.open && s.snap.holds, done:s.snap.done };
+  return { note:s.beat ? '' : noteArt(), trains:trainsArt(s), stops:stopsArt(s), slot:s.beat ? slotArt() : '', orders:s.orders.length ? ordersArt(s) : '',
+    since:s.snap && !s.snap.open && s.since ? sinceArt(s) : '', pass:s.moved ? passArt(s) : '', cell:p ? cellIn(p) : '', traces:s.moved === 'in' ? tracesArt(s) : '',
+    answer:s.fresh ? answerArt() : '', said:s.said ? saidArt(s.said, s.fresh) : '' };
+}
+const keyed = (key, html, s) => html && `<g data-k="${key}" ${key === 'cell' ? `transform="${cellAt({ x:s.snap.open ? 0 : 1 })}"` : ''}>${html}</g>`;
+const picture = s => still0() + Object.entries(parts(s)).map(([key, html]) => `<g id="${key}Box">${keyed(key, html, s)}</g>`).join('') + '<g id="pulseBox"></g>';
+const say = s => `Service plan: ${s.plan.trains} trains an hour, stops ${s.plan.stops.join(', ')}. ${!s.beat ? 'The control room has a note of its own: trains, and not all of the rest.' : !s.snap ? 'The control room holds nothing.' : s.snap.open ? 'The snapshot is open inside the plan. The control room holds nothing.' : 'The control room holds a sealed snapshot.'} ${s.said ? 'Last printed: ' + s.said : ''}`;
+
+/* ================= 3. The code panel ================= */
+let lang = 'java', whole = false, open = false;
+function codeLines(beat) {
+  const mine = new Set(PAGE.beats[beat].lines[lang]);
+  const show = whole ? SRC[lang].map((_, i) => i + 1) : [...mine].sort((a, b) => a - b);
+  $('lines').innerHTML = show.map((n, i) => {
+    const raw = SRC[lang][n - 1], lead = raw.match(/^ */)[0], o = PAGE.owner[lang][n - 1], c = o ? LOOK[o].lit : IDLE;
+    return `<div class="ln${i && show[i - 1] !== n - 1 ? ' gap' : ''}" data-n="${n}" style="--c:${c};--d:${mix(c, .45)};--t:${mix(c, .14)};--in:${lead.length}"><span>${n}</span><code><s>${lead}</s>${esc(raw.slice(lead.length)) || ' '}</code></div>`;
+  }).join('');
+  const note = (PAGE.builtIn[lang] || {})[PAGE.beats[beat].id] || (mine.size ? '' : 'No code runs yet.');
+  $('note').textContent = note; $('note').hidden = !note;
+}
+// Strong lines: one step's while it plays, the whole beat's when it is done.
+function strong(beat, step) {
+  const on = step ? PAGE.lines[lang][step] : PAGE.beats[beat].lines[lang], rows = [...$('lines').children].filter(r => {
+    const yes = on.includes(+r.dataset.n); r.classList.toggle('on', yes); return yes; });
+  const box = $('lines');
+  if (!open) return;
+  if (!rows.length) { box.scrollTop = 0; return; }
+  // Scroll to wherever the most of them can be seen; the earliest such place wins.
+  let best = 0, count = -1;
+  [rows[0].offsetTop - 54, ...rows.map(r => r.offsetTop - 6)].forEach(top => { const seen = rows.filter(q => q.offsetTop >= top && q.offsetTop + q.offsetHeight <= top + box.clientHeight).length;
+    if (seen > count) { count = seen; best = top; } });
+  box.scrollTop = best;
+}
+
+/* ================= 4. Draw one finished beat ================= */
+let cur = 0, still = false, tl = null, segs = [];
+function draw(beat) {
+  const b = PAGE.beats[beat], s = stateAfter(beat);
+  frame(beat); codeLines(beat); strong(beat);
+  $('scene').innerHTML = picture(s); fit($('scene')); $('scene').setAttribute('aria-label', say(s));
+}
+function frame(beat) {
+  $('heading').textContent = PAGE.beats[beat].heading; $('text').textContent = PAGE.beats[beat].text;
+  $('dots').innerHTML = PAGE.beats.map((_, i) => `<i class="${i === beat ? 'on' : ''}"></i>`).join('');
+  $('dots').setAttribute('aria-label', `${beat + 1} of ${LAST + 1}`);
+  $('back').disabled = beat === 0; $('next').textContent = beat === LAST ? 'Start again' : 'Next';
+}
+
+/* ================= 5. The motion of one beat ================= */
+const k = key => { const all = $('scene').querySelectorAll(`[data-k="${key}"]`); return all[all.length - 1]; };
+function add(box, html) { $(box).insertAdjacentHTML('beforeend', html); fit($(box).lastElementChild); return $(box).lastElementChild; }
+
+function play(beat) {
+  const s = stateAfter(beat - 1), steps = PAGE.beats[beat].steps;
+  draw(beat - 1); cur = beat; frame(beat); codeLines(beat);
+  segs = []; tl = gsap.timeline({ paused:true, defaults:{ ease:'power1.inOut' }, onUpdate:light, onComplete:settle });
+  const show = (el, t, d = .15) => tl.fromTo(el, { autoAlpha:0 }, { autoAlpha:1, duration:d, ease:'none', immediateRender:true }, t);
+  const hide = (el, t, d = .15) => tl.to(el, { autoAlpha:0, duration:d, ease:'none' }, t);
+  // Bring the named parts of the picture up to date. A new drawing of a part comes up over the old one, which then goes.
+  const drawn = parts(s), first = html => html.match(/>([^<]*)</)[1];
+  const update = (t, d, ...keys) => { const now = parts(s); keys.forEach(key => {
+    if (now[key] === drawn[key]) return;
+    const old = drawn[key] && k(key), el = now[key] && add(key + 'Box', keyed(key, now[key], s));
+    const turn = old && el && first(now[key]) !== first(drawn[key]);             // two figures never lie one over the other
+    if (el) show(el, turn ? t + .07 : t, d);
+    if (old) el && !turn ? tl.set(old, { autoAlpha:0 }, t + d) : hide(old, t, turn ? .07 : d);
+    drawn[key] = now[key];
+  }); };
+  // A short pulse along a level stretch.
+  const pulse = (x0, x1, y, colour, t, D) => { const d = `M${x0} ${y}H${x1}`, g = add('pulseBox', `<g>${line(d, colour, 7, 'opacity=".28"')}${line(d, WHITE, 3)}</g>`), L = Math.abs(x1 - x0);
+    g.childNodes.forEach(p => p.setAttribute('stroke-dasharray', `11 ${3 * L + 22}`));
+    tl.fromTo(g.childNodes, { attr:{ 'stroke-dashoffset':11 } }, { attr:{ 'stroke-dashoffset':-L }, duration:D, immediateRender:true }, t); };
+  // The control room gives an order, and it crosses to the plan.
+  const order = t => { update(t, .12, 'orders'); pulse(SLOT - 9, COL + WIDE + 3, orderY(s.orders.length - 1) - 4.5, TEXT, t + .1, .16); return t + .26; };
+  // The snapshot itself, moved or opened a little at a time.
+  const move = (el, p, to, t, D, ease) => tl.to(p, { ...to, duration:D, ease, onUpdate:() => { el.setAttribute('transform', cellAt(p)); el.innerHTML = cellIn(p); } }, t);
+  const kit = { show, hide, update, pulse, move, drawn };
+  begin(s, beat); update(0, .2, ...Object.keys(drawn));
+  let t = .2;
+  steps.forEach(n => { const st = RUN.steps[n]; segs.push([segs.length ? t : 0, n]); apply(s, st); t = MOVE[st.kind](st, s, order(t), kit); });
+  light(); tl.play();
+}
+const MOVE = {
+  // The plan's readouts light, and what it says about itself is printed.
+  show(st, s, t, { update, show, drawn }) {
+    update(t, .15, 'trains', 'stops'); t += .12;
+    const down = add('answerBox', keyed('answer', answerArt())); show(down, t, .01); drawn.answer = answerArt();
+    tl.fromTo(down.childNodes, { drawSVG:'0% 0%' }, { drawSVG:'0% 100%', duration:.16, immediateRender:true }, t); t += .14;
+    if (drawn.said) tl.set(k('said'), { autoAlpha:0 }, t);
+    const said = add('saidBox', keyed('said', saidArt(s.said, true))), c = { n:0 }, lines = rows(s.said); show(said, t, .01); drawn.said = saidArt(s.said, true);
+    tl.to(c, { n:s.said.length, duration:.42, ease:'none', onUpdate:() => { let n = Math.round(c.n); said.querySelectorAll('text').forEach((r, i) => { r.innerHTML = `${esc(lines[i].slice(0, Math.max(0, n)))}<tspan fill="none">${esc(lines[i].slice(Math.max(0, n)))}</tspan>`; n -= lines[i].length; }); } }, t); // typed in place
+    return t + .5;
+  },
+  // A cell forms beside the readouts, their values run into it, it shuts, and it crosses to the control room.
+  save(st, s, t, { update, show, pulse, move, drawn }) {
+    const p = { x:0, o:1, holds:null }, el = add('cellBox', `<g data-k="cell" transform="${cellAt(p)}">${cellIn(p)}</g>`);
+    show(el, t, .2); t += .2; drawn.cell = parts(s).cell;
+    LEVELS.forEach(y => pulse(ARROW - 6, COL + 50, y, PLAN, t, .36)); update(t + .26, .15, 'trains', 'stops', 'answer', 'said');
+    move(el, p, { o:0 }, t += .38, .34, 'power1.inOut'); update(t + .24, .2, 'pass');
+    move(el, p, { x:1 }, t += .38, .56, 'run');
+    return t + .56;
+  },
+  // Only the plan changes. The sealed snapshot does nothing at all.
+  change(st, s, t, { update }) { update(t, .18, 'trains', 'stops'); update(t + .18, .15, 'since'); return t + .55; },
+  // The snapshot crosses back and opens inside the plan, and the readouts take their old values from it.
+  restore(st, s, t, { update, hide, show, pulse, move, drawn }) {
+    const p = { x:1, o:0, holds:st.snapshot }, el = k('cell');
+    update(t, .15, 'since'); move(el, p, { x:0 }, t, .56, 'run'); update(t + .2, .2, 'pass'); t += .6;
+    move(el, p, { o:1 }, t, .36, 'power1.inOut'); drawn.cell = parts(s).cell; t += .5;
+    if (k('skipped')) hide(k('skipped'), t - .12, .1);
+    const g = add('tracesBox', keyed('traces', tracesArt(s))); drawn.traces = tracesArt(s);
+    g.childNodes.forEach((p, i) => i % 2 ? show(p, t + .28, .06) : tl.fromTo(p, { drawSVG:'0% 0%' }, { drawSVG:'0% 100%', duration:.3, immediateRender:true }, t)); // each line, then its arrowhead
+    LEVELS.forEach(y => pulse(COL + 40, ARROW, y, SNAP, t, .34));
+    update(t + .26, .18, 'trains', 'stops');
+    return t + .5;
+  },
+};
+// The lit lines follow the clock, so a paused or skipped timeline always shows the right ones.
+let lit = null;
+function light() {
+  const now = tl ? tl.time() : 0, seg = segs.filter(x => x[0] <= now + 1e-6).pop() || segs[0];
+  if (seg && lit !== cur + ':' + seg[1]) { lit = cur + ':' + seg[1]; strong(cur, seg[1]); }
+}
+function stop() { if (tl) { tl.kill(); tl = null; } segs = []; lit = null; }
+// A finished beat is always drawn afresh, so nothing a tween left behind can survive.
+function settle() { stop(); draw(cur); }
+function goTo(b) { stop(); cur = b; draw(b); }
+
+function next() {
+  if (tl) return settle();
+  if (cur === LAST) return goTo(0);
+  still ? goTo(cur + 1) : play(cur + 1);
+}
+function back() { if (tl) return settle(); if (cur) goTo(cur - 1); }
+
+/* ================= 6. Controls and layout ================= */
+function setCode(on) {
+  open = on; $('code').hidden = !on; $('wrap').classList.toggle('open', on);
+  $('show').textContent = on ? 'Hide the code' : 'Show the code'; $('show').setAttribute('aria-expanded', on);
+  measure(); settle();
+}
+function setLang(l) {
+  lang = l;
+  $('tabs').innerHTML = Object.entries(RUN.langs).map(([key, v]) => `<button data-lang="${key}" aria-pressed="${key === l}">${esc(v.label)}</button>`).join('');
+  settle();
+}
+function setWhole(on) { whole = on; $('file').checked = on; settle(); }
+// Keep room for the longest text, so the picture and the buttons never move between beats.
+function measure() {
+  $('words').style.minHeight = '';
+  const phone = open && innerWidth < 900; // here the first beat, which has no code, may borrow room from the panel
+  if (phone && innerHeight < 760) return;
+  let tall = 0;
+  PAGE.beats.forEach((b, i) => { if (phone && !b.steps.length) return; frame(i); tall = Math.max(tall, $('words').offsetHeight); });
+  $('words').style.minHeight = tall + 'px'; frame(cur);
+}
+$('next').onclick = next; $('back').onclick = back;
+$('show').onclick = () => setCode(!open);
+$('file').onchange = e => setWhole(e.target.checked);
+$('tabs').onclick = e => { const b = e.target.closest('button'); if (b) { setLang(b.dataset.lang); $('tabs').querySelector(`[data-lang="${lang}"]`).focus(); } };
+addEventListener('keydown', e => {
+  if (e.altKey || e.ctrlKey || e.metaKey) return;
+  if (e.key === 'ArrowRight') { e.preventDefault(); next(); }
+  if (e.key === 'ArrowLeft') { e.preventDefault(); back(); }
+});
+let size = innerWidth + 'x' + innerHeight;
+addEventListener('resize', () => { if (size !== (size = innerWidth + 'x' + innerHeight)) { measure(); settle(); } });
+
+const list = items => `<ul>${items.map(t => `<li>${esc(t)}</li>`).join('')}</ul>`;
+$('title').textContent = document.title = PAGE.title; $('definition').textContent = PAGE.definition; $('recorded').textContent = PAGE.recorded;
+$('useBody').innerHTML = `<h3>Use it when</h3>${list(PAGE.useWhen)}<h3>Skip it when</h3>${list(PAGE.skipWhen)}<p>${esc(PAGE.proof)}</p>`;
+$('langsBody').innerHTML = `<p>${esc(PAGE.languages.lead)}</p>` + PAGE.languages.items.map(i => `<p><b>${esc(RUN.langs[i.lang].label)}.</b> ${esc(i.text)}</p>`).join('');
+
+/* ================= 7. Start from the link ================= */
+const hash = new URLSearchParams(location.hash.slice(1)), flag = f => hash.get(f) === '1';
+gsap.matchMedia().add({ reduce:'(prefers-reduced-motion: reduce)', full:'(prefers-reduced-motion: no-preference)' }, c => { still = flag('still') || c.conditions.reduce; if (still && tl) settle(); });
+const wide = innerWidth >= 900;
+cur = Math.max(0, Math.min(LAST, +hash.get('beat') || 0));
+whole = flag('file'); $('file').checked = whole;
+setLang(RUN.langs[hash.get('lang')] ? hash.get('lang') : 'java');
+setCode(hash.has('code') ? flag('code') : wide);
+if (flag('mid') && cur > 0) { play(cur); tl.pause().eventCallback('onComplete', null).progress(hash.has('at') ? +hash.get('at') : .5); }
+if (['use', 'langs'].includes(hash.get('open'))) $(hash.get('open')).open = true;
+if (flag('selftest')) selftest();
+addEventListener('hashchange', () => location.reload());
+
+/* Forward and back through every beat, each language, panel open and shut, compared with a clean drawing. */
+function selftest() {
+  const bad = [], errors = []; addEventListener('error', e => errors.push(e.message));
+  const was = still; still = false; let longest = 0;
+  const shot = () => ['scene', 'words', 'code', 'dots', 'back', 'next'].map(i => $(i).outerHTML).join('') + $('lines').scrollTop;
+  // Where every visible part of the picture is, to catch a jump between the last frame and the drawing that replaces it.
+  const places = () => { const m = {}; $('scene').querySelectorAll('[data-k]').forEach(e => { if (+getComputedStyle(e).opacity < .5 || getComputedStyle(e).visibility === 'hidden') return; const r = e.getBoundingClientRect(); if (r.width) m[e.dataset.k] = [r.x, r.y, r.width, r.height]; }); return m; };
+  const jump = (a, b) => [...new Set([...Object.keys(a), ...Object.keys(b)])].filter(q => !a[q] || !b[q] || a[q].some((v, i) => Math.abs(v - b[q][i]) > .6));
+  for (const panel of [false, true]) for (const l of Object.keys(RUN.langs)) {
+    setCode(panel); setLang(l);
+    const name = `${l}/${panel ? 'open' : 'shut'}`, clean = PAGE.beats.map((_, i) => { goTo(i);
+      if ($('show').getBoundingClientRect().bottom > innerHeight + .5) bad.push(`${name} beat ${i}: buttons below the fold`);
+      if (panel && !whole && innerHeight >= 840 && $('lines').scrollHeight > $('lines').clientHeight + 1) bad.push(`${name} beat ${i}: code does not fit by ${$('lines').scrollHeight - $('lines').clientHeight}`);
+      return shot(); });
+    const same = (i, what) => { if (shot() !== clean[i]) bad.push(`${name} ${what} ${i}`); };
+    goTo(0);
+    for (let i = 1; i <= LAST; i++) { next(); longest = Math.max(longest, tl.duration()); tl.pause().eventCallback('onComplete', null).progress(1); const end = places(); settle(); const j = jump(end, places()); if (j.length) bad.push(`${name} jump ${i}: ${j}`); same(i, 'forward'); }
+    for (let i = LAST - 1; i >= 0; i--) { back(); same(i, 'back'); }
+    for (let i = 1; i <= LAST; i++) { next(); tl.progress(.4); tl.progress(1); same(i, 'played'); }
+    next(); same(0, 'start again');
+    for (let i = 1; i <= LAST; i++) { next(); tl.progress(.6); i % 2 ? next() : back(); same(i, 'interrupted'); }
+    goTo(0); same(0, 'reset');
+  }
+  still = was;
+  const p = document.createElement('pre'); p.id = 'selftest';
+  p.textContent = `SELFTEST ${bad.length || errors.length ? 'FAIL' : 'PASS'}\nproblems=${bad.length} ${bad.join('; ')}\nerrors=${errors.length} ${errors.join('; ')}\nliveTweens=${gsap.globalTimeline.getChildren().length}\nlongestBeat=${Math.round(longest * 1000)}ms\nsideways=${Math.max(0, document.documentElement.scrollWidth - innerWidth)}px`;
+  document.body.prepend(p);
+}
+</script>
+</body>
+</html>

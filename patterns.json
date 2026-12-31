@@ -1,0 +1,124 @@
+{
+  "categories": ["Creational", "Structural", "Behavioural"],
+  "patterns": [
+    {
+      "name": "builder", "title": "Builder", "category": "Creational", "key": 5,
+      "scene": "Name a journey's parts, check them once, then make it.",
+      "java": "A builder class",
+      "python": "Keyword arguments with usual values",
+      "node": "An options object with usual values"
+    },
+    {
+      "name": "prototype", "title": "Prototype", "category": "Creational", "key": 5,
+      "scene": "Copy the weekday timetable to make Saturday's. The original must not move.",
+      "java": "The full copy is written by hand",
+      "python": "`copy.copy` and `copy.deepcopy`",
+      "node": "`structuredClone`, which hands back plain data"
+    },
+    {
+      "name": "singleton", "title": "Singleton", "category": "Creational", "key": 5,
+      "scene": "One clock for the whole network.",
+      "java": "An enum with one value",
+      "python": "A value at the top of a module, which runs once",
+      "node": "An object at the top of a module, which loads once"
+    },
+    {
+      "name": "adapter", "title": "Adapter", "category": "Structural", "key": 5,
+      "scene": "Show the bus company's feed on the departure board, without changing either.",
+      "java": "A small record that meets our interface and calls theirs",
+      "python": "A function that gives back a function",
+      "node": "A function that gives back a function"
+    },
+    {
+      "name": "composite", "title": "Composite", "category": "Structural", "key": 4,
+      "scene": "A train is units, a unit is cars. Ask any of them for its seats the same way.",
+      "java": "A car and a group share an interface",
+      "python": "Two classes with nothing above them; both answer `part.seats`",
+      "node": "Plain objects and one function that calls itself"
+    },
+    {
+      "name": "decorator", "title": "Decorator", "category": "Structural", "key": 6,
+      "scene": "Wrap a fare: peak, airport, railcard. The order changes the price.",
+      "java": "One small type for each extra",
+      "python": "Functions that wrap functions; `@` is a cousin",
+      "node": "Functions that wrap functions"
+    },
+    {
+      "name": "facade", "title": "Facade", "category": "Structural", "key": 5,
+      "scene": "One call plans a trip. The route finder, the timetable and the fares stay behind it.",
+      "java": "One class in front of three",
+      "python": "One function in a module",
+      "node": "One exported function"
+    },
+    {
+      "name": "flyweight", "title": "Flyweight", "category": "Structural", "key": 4,
+      "scene": "20,000 timetable rows share 46 stations and lines.",
+      "java": "A pool in a map; the JDK does the same for small whole numbers",
+      "python": "`functools.cache` around the class is the whole pool",
+      "node": "A short function around a `Map`; each shared object is frozen"
+    },
+    {
+      "name": "proxy", "title": "Proxy", "category": "Structural", "key": 4,
+      "scene": "A stand-in for the slow live feed that remembers each answer.",
+      "java": "A class with the feed's interface; `java.lang.reflect.Proxy` makes one for interfaces only",
+      "python": "A class with the same method; nothing declares the match",
+      "node": "A function that makes the stand-in; the built-in `Proxy` fails on `#private` fields"
+    },
+    {
+      "name": "chain-of-responsibility", "title": "Chain of Responsibility", "category": "Behavioural", "key": 3,
+      "scene": "Fare rules stand in a line. The first that applies answers.",
+      "java": "A list of functions; a stream stops at the first answer",
+      "python": "A list of functions and `next()`",
+      "node": "A list of functions; `values()` asks them one at a time"
+    },
+    {
+      "name": "command", "title": "Command", "category": "Behavioural", "key": 5,
+      "scene": "Control room orders that can be logged and undone.",
+      "java": "A record that holds two functions: run and undo",
+      "python": "A small dataclass that holds the two",
+      "node": "An object written on the spot, with two arrow functions"
+    },
+    {
+      "name": "iterator", "title": "Iterator", "category": "Behavioural", "key": 6,
+      "scene": "Walk a line's stations forwards, express or backwards.",
+      "java": "`Iterable` and the for-each loop",
+      "python": "A function with `yield`",
+      "node": "A generator and `for...of`"
+    },
+    {
+      "name": "mediator", "title": "Mediator", "category": "Behavioural", "key": 4,
+      "scene": "Two trains want one junction. They ask the control room, not each other.",
+      "java": "A go-between object",
+      "python": "The same",
+      "node": "The same"
+    },
+    {
+      "name": "memento", "title": "Memento", "category": "Behavioural", "key": 5,
+      "scene": "Save the service plan before a disruption and put it back after.",
+      "java": "A nested class the compiler keeps shut",
+      "python": "A tuple: anyone can read it, nobody can change it",
+      "node": "An object with one function, the old values closed inside it"
+    },
+    {
+      "name": "observer", "title": "Observer", "category": "Behavioural", "key": 4,
+      "scene": "A train arrives. The board, the control room and the timetable all hear.",
+      "java": "A named listener type and a list",
+      "python": "A list of functions",
+      "node": "The built-in `EventEmitter`"
+    },
+    {
+      "name": "state", "title": "State", "category": "Behavioural", "key": 3,
+      "scene": "A gate is closed, open or out of order. The same tap does different things.",
+      "java": "An enum whose values carry behaviour",
+      "python": "A table of moves",
+      "node": "The same table"
+    },
+    {
+      "name": "strategy", "title": "Strategy", "category": "Behavioural", "key": 4,
+      "scene": "Route choice: fastest, fewest changes or step-free.",
+      "java": "A one-method interface and lambdas",
+      "python": "A function",
+      "node": "A function"
+    }
+  ]
+}

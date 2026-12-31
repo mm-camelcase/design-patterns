@@ -1,0 +1,8 @@
+[
+  "20,000 rows. 40,000 objects, 46 different facts.",
+  "20,000 rows, 40,000 objects. Row 0, 05:00: its own S01 and its own Red. Row 6, 05:06: its own S07 and its own Red. plain: 20000 rows, 40000 station and line objects",
+  "20,000 rows, 40,000 objects. Row 0, 05:00: points at Red in the pool. Row 6, 05:06: points at Red in the pool. plain: 20000 rows, 40000 station and line objects",
+  "20,000 rows, 46 objects, where there were 40,000. Row 0, 05:00: points at Red in the pool. Row 6, 05:06: points at Red in the pool. shared: 20000 rows, 46 station and line objects",
+  "20,000 rows, 46 objects, where there were 40,000. Row 0, 05:00: points at Red in the pool. Row 6, 05:06: points at Red in the pool. row 6: 05:06 S07 Red",
+  "20,000 rows, 46 objects, where there were 40,000. Row 0, 05:00: points at Red in the pool. Row 6, 05:06: points at Red in the pool. rows 0 and 6 share one Red: true"
+]

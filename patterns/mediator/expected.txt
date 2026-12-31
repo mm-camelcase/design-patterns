@@ -1,0 +1,6 @@
+R1 asks for the junction: go
+B1 asks for the junction: wait
+R1 is clear of the junction
+B1 is told: go
+B1 is clear of the junction
+R2 asks for the junction: go

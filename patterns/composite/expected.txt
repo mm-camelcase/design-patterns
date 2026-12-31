@@ -1,0 +1,4 @@
+car A1: 40 seats
+unit A: 136 seats
+train: 232 seats
+train: 272 seats

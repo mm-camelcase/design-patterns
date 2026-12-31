@@ -1,0 +1,8 @@
+[
+  "tap, pass, fault: each checks whether the gate is closed, open, out of order. A new state means a change in every one.",
+  "What happened: tap. The state closed says: the gate opens. The gate now holds the state open. Printed: tap: the gate opens",
+  "What happened: tap. The state open says: already open. The gate still holds the state open. Printed: tap: already open",
+  "What happened: pass. The state open says: the gate closes. The gate now holds the state closed. Printed: pass: the gate closes",
+  "What happened: tap. The state out of order says: use another gate. The gate still holds the state out of order. Printed: tap: use another gate",
+  "What happened: repair. The state out of order says: the gate is closed. The gate now holds the state closed. Printed: repair: the gate is closed"
+]

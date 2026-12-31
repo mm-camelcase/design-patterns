@@ -1,0 +1,5 @@
+Park board: 08:00
+Harbour board: 08:00
+Park board: 08:05
+Harbour board: 08:05
+same clock: true

@@ -1,0 +1,4 @@
+fastest: via Central, 14 min
+fewest changes: direct, 19 min
+step-free: via Mill, 24 min
+not via Central: direct, 19 min

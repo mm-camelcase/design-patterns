@@ -1,0 +1,5 @@
+single: 3.00
+peak: 4.00
+peak, airport: 6.00
+peak, airport, railcard: 3.00
+peak, railcard, airport: 4.00

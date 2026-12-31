@@ -1,0 +1,4 @@
+adult, peak: standard 3.00
+child, off-peak: child 1.50
+adult, off-peak: off-peak 2.00
+senior, peak: senior 1.00

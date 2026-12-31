@@ -1,0 +1,6 @@
+Weekday first train: 06:00
+Saturday first train: 07:30
+Weekday first train: 07:30
+Weekday first train: 06:00
+Saturday first train: 07:30
+Weekday first train: 06:00

@@ -1,0 +1,8 @@
+[
+  "park, harbour, none, false, none. park, harbour, mill, true, 09:30. Which is which?",
+  "Journey 1. from: Park, to: Harbour, via: none, step-free: no, after: any time. The journey is not made yet.",
+  "Journey 1. from: Park, to: Harbour, via: none, step-free: no, after: any time. The check passed. The journey is made, and fixed: Park to Harbour.",
+  "Journey 2. from: Park, to: Harbour, via: Mill, step-free: yes, after: 09:30. The journey is not made yet.",
+  "Journey 2. from: Park, to: Harbour, via: Mill, step-free: yes, after: 09:30. The check passed. The journey is made, and fixed: Park to Harbour via Mill, step-free, after 09:30.",
+  "Journey 3. from: Park, to: Park, via: none, step-free: no, after: any time. The check refused it: from and to are both Park. No journey was made."
+]
