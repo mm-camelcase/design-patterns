@@ -1,0 +1,10 @@
+R1 arrives at Park
+R1 opens all 6 doors
+R1 waits 20 seconds
+R1 closes its doors
+R1 departs
+T4 arrives at Park
+T4 opens door 2 only
+T4 waits 20 seconds
+T4 closes its doors
+T4 departs

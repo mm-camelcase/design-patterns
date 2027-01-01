@@ -121,6 +121,13 @@
       "java": "A one-method interface and lambdas",
       "python": "A function",
       "node": "A function"
+    },
+    {
+      "name": "template-method", "title": "Template Method", "category": "Behavioural", "key": 3,
+      "scene": "Every stop runs the same five steps. Only how the doors open differs.",
+      "java": "A `final` method in an abstract class holds the order",
+      "python": "The same shape; `@final` is only a mark",
+      "node": "One function holds the order; the step is passed in"
     }
   ]
 }

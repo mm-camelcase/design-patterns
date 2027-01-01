@@ -23,10 +23,10 @@
 </p>
 
 <p align="center">
-  <a href="https://camelcase.club/design-patterns/"><img src="docs/readme/metro-map.png" width="880" alt="A metro map drawn as a control room screen, with six lines and the seventeen patterns named at the part of the metro each one uses. On the map: Observer at a train arriving at Park, Strategy where two ways to Harbour part, Iterator on the Red line, State at a gate, Composite at a train of two units, Mediator at the junction and Singleton at the network clock. A key names the rest under the departure board, the control room, the timetable, the fares and the trip planner."></a>
+  <a href="https://camelcase.club/design-patterns/"><img src="docs/readme/metro-map.png" width="880" alt="A metro map drawn as a control room screen, with six lines and the eighteen patterns named at the part of the metro each one uses. On the map: Observer at a train arriving at Park, Strategy where two ways to Harbour part, Iterator on the Red line, State at a gate, Composite at a train of two units, Mediator at the junction, Singleton at the network clock and Template Method at a tram standing at a stop. A key names the rest under the departure board, the control room, the timetable, the fares and the trip planner."></a>
 </p>
 
-**Status:** reference build. Seventeen patterns, each written in three languages and run on OpenJDK 27, Python 3.15 and Node.js 26.
+**Status:** reference build. Eighteen patterns, each written in three languages and run on OpenJDK 27, Python 3.15 and Node.js 26.
 
 **Stack:** Java 27, Python 3.15, Node.js 26, and GSAP 3.15 for the pictures. The programs use only each language's standard library.
 
@@ -36,7 +36,7 @@
 - **Where the languages part.** Builder needs a class of its own in Java. In Python, one call with named parts does the job. Each page says why, in [How the languages differ](patterns/builder/README.md#how-the-languages-differ).
 - **A picture that follows the code.** Every page steps through six pictures, the problem first. The [live page for Observer](https://camelcase.club/design-patterns/patterns/observer/page/) shows a train arriving and everyone on the station's list being told. The same steps are in its [README](patterns/observer/README.md) as stills.
 - **When to leave a pattern out.** Every page has a short list under [Skip it when](patterns/singleton/README.md#skip-it-when).
-- **Nothing shown that did not run.** [`tools/check.py`](tools/check.py) runs all 51 programs and compares what they print with what the pages say.
+- **Nothing shown that did not run.** [`tools/check.py`](tools/check.py) runs all 54 programs and compares what they print with what the pages say.
 
 ## Run it
 
@@ -137,6 +137,10 @@ Every pattern has a live page at [camelcase.club/design-patterns](https://camelc
 <td width="190"><a href="https://camelcase.club/design-patterns/patterns/strategy/page/#beat=3"><img src="patterns/strategy/steps/4.png" width="170" alt="Park to Harbour. via Central: 14 min, 1 change. direct: 19 min, 0 changes. via Mill: 24 min, 1 change, step-free. The planner holds the rule fewest changes. fewest changes: direct, 19 min"></a></td>
 <td><a href="patterns/strategy/"><strong>Strategy</strong></a> · <a href="https://camelcase.club/design-patterns/patterns/strategy/page/">step through it</a><br>The job stays. The rule that does it can be swapped.<br><sub>In the metro: Route choice: fastest, fewest changes or step-free.</sub></td>
 </tr>
+<tr>
+<td width="190"><a href="https://camelcase.club/design-patterns/patterns/template-method/page/#beat=2"><img src="patterns/template-method/steps/3.png" width="170" alt="R1, a metro train, is at Park. Doors open: 1, 2, 3, 4, 5, 6. The stop has five steps, in order: arrive, open doors, wait, close doors, depart. Run so far: arrive, open doors. The metro train fills in open doors: all doors. R1 opens all 6 doors"></a></td>
+<td><a href="patterns/template-method/"><strong>Template Method</strong></a> · <a href="https://camelcase.club/design-patterns/patterns/template-method/page/">step through it</a><br>Write the order of the steps once. Leave one step open.<br><sub>In the metro: Every stop runs the same five steps. Only how the doors open differs.</sub></td>
+</tr>
 </table>
 <!-- patterns:end -->
 
@@ -164,6 +168,7 @@ The same pattern, as each language would write it.
 | [Observer](patterns/observer/) | A named listener type and a list | A list of functions | The built-in `EventEmitter` |
 | [State](patterns/state/) | An enum whose values carry behaviour | A table of moves | The same table |
 | [Strategy](patterns/strategy/) | A one-method interface and lambdas | A function | A function |
+| [Template Method](patterns/template-method/) | A `final` method in an abstract class holds the order | The same shape; `@final` is only a mark | One function holds the order; the step is passed in |
 <!-- compare:end -->
 
 ## How a page works
@@ -178,7 +183,7 @@ Every pattern has the same page, in the same order.
 
 ## Scope
 
-Seventeen of the twenty-three Gang of Four patterns, in three languages: Builder, Prototype, Singleton, Adapter, Composite, Decorator, Facade, Flyweight, Proxy, Chain of Responsibility, Command, Iterator, Mediator, Memento, Observer, State and Strategy. The names and the intent of each pattern come from the book by Gamma, Helm, Johnson and Vlissides. The problems, code, pictures and words are written here.
+Eighteen of the twenty-three Gang of Four patterns, in three languages: Builder, Prototype, Singleton, Adapter, Composite, Decorator, Facade, Flyweight, Proxy, Chain of Responsibility, Command, Iterator, Mediator, Memento, Observer, State, Strategy and Template Method. The names and the intent of each pattern come from the book by Gamma, Helm, Johnson and Vlissides. The problems, code, pictures and words are written here.
 
 ## Work on it
 
