@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 520" width="880" height="520" role="img" aria-labelledby="t d" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 530" width="880" height="530" role="img" aria-labelledby="t d" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">
 <title id="t">Metro map of the design patterns</title>
-<desc id="d">A metro map with six lines. Twenty-one design patterns are named at the part of the metro each one is shown with: Observer at a train arriving at Park, Iterator on the Red line, Strategy where the ways from Park to Harbour part, Mediator at the junction, Composite at a train of two units of cars, State at a gate, Singleton at the network clock, Template Method at a tram standing at a stop, Factory Method at a train leaving the depot on the Amber line, Abstract Factory at Mill station, where a ticket and its reader are made as a pair, and Bridge at Mill station too, where any kind of ticket works on any carrier. A key below names the departure board (Adapter, Proxy), the control room (Command, Memento), the timetable (Flyweight, Prototype), the fares (Chain of Responsibility, Decorator) and the trip planner (Facade, Builder).</desc>
+<desc id="d">A metro map with six lines. Twenty-two design patterns are named at the part of the metro each one is shown with: Observer at a train arriving at Park, Iterator on the Red line, Strategy where the ways from Park to Harbour part, Mediator at the junction, Composite at a train of two units of cars, State at a gate, Singleton at the network clock, Template Method at a tram standing at a stop, Factory Method at a train leaving the depot on the Amber line, Abstract Factory at Mill station, where a ticket and its reader are made as a pair, and Bridge at Mill station too, where any kind of ticket works on any carrier. A key below names the departure board (Adapter, Proxy), the control room (Command, Memento, Interpreter), the timetable (Flyweight, Prototype), the fares (Chain of Responsibility, Decorator) and the trip planner (Facade, Builder).</desc>
 <defs><filter id="soft" filterUnits="userSpaceOnUse" x="0" y="150" width="780" height="250"><feGaussianBlur stdDeviation="3.5"/></filter></defs>
-<rect width="880" height="520" rx="10" fill="#0a0f11"/>
-<rect x=".5" y=".5" width="879" height="519" rx="9.5" fill="none" stroke="#26312f"/>
+<rect width="880" height="530" rx="10" fill="#0a0f11"/>
+<rect x=".5" y=".5" width="879" height="529" rx="9.5" fill="none" stroke="#26312f"/>
 <!-- network -->
 <g fill="none" stroke-linejoin="round">
 <path d="M24 98L856 98" stroke="#0a0f11" stroke-width="7.5"/>
@@ -100,29 +100,30 @@
 <path d="M530 203V232" stroke="#788180" stroke-width="1"/>
 <text x="505.4" y="246" font-size="12.5" fill="#eff5f2" letter-spacing="0.8" font-weight="600">BRIDGE</text>
 <!-- key -->
-<rect x="24.5" y="412.5" width="147" height="85" fill="#0c1315" stroke="#26312f"/>
+<rect x="24.5" y="412.5" width="147" height="95" fill="#0c1315" stroke="#26312f"/>
 <path d="M24 412h148" stroke="#636b6a" stroke-width="2"/>
 <text x="36" y="432" font-size="10.5" fill="#9ca6a4" letter-spacing="0.9">DEPARTURE BOARD</text>
-<text x="36" y="458" font-size="12.5" fill="#eff5f2" letter-spacing="0.8" font-weight="600">ADAPTER</text>
-<text x="36" y="477" font-size="12.5" fill="#eff5f2" letter-spacing="0.8" font-weight="600">PROXY</text>
-<rect x="182.5" y="412.5" width="147" height="85" fill="#0c1315" stroke="#26312f"/>
+<text x="36" y="456" font-size="12.5" fill="#eff5f2" letter-spacing="0.8" font-weight="600">ADAPTER</text>
+<text x="36" y="474" font-size="12.5" fill="#eff5f2" letter-spacing="0.8" font-weight="600">PROXY</text>
+<rect x="182.5" y="412.5" width="147" height="95" fill="#0c1315" stroke="#26312f"/>
 <path d="M182 412h148" stroke="#636b6a" stroke-width="2"/>
 <text x="194" y="432" font-size="10.5" fill="#9ca6a4" letter-spacing="0.9">CONTROL ROOM</text>
-<text x="194" y="458" font-size="12.5" fill="#eff5f2" letter-spacing="0.8" font-weight="600">COMMAND</text>
-<text x="194" y="477" font-size="12.5" fill="#eff5f2" letter-spacing="0.8" font-weight="600">MEMENTO</text>
-<rect x="340.5" y="412.5" width="147" height="85" fill="#0c1315" stroke="#26312f"/>
+<text x="194" y="456" font-size="12.5" fill="#eff5f2" letter-spacing="0.8" font-weight="600">COMMAND</text>
+<text x="194" y="474" font-size="12.5" fill="#eff5f2" letter-spacing="0.8" font-weight="600">MEMENTO</text>
+<text x="194" y="492" font-size="12.5" fill="#eff5f2" letter-spacing="0.8" font-weight="600">INTERPRETER</text>
+<rect x="340.5" y="412.5" width="147" height="95" fill="#0c1315" stroke="#26312f"/>
 <path d="M340 412h148" stroke="#636b6a" stroke-width="2"/>
 <text x="352" y="432" font-size="10.5" fill="#9ca6a4" letter-spacing="0.9">TIMETABLE</text>
-<text x="352" y="458" font-size="12.5" fill="#eff5f2" letter-spacing="0.8" font-weight="600">FLYWEIGHT</text>
-<text x="352" y="477" font-size="12.5" fill="#eff5f2" letter-spacing="0.8" font-weight="600">PROTOTYPE</text>
-<rect x="498.5" y="412.5" width="199" height="85" fill="#0c1315" stroke="#26312f"/>
+<text x="352" y="456" font-size="12.5" fill="#eff5f2" letter-spacing="0.8" font-weight="600">FLYWEIGHT</text>
+<text x="352" y="474" font-size="12.5" fill="#eff5f2" letter-spacing="0.8" font-weight="600">PROTOTYPE</text>
+<rect x="498.5" y="412.5" width="199" height="95" fill="#0c1315" stroke="#26312f"/>
 <path d="M498 412h200" stroke="#636b6a" stroke-width="2"/>
 <text x="510" y="432" font-size="10.5" fill="#9ca6a4" letter-spacing="0.9">FARES</text>
-<text x="510" y="458" font-size="12.5" fill="#eff5f2" font-weight="600" textLength="176">CHAIN OF RESPONSIBILITY</text>
-<text x="510" y="477" font-size="12.5" fill="#eff5f2" letter-spacing="0.8" font-weight="600">DECORATOR</text>
-<rect x="708.5" y="412.5" width="147" height="85" fill="#0c1315" stroke="#26312f"/>
+<text x="510" y="456" font-size="12.5" fill="#eff5f2" font-weight="600" textLength="176">CHAIN OF RESPONSIBILITY</text>
+<text x="510" y="474" font-size="12.5" fill="#eff5f2" letter-spacing="0.8" font-weight="600">DECORATOR</text>
+<rect x="708.5" y="412.5" width="147" height="95" fill="#0c1315" stroke="#26312f"/>
 <path d="M708 412h148" stroke="#636b6a" stroke-width="2"/>
 <text x="720" y="432" font-size="10.5" fill="#9ca6a4" letter-spacing="0.9">TRIP PLANNER</text>
-<text x="720" y="458" font-size="12.5" fill="#eff5f2" letter-spacing="0.8" font-weight="600">FACADE</text>
-<text x="720" y="477" font-size="12.5" fill="#eff5f2" letter-spacing="0.8" font-weight="600">BUILDER</text>
+<text x="720" y="456" font-size="12.5" fill="#eff5f2" letter-spacing="0.8" font-weight="600">FACADE</text>
+<text x="720" y="474" font-size="12.5" fill="#eff5f2" letter-spacing="0.8" font-weight="600">BUILDER</text>
 </svg>

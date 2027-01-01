@@ -23,10 +23,10 @@
 </p>
 
 <p align="center">
-  <a href="https://camelcase.club/design-patterns/"><img src="docs/readme/metro-map.png" width="880" alt="A metro map drawn as a control room screen, with six lines and the twenty-one patterns named at the part of the metro each one uses. On the map: Observer at a train arriving at Park, Strategy where two ways to Harbour part, Iterator on the Red line, State at a gate, Composite at a train of two units, Mediator at the junction, Singleton at the network clock, Template Method at a tram standing at a stop, Factory Method at a train leaving the depot, and Abstract Factory and Bridge at Mill station. A key names the rest under the departure board, the control room, the timetable, the fares and the trip planner."></a>
+  <a href="https://camelcase.club/design-patterns/"><img src="docs/readme/metro-map.png" width="880" alt="A metro map drawn as a control room screen, with six lines and the twenty-two patterns named at the part of the metro each one uses. On the map: Observer at a train arriving at Park, Strategy where two ways to Harbour part, Iterator on the Red line, State at a gate, Composite at a train of two units, Mediator at the junction, Singleton at the network clock, Template Method at a tram standing at a stop, Factory Method at a train leaving the depot, and Abstract Factory and Bridge at Mill station. A key names the rest under the departure board, the control room, the timetable, the fares and the trip planner."></a>
 </p>
 
-**Status:** reference build. Twenty-one patterns, each written in three languages and run on OpenJDK 27, Python 3.15 and Node.js 26.
+**Status:** reference build. Twenty-two patterns, each written in three languages and run on OpenJDK 27, Python 3.15 and Node.js 26.
 
 **Stack:** Java 27, Python 3.15, Node.js 26, and GSAP 3.15 for the pictures. The programs use only each language's standard library.
 
@@ -36,7 +36,7 @@
 - **Where the languages part.** Builder needs a class of its own in Java. In Python, one call with named parts does the job. Each page says why, in [How the languages differ](patterns/builder/README.md#how-the-languages-differ).
 - **A picture that follows the code.** Every page steps through six pictures, the problem first. The [live page for Observer](https://camelcase.club/design-patterns/patterns/observer/page/) shows a train arriving and everyone on the station's list being told. The same steps are in its [README](patterns/observer/README.md) as stills.
 - **When to leave a pattern out.** Every page has a short list under [Skip it when](patterns/singleton/README.md#skip-it-when).
-- **Nothing shown that did not run.** [`tools/check.py`](tools/check.py) runs all 63 programs and compares what they print with what the pages say.
+- **Nothing shown that did not run.** [`tools/check.py`](tools/check.py) runs all 66 programs and compares what they print with what the pages say.
 
 ## Run it
 
@@ -126,6 +126,10 @@ Every pattern has a live page at [camelcase.club/design-patterns](https://camelc
 <td><a href="patterns/command/"><strong>Command</strong></a> · <a href="https://camelcase.club/design-patterns/patterns/command/page/">step through it</a><br>Turn an action into an object you can keep, queue and undo.<br><sub>In the metro: Control room orders that can be logged and undone.</sub></td>
 </tr>
 <tr>
+<td width="190"><a href="https://camelcase.club/design-patterns/patterns/interpreter/page/#beat=5"><img src="patterns/interpreter/steps/6.png" width="170" alt="The sentence: full or (late and not tram). Its tree: or, which asks full and and, which asks late and not, which asks tram. Asked about T4: or no, full no, and no, late yes, not no, tram yes. A2: yes. T4: no. Printed: T4, a tram, 4 min late: no"></a></td>
+<td><a href="patterns/interpreter/"><strong>Interpreter</strong></a> · <a href="https://camelcase.club/design-patterns/patterns/interpreter/page/">step through it</a><br>Write a rule as a sentence. The program turns it into a tree and asks the tree.<br><sub>In the metro: The control room types which trains to watch. The sentence becomes a tree that answers.</sub></td>
+</tr>
+<tr>
 <td width="190"><a href="https://camelcase.club/design-patterns/patterns/iterator/page/#beat=5"><img src="patterns/iterator/steps/6.png" width="170" alt="The line: Park, express stop; Grove; Central, express stop; Mill; Harbour, express stop. The forwards walker has given Park, Grove. The backwards walker has given Harbour, Mill. Printed: two walkers: Grove and Mill"></a></td>
 <td><a href="patterns/iterator/"><strong>Iterator</strong></a> · <a href="https://camelcase.club/design-patterns/patterns/iterator/page/">step through it</a><br>Give out the items one at a time, however they are kept.<br><sub>In the metro: Walk a line's stations forwards, express or backwards.</sub></td>
 </tr>
@@ -177,6 +181,7 @@ The same pattern, as each language would write it.
 | [Proxy](patterns/proxy/) | A class with the feed's interface; `java.lang.reflect.Proxy` makes one for interfaces only | A class with the same method; nothing declares the match | A function that makes the stand-in; the built-in `Proxy` fails on `#private` fields |
 | [Chain of Responsibility](patterns/chain-of-responsibility/) | A list of functions; a stream stops at the first answer | A list of functions and `next()` | A list of functions; `values()` asks them one at a time |
 | [Command](patterns/command/) | A record that holds two functions: run and undo | A small dataclass that holds the two | An object written on the spot, with two arrow functions |
+| [Interpreter](patterns/interpreter/) | Records, an enum and one switch | The library's own reader and one match | Functions that return functions |
 | [Iterator](patterns/iterator/) | `Iterable` and the for-each loop | A function with `yield` | A generator and `for...of` |
 | [Mediator](patterns/mediator/) | A go-between object | The same | The same |
 | [Memento](patterns/memento/) | A nested class the compiler keeps shut | A tuple: anyone can read it, nobody can change it | An object with one function, the old values closed inside it |
@@ -198,7 +203,7 @@ Every pattern has the same page, in the same order.
 
 ## Scope
 
-Twenty-one of the twenty-three Gang of Four patterns, in three languages: Abstract Factory, Builder, Factory Method, Prototype, Singleton, Adapter, Bridge, Composite, Decorator, Facade, Flyweight, Proxy, Chain of Responsibility, Command, Iterator, Mediator, Memento, Observer, State, Strategy and Template Method. The names and the intent of each pattern come from the book by Gamma, Helm, Johnson and Vlissides. The problems, code, pictures and words are written here.
+Twenty-two of the twenty-three Gang of Four patterns, in three languages: Abstract Factory, Builder, Factory Method, Prototype, Singleton, Adapter, Bridge, Composite, Decorator, Facade, Flyweight, Proxy, Chain of Responsibility, Command, Interpreter, Iterator, Mediator, Memento, Observer, State, Strategy and Template Method. The names and the intent of each pattern come from the book by Gamma, Helm, Johnson and Vlissides. The problems, code, pictures and words are written here.
 
 ## Work on it
 

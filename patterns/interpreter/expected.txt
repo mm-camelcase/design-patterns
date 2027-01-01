@@ -1,0 +1,7 @@
+Watch: late and not tram
+R1, 6 min late: yes
+T4, a tram, 4 min late: no
+A2, on time, full: no
+Watch: full or (late and not tram)
+A2, on time, full: yes
+T4, a tram, 4 min late: no
