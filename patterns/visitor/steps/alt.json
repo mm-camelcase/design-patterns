@@ -1,0 +1,8 @@
+[
+  "Three kinds of part: station, track, junction. Written into each: Inspection, Station list. Asked for now: Track length. One new job, three classes opened.",
+  "The line: Mill, 2 platforms; track, 2 km; junction; track, 3 km; Harbour, 3 platforms. The job: Inspection. Its rows: station, 2 h a platform; track, 1 h a km; junction, 5 h. At Mill: 4 h. Tally: 4 h. Printed: Inspect Mill: 4 hours",
+  "The line: Mill, 2 platforms; track, 2 km; junction; track, 3 km; Harbour, 3 platforms. The job: Inspection. Its rows: station, 2 h a platform; track, 1 h a km; junction, 5 h. At Mill: 4 h. At track: 2 h. At junction: 5 h. Tally: 11 h. Printed: Inspect junction: 5 hours",
+  "The line: Mill, 2 platforms; track, 2 km; junction; track, 3 km; Harbour, 3 platforms. The job: Inspection. Its rows: station, 2 h a platform; track, 1 h a km; junction, 5 h. At Mill: 4 h. At track: 2 h. At junction: 5 h. At track: 3 h. At Harbour: 6 h. Tally: 20 h. Printed: Inspection: 20 hours",
+  "The line: Mill, 2 platforms; track, 2 km; junction; track, 3 km; Harbour, 3 platforms. The job: Station list. Its rows: station, note its name; track, pass; junction, pass. At Mill: Mill. At track: passed by. At junction: passed by. At track: passed by. At Harbour: Harbour. Tally: Mill, Harbour. Done before: Inspection, 20 h. Printed: Stations: Mill, Harbour",
+  "The line: Mill, 2 platforms; track, 2 km; junction; track, 3 km; Harbour, 3 platforms. No part opened. The job: Track length. Its rows: station, pass; track, add its km; junction, pass. At Mill: passed by. At track: 2 km. At junction: passed by. At track: 3 km. At Harbour: passed by. Tally: 5 km. Done before: Inspection, 20 h. Done before: Station list, Mill, Harbour. Printed: Track: 5 km"
+]

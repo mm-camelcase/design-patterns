@@ -1,0 +1,8 @@
+Inspect Mill: 4 hours
+Inspect track: 2 hours
+Inspect junction: 5 hours
+Inspect track: 3 hours
+Inspect Harbour: 6 hours
+Inspection: 20 hours
+Stations: Mill, Harbour
+Track: 5 km

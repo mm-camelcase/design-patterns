@@ -156,6 +156,13 @@
       "java": "A `final` method in an abstract class holds the order",
       "python": "The same shape; `@final` is only a mark",
       "node": "One function holds the order; the step is passed in"
+    },
+    {
+      "name": "visitor", "title": "Visitor", "category": "Behavioural", "key": 3,
+      "scene": "Three jobs walk the Red line from Mill to Harbour. Each is written once, outside the parts it visits.",
+      "java": "A sealed interface, and one switch in each job",
+      "python": "One match in each job, with a case that refuses",
+      "node": "A class with a method named for each kind"
     }
   ]
 }
