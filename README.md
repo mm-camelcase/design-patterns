@@ -6,6 +6,7 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/mm-camelcase/design-patterns/actions/workflows/check.yml"><img alt="make check" src="https://github.com/mm-camelcase/design-patterns/actions/workflows/check.yml/badge.svg"></a>
   <img alt="Java" src="https://img.shields.io/badge/Java-orange?logo=openjdk&logoColor=white">
   <img alt="Python" src="https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white">
   <img alt="Node.js" src="https://img.shields.io/badge/Node.js-5FA04E?logo=nodedotjs&logoColor=white">
@@ -186,6 +187,8 @@ make check
 ```
 
 It runs the tools' own tests, runs every program in all three languages and compares the output, and checks that every README and the site's home page match the pages and that the map names every pattern. It uses `java`, `python3` and `node` from the path. `make check DOCKER=1` runs Python and Node.js in their official images, and `JAVA`, `PYTHON` or `NODE` names another command for a language.
+
+The same check runs on every pull request and on every change to `main`, on Java 27, Python 3.15 and Node.js 26.
 
 ## Licence
 
