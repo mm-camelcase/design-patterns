@@ -1,0 +1,45 @@
+# Runs the repo's own check on every pull request and on every change to main.
+# Every program runs on the three versions the README names.
+name: check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # No caches: a pull request should not be able to leave files for a later run.
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: "27"
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.15"
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "26"
+          package-manager-cache: false
+
+      # The job stops here if the path holds any other version.
+      - name: Check the three versions
+        run: |
+          java -version
+          python3 --version
+          node --version
+          java -version 2>&1 | grep -q 'version "27'
+          python3 --version | grep -q '^Python 3\.15\.'
+          node --version | grep -q '^v26\.'
+
+      - run: make check
