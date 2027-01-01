@@ -1,0 +1,8 @@
+[
+  "The five steps written out twice. Metro train: arrive, open doors, wait, close doors, depart. Tram: arrive, open doors, wait, depart, close doors. The tram departs with its doors open.",
+  "R1, a metro train, is at Park. Doors open: none. The stop has five steps, in order: arrive, open doors, wait, close doors, depart. Run so far: arrive. The metro train fills in open doors: all doors. R1 arrives at Park",
+  "R1, a metro train, is at Park. Doors open: 1, 2, 3, 4, 5, 6. The stop has five steps, in order: arrive, open doors, wait, close doors, depart. Run so far: arrive, open doors. The metro train fills in open doors: all doors. R1 opens all 6 doors",
+  "R1, a metro train, has left Park with its doors shut. The stop has five steps, in order: arrive, open doors, wait, close doors, depart. Run so far: arrive, open doors, wait, close doors, depart. The metro train fills in open doors: all doors. R1 departs",
+  "T4, a tram, is at Park. Doors open: 2. The stop has five steps, in order: arrive, open doors, wait, close doors, depart. Run so far: arrive, open doors. The tram fills in open doors: the door asked for. T4 opens door 2 only",
+  "T4, a tram, has left Park with its doors shut. The stop has five steps, in order: arrive, open doors, wait, close doors, depart. Run so far: arrive, open doors, wait, close doors, depart. The tram fills in open doors: the door asked for. T4 departs"
+]
