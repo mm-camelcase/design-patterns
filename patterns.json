@@ -11,6 +11,13 @@
       "node": "An options object with usual values"
     },
     {
+      "name": "factory-method", "title": "Factory Method", "category": "Creational", "key": 3,
+      "scene": "Every line adds a train the same way. Each kind of line makes its own kind.",
+      "java": "A subclass that writes the making",
+      "python": "A class handed over and called",
+      "node": "A function that returns a new object"
+    },
+    {
       "name": "prototype", "title": "Prototype", "category": "Creational", "key": 5,
       "scene": "Copy the weekday timetable to make Saturday's. The original must not move.",
       "java": "The full copy is written by hand",

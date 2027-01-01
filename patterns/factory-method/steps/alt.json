@@ -1,0 +1,8 @@
+[
+  "The routine has three steps, in order: make, check doors, send out. Its first step names the kind: metro train. The Green line runs trams, and has been given a metro train with 6 doors.",
+  "The routine has three steps, in order: make, check doors, send out. To make a train it asks the line. The Amber line runs metro trains. Nothing has been made yet. Amber line needs a train",
+  "The routine has three steps, in order: make, check doors, send out. To make a train it asks the line. The Amber line runs metro trains. It made A2, with 6 doors, none checked, now at the depot. The routine holds a train, A2. A2 is a metro train",
+  "The routine has three steps, in order: make, check doors, send out. To make a train it asks the line. The Amber line runs metro trains. It made A2, with 6 doors, 6 checked, now in service. The routine holds a train, A2. A2 enters service on the Amber line",
+  "The routine has three steps, in order: make, check doors, send out. To make a train it asks the line. The Green line runs trams. It made T5, with 3 doors, none checked, now at the depot. The routine holds a train, T5. T5 is a tram",
+  "The routine has three steps, in order: make, check doors, send out. To make a train it asks the line. The Green line runs trams. It made T5, with 3 doors, 3 checked, now in service. The routine holds a train, T5. T5 enters service on the Green line"
+]
