@@ -46,6 +46,13 @@
       "node": "A function that gives back a function"
     },
     {
+      "name": "bridge", "title": "Bridge", "category": "Structural", "key": 5,
+      "scene": "A single or a day pass, on paper, a card or a phone. Any kind works on any carrier.",
+      "java": "An interface for one side, an abstract class for the other",
+      "python": "A function for each kind, a class for each carrier",
+      "node": "Functions that keep what they are handed"
+    },
+    {
       "name": "composite", "title": "Composite", "category": "Structural", "key": 4,
       "scene": "A train is units, a unit is cars. Ask any of them for its seats the same way.",
       "java": "A car and a group share an interface",

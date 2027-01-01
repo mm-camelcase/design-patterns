@@ -1,0 +1,8 @@
+[
+  "One class for each pair: single on paper, day pass on a card, single on a card, day pass on paper, single on a phone, day pass on a phone. One phone, two more classes.",
+  "Kinds: single, one journey; day pass, any number. Joined so far: single to paper. In use: ticket 1. Its paper holds 1. The gate opens. A single on paper: journey 1, the gate opens",
+  "Kinds: single, one journey; day pass, any number. Joined so far: single to paper. In use: ticket 1. Its paper holds 1. The gate stays shut. A single on paper: used up, the gate stays shut",
+  "Kinds: single, one journey; day pass, any number. Joined so far: single to paper, day pass to card. In use: ticket 2. Its card holds 2. The gate opens. A day pass on a card: journey 2, the gate opens",
+  "Kinds: single, one journey; day pass, any number. Joined so far: single to paper, day pass to card, single to card, day pass to paper. In use: ticket 4. Its paper holds 1. The gate opens. A day pass on paper: journey 1, the gate opens",
+  "Kinds: single, one journey; day pass, any number. Joined so far: single to paper, day pass to card, single to card, day pass to paper, single to phone, day pass to phone. In use: ticket 6. Its phone holds 1. The gate opens. A day pass on a phone: journey 1, the gate opens"
+]

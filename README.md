@@ -23,10 +23,10 @@
 </p>
 
 <p align="center">
-  <a href="https://camelcase.club/design-patterns/"><img src="docs/readme/metro-map.png" width="880" alt="A metro map drawn as a control room screen, with six lines and the twenty patterns named at the part of the metro each one uses. On the map: Observer at a train arriving at Park, Strategy where two ways to Harbour part, Iterator on the Red line, State at a gate, Composite at a train of two units, Mediator at the junction, Singleton at the network clock, Template Method at a tram standing at a stop, Factory Method at a train leaving the depot and Abstract Factory at Mill station. A key names the rest under the departure board, the control room, the timetable, the fares and the trip planner."></a>
+  <a href="https://camelcase.club/design-patterns/"><img src="docs/readme/metro-map.png" width="880" alt="A metro map drawn as a control room screen, with six lines and the twenty-one patterns named at the part of the metro each one uses. On the map: Observer at a train arriving at Park, Strategy where two ways to Harbour part, Iterator on the Red line, State at a gate, Composite at a train of two units, Mediator at the junction, Singleton at the network clock, Template Method at a tram standing at a stop, Factory Method at a train leaving the depot, and Abstract Factory and Bridge at Mill station. A key names the rest under the departure board, the control room, the timetable, the fares and the trip planner."></a>
 </p>
 
-**Status:** reference build. Twenty patterns, each written in three languages and run on OpenJDK 27, Python 3.15 and Node.js 26.
+**Status:** reference build. Twenty-one patterns, each written in three languages and run on OpenJDK 27, Python 3.15 and Node.js 26.
 
 **Stack:** Java 27, Python 3.15, Node.js 26, and GSAP 3.15 for the pictures. The programs use only each language's standard library.
 
@@ -36,7 +36,7 @@
 - **Where the languages part.** Builder needs a class of its own in Java. In Python, one call with named parts does the job. Each page says why, in [How the languages differ](patterns/builder/README.md#how-the-languages-differ).
 - **A picture that follows the code.** Every page steps through six pictures, the problem first. The [live page for Observer](https://camelcase.club/design-patterns/patterns/observer/page/) shows a train arriving and everyone on the station's list being told. The same steps are in its [README](patterns/observer/README.md) as stills.
 - **When to leave a pattern out.** Every page has a short list under [Skip it when](patterns/singleton/README.md#skip-it-when).
-- **Nothing shown that did not run.** [`tools/check.py`](tools/check.py) runs all 60 programs and compares what they print with what the pages say.
+- **Nothing shown that did not run.** [`tools/check.py`](tools/check.py) runs all 63 programs and compares what they print with what the pages say.
 
 ## Run it
 
@@ -89,6 +89,10 @@ Every pattern has a live page at [camelcase.club/design-patterns](https://camelc
 <tr>
 <td width="190"><a href="https://camelcase.club/design-patterns/patterns/adapter/page/#beat=4"><img src="patterns/adapter/steps/5.png" width="170" alt="The board asks for line and minutes. The train feed answers with line and minutes and is joined to it. The bus feed answers with route and seconds. The adapter joins it to the board. The bus feed said route 42, seconds 240. The adapter answered line Bus 42, minutes 4. The board has shown Red, 3 min; Bus 42, 4 min."></a></td>
 <td><a href="patterns/adapter/"><strong>Adapter</strong></a> · <a href="https://camelcase.club/design-patterns/patterns/adapter/page/">step through it</a><br>Make one thing answer to the names another thing expects.<br><sub>In the metro: Show the bus company's feed on the departure board, without changing either.</sub></td>
+</tr>
+<tr>
+<td width="190"><a href="https://camelcase.club/design-patterns/patterns/bridge/page/#beat=4"><img src="patterns/bridge/steps/5.png" width="170" alt="Kinds: single, one journey; day pass, any number. Joined so far: single to paper, day pass to card, single to card, day pass to paper. In use: ticket 4. Its paper holds 1. The gate opens. A day pass on paper: journey 1, the gate opens"></a></td>
+<td><a href="patterns/bridge/"><strong>Bridge</strong></a> · <a href="https://camelcase.club/design-patterns/patterns/bridge/page/">step through it</a><br>When a thing varies in two ways, write each way once and join them. Any pair works.<br><sub>In the metro: A single or a day pass, on paper, a card or a phone. Any kind works on any carrier.</sub></td>
 </tr>
 <tr>
 <td width="190"><a href="https://camelcase.club/design-patterns/patterns/composite/page/#beat=3"><img src="patterns/composite/steps/4.png" width="170" alt="unit A: car A1, 40 seats; car A2, 56 seats; car A3, 40 seats. unit B: car B1, 40 seats; car B2, 56 seats. &quot;seats?&quot; goes to train. train answers 232. unit A answers 136. unit B answers 96. It printed: train: 232 seats"></a></td>
@@ -165,6 +169,7 @@ The same pattern, as each language would write it.
 | [Prototype](patterns/prototype/) | The full copy is written by hand | `copy.copy` and `copy.deepcopy` | `structuredClone`, which hands back plain data |
 | [Singleton](patterns/singleton/) | An enum with one value | A value at the top of a module, which runs once | An object at the top of a module, which loads once |
 | [Adapter](patterns/adapter/) | A small record that meets our interface and calls theirs | A function that gives back a function | A function that gives back a function |
+| [Bridge](patterns/bridge/) | An interface for one side, an abstract class for the other | A function for each kind, a class for each carrier | Functions that keep what they are handed |
 | [Composite](patterns/composite/) | A car and a group share an interface | Two classes with nothing above them; both answer `part.seats` | Plain objects and one function that calls itself |
 | [Decorator](patterns/decorator/) | One small type for each extra | Functions that wrap functions; `@` is a cousin | Functions that wrap functions |
 | [Facade](patterns/facade/) | One class in front of three | One function in a module | One exported function |
@@ -193,7 +198,7 @@ Every pattern has the same page, in the same order.
 
 ## Scope
 
-Twenty of the twenty-three Gang of Four patterns, in three languages: Abstract Factory, Builder, Factory Method, Prototype, Singleton, Adapter, Composite, Decorator, Facade, Flyweight, Proxy, Chain of Responsibility, Command, Iterator, Mediator, Memento, Observer, State, Strategy and Template Method. The names and the intent of each pattern come from the book by Gamma, Helm, Johnson and Vlissides. The problems, code, pictures and words are written here.
+Twenty-one of the twenty-three Gang of Four patterns, in three languages: Abstract Factory, Builder, Factory Method, Prototype, Singleton, Adapter, Bridge, Composite, Decorator, Facade, Flyweight, Proxy, Chain of Responsibility, Command, Iterator, Mediator, Memento, Observer, State, Strategy and Template Method. The names and the intent of each pattern come from the book by Gamma, Helm, Johnson and Vlissides. The problems, code, pictures and words are written here.
 
 ## Work on it
 
