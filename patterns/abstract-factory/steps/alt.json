@@ -1,0 +1,8 @@
+[
+  "At Mill, the old machine sells a paper ticket. The new reader is a touch reader, and cannot read it. The gate is shut.",
+  "The set-up of Mill was handed the paper kit. The ticket has not been made. The reader has not been made. The gate is shut. Mill is set up with the paper kit",
+  "The set-up of Mill was handed the paper kit. The kit made the ticket: a paper ticket. The kit made the reader: a slot reader. The gate is shut. The gate gets a slot reader",
+  "The set-up of Mill was handed the paper kit. The kit made the ticket: a paper ticket. The kit made the reader: a slot reader. The gate is open. The slot reader reads the paper ticket: the gate opens",
+  "The set-up of Mill was handed the card kit, in place of the paper kit. The kit made the ticket: a card. The kit made the reader: a touch reader. The gate is shut. The gate gets a touch reader",
+  "The set-up of Mill was handed the card kit. The kit made the ticket: a card. The kit made the reader: a touch reader. The gate is open. The touch reader reads the card: the gate opens"
+]
