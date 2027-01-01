@@ -23,10 +23,10 @@
 </p>
 
 <p align="center">
-  <a href="https://camelcase.club/design-patterns/"><img src="docs/readme/metro-map.png" width="880" alt="A metro map drawn as a control room screen, with six lines and the nineteen patterns named at the part of the metro each one uses. On the map: Observer at a train arriving at Park, Strategy where two ways to Harbour part, Iterator on the Red line, State at a gate, Composite at a train of two units, Mediator at the junction, Singleton at the network clock, Template Method at a tram standing at a stop and Factory Method at a train leaving the depot. A key names the rest under the departure board, the control room, the timetable, the fares and the trip planner."></a>
+  <a href="https://camelcase.club/design-patterns/"><img src="docs/readme/metro-map.png" width="880" alt="A metro map drawn as a control room screen, with six lines and the twenty patterns named at the part of the metro each one uses. On the map: Observer at a train arriving at Park, Strategy where two ways to Harbour part, Iterator on the Red line, State at a gate, Composite at a train of two units, Mediator at the junction, Singleton at the network clock, Template Method at a tram standing at a stop, Factory Method at a train leaving the depot and Abstract Factory at Mill station. A key names the rest under the departure board, the control room, the timetable, the fares and the trip planner."></a>
 </p>
 
-**Status:** reference build. Nineteen patterns, each written in three languages and run on OpenJDK 27, Python 3.15 and Node.js 26.
+**Status:** reference build. Twenty patterns, each written in three languages and run on OpenJDK 27, Python 3.15 and Node.js 26.
 
 **Stack:** Java 27, Python 3.15, Node.js 26, and GSAP 3.15 for the pictures. The programs use only each language's standard library.
 
@@ -36,7 +36,7 @@
 - **Where the languages part.** Builder needs a class of its own in Java. In Python, one call with named parts does the job. Each page says why, in [How the languages differ](patterns/builder/README.md#how-the-languages-differ).
 - **A picture that follows the code.** Every page steps through six pictures, the problem first. The [live page for Observer](https://camelcase.club/design-patterns/patterns/observer/page/) shows a train arriving and everyone on the station's list being told. The same steps are in its [README](patterns/observer/README.md) as stills.
 - **When to leave a pattern out.** Every page has a short list under [Skip it when](patterns/singleton/README.md#skip-it-when).
-- **Nothing shown that did not run.** [`tools/check.py`](tools/check.py) runs all 57 programs and compares what they print with what the pages say.
+- **Nothing shown that did not run.** [`tools/check.py`](tools/check.py) runs all 60 programs and compares what they print with what the pages say.
 
 ## Run it
 
@@ -62,6 +62,10 @@ Every pattern has a live page at [camelcase.club/design-patterns](https://camelc
 <table>
 <tr>
 <th colspan="2" align="left">Creational</th>
+</tr>
+<tr>
+<td width="190"><a href="https://camelcase.club/design-patterns/patterns/abstract-factory/page/#beat=2"><img src="patterns/abstract-factory/steps/3.png" width="170" alt="The set-up of Mill was handed the paper kit. The kit made the ticket: a paper ticket. The kit made the reader: a slot reader. The gate is shut. The gate gets a slot reader"></a></td>
+<td><a href="patterns/abstract-factory/"><strong>Abstract Factory</strong></a> · <a href="https://camelcase.club/design-patterns/patterns/abstract-factory/page/">step through it</a><br>Things that must match are made by one kit. Swap the kit, swap them all.<br><sub>In the metro: A station's ticket and its gate reader must match. One kit makes both.</sub></td>
 </tr>
 <tr>
 <td width="190"><a href="https://camelcase.club/design-patterns/patterns/builder/page/#beat=4"><img src="patterns/builder/steps/5.png" width="170" alt="Journey 2. from: Park, to: Harbour, via: Mill, step-free: yes, after: 09:30. The check passed. The journey is made, and fixed: Park to Harbour via Mill, step-free, after 09:30."></a></td>
@@ -155,6 +159,7 @@ The same pattern, as each language would write it.
 <!-- compare:start -->
 | Pattern | Java | Python | JavaScript |
 | --- | --- | --- | --- |
+| [Abstract Factory](patterns/abstract-factory/) | An interface and a class for each kit | A dataclass that holds two classes | An object that holds two functions |
 | [Builder](patterns/builder/) | A builder class | Keyword arguments with usual values | An options object with usual values |
 | [Factory Method](patterns/factory-method/) | A subclass that writes the making | A class handed over and called | A function that returns a new object |
 | [Prototype](patterns/prototype/) | The full copy is written by hand | `copy.copy` and `copy.deepcopy` | `structuredClone`, which hands back plain data |
@@ -188,7 +193,7 @@ Every pattern has the same page, in the same order.
 
 ## Scope
 
-Nineteen of the twenty-three Gang of Four patterns, in three languages: Builder, Factory Method, Prototype, Singleton, Adapter, Composite, Decorator, Facade, Flyweight, Proxy, Chain of Responsibility, Command, Iterator, Mediator, Memento, Observer, State, Strategy and Template Method. The names and the intent of each pattern come from the book by Gamma, Helm, Johnson and Vlissides. The problems, code, pictures and words are written here.
+Twenty of the twenty-three Gang of Four patterns, in three languages: Abstract Factory, Builder, Factory Method, Prototype, Singleton, Adapter, Composite, Decorator, Facade, Flyweight, Proxy, Chain of Responsibility, Command, Iterator, Mediator, Memento, Observer, State, Strategy and Template Method. The names and the intent of each pattern come from the book by Gamma, Helm, Johnson and Vlissides. The problems, code, pictures and words are written here.
 
 ## Work on it
 

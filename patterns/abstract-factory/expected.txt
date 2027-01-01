@@ -1,0 +1,8 @@
+Mill is set up with the paper kit
+The machine sells a paper ticket
+The gate gets a slot reader
+The slot reader reads the paper ticket: the gate opens
+Mill is set up with the card kit
+The machine sells a card
+The gate gets a touch reader
+The touch reader reads the card: the gate opens

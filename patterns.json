@@ -4,6 +4,13 @@
   "categories": ["Creational", "Structural", "Behavioural"],
   "patterns": [
     {
+      "name": "abstract-factory", "title": "Abstract Factory", "category": "Creational", "key": 3,
+      "scene": "A station's ticket and its gate reader must match. One kit makes both.",
+      "java": "An interface and a class for each kit",
+      "python": "A dataclass that holds two classes",
+      "node": "An object that holds two functions"
+    },
+    {
       "name": "builder", "title": "Builder", "category": "Creational", "key": 5,
       "scene": "Name a journey's parts, check them once, then make it.",
       "java": "A builder class",
