@@ -1,0 +1,8 @@
+Amber line needs a train
+A2 is a metro train
+A2: 6 doors checked
+A2 enters service on the Amber line
+Green line needs a train
+T5 is a tram
+T5: 3 doors checked
+T5 enters service on the Green line
