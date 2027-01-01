@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 520" width="880" height="520" role="img" aria-labelledby="t d" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">
 <title id="t">Metro map of the design patterns</title>
-<desc id="d">A metro map with six lines. Twenty design patterns are named at the part of the metro each one is shown with: Observer at a train arriving at Park, Iterator on the Red line, Strategy where the ways from Park to Harbour part, Mediator at the junction, Composite at a train of two units of cars, State at a gate, Singleton at the network clock, Template Method at a tram standing at a stop, Factory Method at a train leaving the depot on the Amber line, Abstract Factory at Mill station, where a ticket and its reader are made as a pair. A key below names the departure board (Adapter, Proxy), the control room (Command, Memento), the timetable (Flyweight, Prototype), the fares (Chain of Responsibility, Decorator) and the trip planner (Facade, Builder).</desc>
+<desc id="d">A metro map with six lines. Twenty-one design patterns are named at the part of the metro each one is shown with: Observer at a train arriving at Park, Iterator on the Red line, Strategy where the ways from Park to Harbour part, Mediator at the junction, Composite at a train of two units of cars, State at a gate, Singleton at the network clock, Template Method at a tram standing at a stop, Factory Method at a train leaving the depot on the Amber line, Abstract Factory at Mill station, where a ticket and its reader are made as a pair, and Bridge at Mill station too, where any kind of ticket works on any carrier. A key below names the departure board (Adapter, Proxy), the control room (Command, Memento), the timetable (Flyweight, Prototype), the fares (Chain of Responsibility, Decorator) and the trip planner (Facade, Builder).</desc>
 <defs><filter id="soft" filterUnits="userSpaceOnUse" x="0" y="150" width="780" height="250"><feGaussianBlur stdDeviation="3.5"/></filter></defs>
 <rect width="880" height="520" rx="10" fill="#0a0f11"/>
 <rect x=".5" y=".5" width="879" height="519" rx="9.5" fill="none" stroke="#26312f"/>
@@ -97,6 +97,8 @@
 <text x="108.4" y="396" font-size="10.5" fill="#9ca6a4" letter-spacing="0.9">DEPOT</text>
 <path d="M530 189V124" stroke="#788180" stroke-width="1"/>
 <text x="463.8" y="118" font-size="12.5" fill="#eff5f2" letter-spacing="0.8" font-weight="600">ABSTRACT FACTORY</text>
+<path d="M530 203V232" stroke="#788180" stroke-width="1"/>
+<text x="505.4" y="246" font-size="12.5" fill="#eff5f2" letter-spacing="0.8" font-weight="600">BRIDGE</text>
 <!-- key -->
 <rect x="24.5" y="412.5" width="147" height="85" fill="#0c1315" stroke="#26312f"/>
 <path d="M24 412h148" stroke="#636b6a" stroke-width="2"/>

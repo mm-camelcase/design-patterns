@@ -1,0 +1,8 @@
+A single on paper: journey 1, the gate opens
+A single on paper: used up, the gate stays shut
+A day pass on a card: journey 1, the gate opens
+A day pass on a card: journey 2, the gate opens
+A single on a card: journey 1, the gate opens
+A day pass on paper: journey 1, the gate opens
+A single on a phone: journey 1, the gate opens
+A day pass on a phone: journey 1, the gate opens
