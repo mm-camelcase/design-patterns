@@ -102,6 +102,13 @@
       "node": "An object written on the spot, with two arrow functions"
     },
     {
+      "name": "interpreter", "title": "Interpreter", "category": "Behavioural", "key": 6,
+      "scene": "The control room types which trains to watch. The sentence becomes a tree that answers.",
+      "java": "Records, an enum and one switch",
+      "python": "The library's own reader and one match",
+      "node": "Functions that return functions"
+    },
+    {
       "name": "iterator", "title": "Iterator", "category": "Behavioural", "key": 6,
       "scene": "Walk a line's stations forwards, express or backwards.",
       "java": "`Iterable` and the for-each loop",

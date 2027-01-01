@@ -1,0 +1,8 @@
+[
+  "Two questions, two checks in the program: Late trains; Late, not trams. Asked for now: Full, or late and not a tram. A new question, a new release.",
+  "The sentence: late and not tram. Its tree: and, which asks late and not, which asks tram. Printed: Watch: late and not tram",
+  "The sentence: late and not tram. Its tree: and, which asks late and not, which asks tram. Asked about R1: and yes, late yes, not yes, tram no. R1: yes. Printed: R1, 6 min late: yes",
+  "The sentence: late and not tram. Its tree: and, which asks late and not, which asks tram. Asked about A2: and no, late no. not was never asked. tram was never asked. R1: yes. T4: no. A2: no. Printed: A2, on time, full: no",
+  "The sentence: full or (late and not tram). Its tree: or, which asks full and and, which asks late and not, which asks tram. Printed: Watch: full or (late and not tram)",
+  "The sentence: full or (late and not tram). Its tree: or, which asks full and and, which asks late and not, which asks tram. Asked about T4: or no, full no, and no, late yes, not no, tram yes. A2: yes. T4: no. Printed: T4, a tram, 4 min late: no"
+]
