@@ -23,10 +23,10 @@
 </p>
 
 <p align="center">
-  <a href="https://camelcase.club/design-patterns/"><img src="docs/readme/metro-map.png" width="880" alt="A metro map drawn as a control room screen, with six lines and the twenty-two patterns named at the part of the metro each one uses. On the map: Observer at a train arriving at Park, Strategy where two ways to Harbour part, Iterator on the Red line, State at a gate, Composite at a train of two units, Mediator at the junction, Singleton at the network clock, Template Method at a tram standing at a stop, Factory Method at a train leaving the depot, and Abstract Factory and Bridge at Mill station. A key names the rest under the departure board, the control room, the timetable, the fares and the trip planner."></a>
+  <a href="https://camelcase.club/design-patterns/"><img src="docs/readme/metro-map.png" width="880" alt="A metro map drawn as a control room screen, with six lines and the twenty-three patterns named at the part of the metro each one uses. On the map: Observer at a train arriving at Park, Strategy where two ways to Harbour part, Iterator on the Red line, State at a gate, Composite at a train of two units, Mediator at the junction, Singleton at the network clock, Template Method at a tram standing at a stop, Factory Method at a train leaving the depot, Abstract Factory and Bridge at Mill station, and Visitor on the Red line past the junction. A key names the rest under the departure board, the control room, the timetable, the fares and the trip planner."></a>
 </p>
 
-**Status:** reference build. Twenty-two patterns, each written in three languages and run on OpenJDK 27, Python 3.15 and Node.js 26.
+**Status:** reference build. Twenty-three patterns, each written in three languages and run on OpenJDK 27, Python 3.15 and Node.js 26.
 
 **Stack:** Java 27, Python 3.15, Node.js 26, and GSAP 3.15 for the pictures. The programs use only each language's standard library.
 
@@ -36,7 +36,7 @@
 - **Where the languages part.** Builder needs a class of its own in Java. In Python, one call with named parts does the job. Each page says why, in [How the languages differ](patterns/builder/README.md#how-the-languages-differ).
 - **A picture that follows the code.** Every page steps through six pictures, the problem first. The [live page for Observer](https://camelcase.club/design-patterns/patterns/observer/page/) shows a train arriving and everyone on the station's list being told. The same steps are in its [README](patterns/observer/README.md) as stills.
 - **When to leave a pattern out.** Every page has a short list under [Skip it when](patterns/singleton/README.md#skip-it-when).
-- **Nothing shown that did not run.** [`tools/check.py`](tools/check.py) runs all 66 programs and compares what they print with what the pages say.
+- **Nothing shown that did not run.** [`tools/check.py`](tools/check.py) runs all 69 programs and compares what they print with what the pages say.
 
 ## Run it
 
@@ -157,6 +157,10 @@ Every pattern has a live page at [camelcase.club/design-patterns](https://camelc
 <td width="190"><a href="https://camelcase.club/design-patterns/patterns/template-method/page/#beat=2"><img src="patterns/template-method/steps/3.png" width="170" alt="R1, a metro train, is at Park. Doors open: 1, 2, 3, 4, 5, 6. The stop has five steps, in order: arrive, open doors, wait, close doors, depart. Run so far: arrive, open doors. The metro train fills in open doors: all doors. R1 opens all 6 doors"></a></td>
 <td><a href="patterns/template-method/"><strong>Template Method</strong></a> · <a href="https://camelcase.club/design-patterns/patterns/template-method/page/">step through it</a><br>Write the order of the steps once. Leave one step open.<br><sub>In the metro: Every stop runs the same five steps. Only how the doors open differs.</sub></td>
 </tr>
+<tr>
+<td width="190"><a href="https://camelcase.club/design-patterns/patterns/visitor/page/#beat=2"><img src="patterns/visitor/steps/3.png" width="170" alt="The line: Mill, 2 platforms; track, 2 km; junction; track, 3 km; Harbour, 3 platforms. The job: Inspection. Its rows: station, 2 h a platform; track, 1 h a km; junction, 5 h. At Mill: 4 h. At track: 2 h. At junction: 5 h. Tally: 11 h. Printed: Inspect junction: 5 hours"></a></td>
+<td><a href="patterns/visitor/"><strong>Visitor</strong></a> · <a href="https://camelcase.club/design-patterns/patterns/visitor/page/">step through it</a><br>Write each job once, outside the things it visits. A new job changes none of them.<br><sub>In the metro: Three jobs walk the Red line from Mill to Harbour. Each is written once, outside the parts it visits.</sub></td>
+</tr>
 </table>
 <!-- patterns:end -->
 
@@ -189,6 +193,7 @@ The same pattern, as each language would write it.
 | [State](patterns/state/) | An enum whose values carry behaviour | A table of moves | The same table |
 | [Strategy](patterns/strategy/) | A one-method interface and lambdas | A function | A function |
 | [Template Method](patterns/template-method/) | A `final` method in an abstract class holds the order | The same shape; `@final` is only a mark | One function holds the order; the step is passed in |
+| [Visitor](patterns/visitor/) | A sealed interface, and one switch in each job | One match in each job, with a case that refuses | A class with a method named for each kind |
 <!-- compare:end -->
 
 ## How a page works
@@ -203,7 +208,7 @@ Every pattern has the same page, in the same order.
 
 ## Scope
 
-Twenty-two of the twenty-three Gang of Four patterns, in three languages: Abstract Factory, Builder, Factory Method, Prototype, Singleton, Adapter, Bridge, Composite, Decorator, Facade, Flyweight, Proxy, Chain of Responsibility, Command, Interpreter, Iterator, Mediator, Memento, Observer, State, Strategy and Template Method. The names and the intent of each pattern come from the book by Gamma, Helm, Johnson and Vlissides. The problems, code, pictures and words are written here.
+All twenty-three Gang of Four patterns, in three languages: Abstract Factory, Builder, Factory Method, Prototype, Singleton, Adapter, Bridge, Composite, Decorator, Facade, Flyweight, Proxy, Chain of Responsibility, Command, Interpreter, Iterator, Mediator, Memento, Observer, State, Strategy, Template Method and Visitor. The names and the intent of each pattern come from the book by Gamma, Helm, Johnson and Vlissides. The problems, code, pictures and words are written here.
 
 ## Work on it
 
